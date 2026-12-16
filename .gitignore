@@ -53,3 +53,5 @@ next-env.d.ts
 .contentlayer
 
 enhance.md
+
+/public/registry/v1/manifest.json

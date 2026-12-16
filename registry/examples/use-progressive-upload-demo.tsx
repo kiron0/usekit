@@ -117,9 +117,9 @@ export default function UseProgressiveUploadDemo() {
     error,
   } = useProgressiveUpload(file, {
     endpoint: MOCK_ENDPOINT,
-    chunkSize: 256 * 1024, // 256KB
-    minChunkSize: 64 * 1024, // 64KB
-    maxChunkSize: 2 * 1024 * 1024, // 2MB
+    chunkSize: 256 * 1024,
+    minChunkSize: 64 * 1024,
+    maxChunkSize: 2 * 1024 * 1024,
     maxRetries: 3,
     persistState: true,
   })

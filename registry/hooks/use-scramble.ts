@@ -190,7 +190,7 @@ export function useScramble(props: UseScrambleProps) {
           result += ""
       }
     }
-    nodeRef.current.innerHTML = result
+    nodeRef.current.textContent = result
     if (onAnimationFrame) {
       onAnimationFrame(result)
     }

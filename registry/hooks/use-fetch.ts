@@ -10,6 +10,17 @@ interface UseFetchState<T> {
   loading: boolean
 }
 
+function getOptionsKey(options?: UseFetchOptions): string {
+  if (!options) return ""
+  try {
+    return JSON.stringify(options, (_, value) =>
+      value instanceof Headers ? Object.fromEntries(value) : value
+    )
+  } catch {
+    return "unserializable"
+  }
+}
+
 export function useFetch<T = unknown>(
   url: string,
   options?: UseFetchOptions
@@ -22,9 +33,15 @@ export function useFetch<T = unknown>(
   })
 
   const cache = React.useRef<Map<string, T>>(new Map())
+  const optionsRef = React.useRef(options)
+  const optionsKey = getOptionsKey(options)
 
   React.useEffect(() => {
-    const { cache: useCache, ...request } = options ?? {}
+    optionsRef.current = options
+  })
+
+  React.useEffect(() => {
+    const { cache: useCache, ...request } = optionsRef.current ?? {}
     const abortController = new AbortController()
 
     const fetchData = async () => {
@@ -71,7 +88,7 @@ export function useFetch<T = unknown>(
     return () => {
       abortController.abort()
     }
-  }, [url, options])
+  }, [url, optionsKey])
 
   const { url: loadedUrl, ...result } = state
   return loadedUrl === url

@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useIdle } from "registry/hooks/use-idle"
 
-const time = 10000 // 10 seconds
+const time = 10000
 
 export default function UseIdleDemo() {
   const [timer, setTimer] = React.useState(time)
@@ -49,7 +49,6 @@ export default function UseIdleDemo() {
       <h2 className="text-xl font-semibold">
         User Status: {isIdle ? "⏸️ Idle" : "▶️ Active"}
       </h2>
-      {/* add timer */}
       <p className="text-lg">Timer: {timer / 1000}s</p>
       <p className="text-muted-foreground">
         Move your mouse or press any key to reset the idle timer

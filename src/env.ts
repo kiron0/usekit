@@ -8,6 +8,8 @@ export const env = createEnv({
       .default("development"),
   },
   experimental__runtimeEnv: {
-    NEXT_PUBLIC_NODE_ENV: process.env.NEXT_PUBLIC_NODE_ENV,
+    NEXT_PUBLIC_NODE_ENV:
+      process.env.NEXT_PUBLIC_NODE_ENV ??
+      (process.env.NODE_ENV === "production" ? "production" : "development"),
   },
 })

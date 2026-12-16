@@ -28,3 +28,11 @@ jobs:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun run ${{ matrix.check }}
+      - name: Check that GitHub fallback files match the website build
+        if: matrix.check == 'build'
+        run: |
+          if [ -n "$(git status --porcelain -- public/k public/registry/v1/checksums.json)" ]; then
+            echo "Run bun run build:registry and commit the updated registry downloads and checksums."
+            git status --short -- public/k public/registry/v1/checksums.json
+            exit 1
+          fi

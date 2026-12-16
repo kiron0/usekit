@@ -40,18 +40,20 @@ export function CryptoBox({
     }))
   }
 
-  const handleOperation = () => {
+  const [pending, setPending] = React.useState(false)
+
+  const handleOperation = async () => {
     updateConfig({ error: "", result: "" })
+    setPending(true)
 
-    let result: string | false
-    if (operation === "encrypt") {
-      result = encrypt(config.input, config.secret)
-    } else {
-      result = decrypt<string>(config.input, config.secret)
-    }
+    const result =
+      operation === "encrypt"
+        ? await encrypt(config.input, config.secret)
+        : await decrypt<string>(config.input, config.secret)
 
-    if (result) {
-      updateConfig({ result })
+    setPending(false)
+    if (result !== false) {
+      updateConfig({ result: String(result) })
     } else {
       updateConfig({
         error: `${operation === "encrypt" ? "Encryption" : "Decryption"} failed`,
@@ -98,10 +100,10 @@ export function CryptoBox({
       </div>
       <Button
         onClick={handleOperation}
-        disabled={!config.input || !config.secret}
+        disabled={!config.input || !config.secret || pending}
         className="mb-4 w-full"
       >
-        {buttonText}
+        {pending ? "Working..." : buttonText}
       </Button>
       {config.error && <p className="mb-4 text-destructive">{config.error}</p>}
       {config.result && (

@@ -27,7 +27,6 @@ import {
   type LogLevel,
 } from "registry/hooks/use-console-capture"
 
-/** Matches bundled stack paths for this file (e.g. …/use-console-capture-demo.tsx). */
 const DEMO_PATH_TOKEN = "console-capture-demo"
 const DISPLAY_LOG_CAP = 120
 

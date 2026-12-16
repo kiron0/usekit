@@ -17,12 +17,7 @@ import { Label } from "@/components/ui/label"
 import { useSecureStorage } from "registry/hooks/use-secure-storage"
 
 function generateKey() {
-  if (typeof window === "undefined" || !window.crypto?.getRandomValues) {
-    return Math.random().toString(36).slice(2) + Date.now().toString(36)
-  }
-
-  const array = new Uint8Array(32)
-  window.crypto.getRandomValues(array)
+  const array = crypto.getRandomValues(new Uint8Array(32))
   return Array.from(array)
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("")
@@ -36,6 +31,7 @@ export default function UseSecureStorageDemo() {
   >("localStorage")
   const [ttl, setTtl] = React.useState<number | undefined>(undefined)
   const [encryptionKey, setEncryptionKey] = React.useState(generateKey)
+  const rotatedRef = React.useRef(false)
 
   const {
     value: storedValue,
@@ -46,6 +42,12 @@ export default function UseSecureStorageDemo() {
     ttl,
     encryptionKey,
   })
+
+  React.useEffect(() => {
+    if (!rotatedRef.current) return
+    rotatedRef.current = false
+    setStoredValue((prev) => prev)
+  }, [encryptionKey, setStoredValue])
 
   const rawStorage = React.useSyncExternalStore(
     (notify) => {
@@ -62,14 +64,8 @@ export default function UseSecureStorageDemo() {
   }
 
   const handleRotateKey = () => {
-    const nextKey = generateKey()
-    setEncryptionKey(nextKey)
-
-    if (storedValue) {
-      queueMicrotask(() => {
-        setStoredValue((prev) => prev)
-      })
-    }
+    rotatedRef.current = true
+    setEncryptionKey(generateKey())
   }
 
   return (
@@ -231,7 +227,7 @@ export default function UseSecureStorageDemo() {
         </CardHeader>
         <CardContent>
           <ul className="list-inside list-disc space-y-1 text-sm text-muted-foreground">
-            <li>Automatic AES encryption/decryption</li>
+            <li>AES-GCM encryption with Web Crypto</li>
             <li>Support for localStorage and sessionStorage</li>
             <li>Time-to-live (TTL) expiration support</li>
             <li>Key rotation for enhanced security</li>

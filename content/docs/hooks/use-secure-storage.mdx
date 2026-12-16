@@ -23,16 +23,8 @@ npx uselab@latest add use-secure-storage
 
   <TabsContent value="manual">
     <Steps>
-      <Step>Install the package:</Step>
-
-```bash
-npm install crypto-js@4.2.0
-```
-
-```bash
-npm install -D @types/crypto-js@4.2.2
-```
-
+      <Step>Copy and paste the `useEncryption` hook into your project.</Step>
+      <ComponentSource name="use-encryption" />
       <Step>Copy and paste the following code into your project.</Step>
       <ComponentSource name="use-secure-storage" />
       <Step>Update the import paths to match your project setup.</Step>
@@ -78,7 +70,7 @@ export function Component() {
 | `options`           | `UseSecureStorageOptions`            | Configuration object for secure storage.                          | `{}`             | Yes      |
 | `storageType`       | `"localStorage" \| "sessionStorage"` | Type of storage to use.                                           | `"localStorage"` | Yes      |
 | `ttl`               | `number`                             | Time-to-live in milliseconds. Value expires after this duration.  | `undefined`      | Yes      |
-| `rotateKeyFn`       | `() => Promise<string> \| string`    | Function to retrieve a new encryption key for rotation.           | `undefined`      | Yes      |
+| `rotateKeyFn`       | `() => Promise<string> \| string`    | Key provider, called once per hook instance and cached.           | `undefined`      | Yes      |
 | `serverKeyEndpoint` | `string`                             | Server endpoint URL to fetch encryption key from.                 | `undefined`      | Yes      |
 | `encryptionKey`     | `string`                             | Static encryption key (if provided, overrides other key sources). | `undefined`      | Yes      |
 
@@ -87,8 +79,9 @@ export function Component() {
 | Name       | Type                                 | Description                                                    |
 | ---------- | ------------------------------------ | -------------------------------------------------------------- |
 | `value`    | `T`                                  | Current decrypted value from storage.                          |
-| `setValue` | `(value: SetStateAction<T>) => void` | Function to store an encrypted value. Returns a promise.       |
-| `remove`   | `() => void`                         | Function to remove the stored value and clear encryption keys. |
+| `setValue` | `(value: SetStateAction<T>) => Promise<void>` | Updates the value immediately and resolves once it is encrypted and stored. |
+| `remove`   | `() => void`                         | Function to remove the stored value and its local key.         |
+| `isReady`  | `boolean`                            | `false` until the stored value has been read and decrypted.    |
 
 ## Key Management
 
@@ -99,7 +92,11 @@ The hook supports multiple key sources with the following priority:
 3. **Rotated key** (`rotateKeyFn`) - Generated via rotation function
 4. **Local key** - Automatically generated and stored locally (default)
 
-Keys are versioned to support rotation. When rotating keys, the hook increments the version and stores the new key separately.
+Server and `rotateKeyFn` keys are resolved once per hook instance and cached. If either fails, the hook warns and falls back to the local key.
+
+The local key is a random 256-bit value stored next to the data under `<name>__secure_key`. It keeps values unreadable in casual inspection and exports, but any script on your origin can read both. Use a static or server-provided key for real secrets.
+
+To rotate a static key, change `encryptionKey`, then call `setValue((prev) => prev)` to re-encrypt the current value with the new key. If the stored value cannot be decrypted with the new key, the hook keeps the current in-memory value.
 
 ## Examples
 
@@ -175,10 +172,9 @@ const { value: tempData, setValue: setTempData } = useSecureStorage(
 
 ## Notes
 
-- Values are automatically encrypted using AES encryption before storage
-- Encryption keys are stored separately and versioned for rotation support
-- TTL expiration is checked every second; expired values are automatically removed
-- The hook handles storage events for cross-tab synchronization
-- If decryption fails (e.g., wrong key), the hook falls back to `initialValue`
-- Server-backed keys are fetched once and cached; rotation requires manual key update
-- For production use, consider using a secure key management service for encryption keys
+- Values are encrypted with AES-GCM via the Web Crypto API (see `useEncryption`). This requires a secure context (HTTPS or `localhost`).
+- Storage is read after mount, so the first render shows `initialValue`. Use `isReady` to avoid flashing a placeholder.
+- TTL expiry is scheduled with a single timer per value, not polling. Expired values are removed and reset to `initialValue`.
+- The hook handles storage events for cross-tab synchronization.
+- If decryption fails (for example, wrong key), the hook falls back to `initialValue`.
+- Values stored by versions that used `crypto-js` cannot be read and fall back to `initialValue`.

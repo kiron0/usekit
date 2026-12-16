@@ -52,6 +52,24 @@ describe("useFetch", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it("fetches once when options are passed inline", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockResolvedValue({ ok: true }),
+    })
+    vi.stubGlobal("fetch", fetchMock)
+
+    const { result, rerender } = renderHook(() =>
+      useFetch("/api/inline", { headers: { accept: "application/json" } })
+    )
+
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    rerender()
+    rerender()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it("surfaces response errors", async () => {
     vi.stubGlobal(
       "fetch",

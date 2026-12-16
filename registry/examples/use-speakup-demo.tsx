@@ -51,7 +51,6 @@ export default function UseSpeakupDemo() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center gap-8">
-      {/* Voice-to-Text Section */}
       <div className="w-full rounded-lg border p-4">
         <h2 className="mb-4 text-lg font-semibold md:text-xl">Voice to Text</h2>
         {isVoiceToTextSupported ? (
@@ -95,7 +94,6 @@ export default function UseSpeakupDemo() {
         )}
       </div>
 
-      {/* Text-to-Voice Section */}
       <div className="w-full rounded-lg border p-4">
         <h2 className="mb-4 text-lg font-semibold md:text-xl">Text to Voice</h2>
         {isTextToVoiceSupported ? (

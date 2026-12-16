@@ -1027,10 +1027,8 @@ export const hooks: Registry["items"] = [
     name: "use-encryption",
     title: "Use Encryption",
     description:
-      "Encrypt and decrypt data with the useEncryption hook, providing methods to encrypt and decrypt strings using AES encryption.",
+      "Encrypt and decrypt data with the useEncryption hook, using AES-GCM and PBKDF2 from the Web Crypto API.",
     type: "registry:hook",
-    dependencies: ["crypto-js@4.2.0"],
-    devDependencies: ["@types/crypto-js@4.2.2"],
     files: [
       {
         path: "registry/hooks/use-encryption.ts",
@@ -1652,8 +1650,7 @@ export const hooks: Registry["items"] = [
     description:
       "Transparent encryption layer for local/session storage with key rotation and optional server-backed key retrieval for tokens and sensitive settings.",
     type: "registry:hook",
-    dependencies: ["crypto-js@4.2.0"],
-    devDependencies: ["@types/crypto-js@4.2.2"],
+    registryDependencies: ["use-encryption"],
     files: [
       {
         path: "registry/hooks/use-secure-storage.ts",
