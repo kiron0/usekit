@@ -5,7 +5,7 @@
     "contentlayer.config.ts",
     "next.config.ts",
     "tailwind.config.ts",
-    "vitest.config.ts",
+    "vitest.config.mts",
     "scripts/**/*.ts",
     "scripts/**/*.mts",
     "src/**/*.ts",

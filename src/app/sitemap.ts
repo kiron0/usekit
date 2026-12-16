@@ -16,10 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: baseUrl,
       lastModified: new Date(),
     },
-    {
-      url: `${baseUrl}/docs`,
-      lastModified: new Date(),
-    },
     ...docsEntries,
   ]
 }

@@ -6,7 +6,6 @@ import {
   Blocks,
   Command,
   Copy,
-  Github,
   Layers3,
   ShieldCheck,
   Sparkles,
@@ -20,6 +19,7 @@ import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { ChangingScrambleText } from "@/components/changing-scramble-text"
+import { Icons } from "@/components/icons"
 import { DocGridPattern } from "@/components/doc-grid-pattern"
 
 export const metadata: Metadata = {
@@ -229,7 +229,7 @@ export default function Home() {
                   "w-full rounded-full px-4 sm:w-auto"
                 )}
               >
-                <Github className="size-4" />
+                <Icons.gitHub className="size-4" />
                 GitHub
               </Link>
             </div>

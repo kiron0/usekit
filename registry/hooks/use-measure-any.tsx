@@ -437,10 +437,10 @@ export function useMeasureAny({
     )
   }
 
-  if (isMobile || (ref?.current && !startMeasure)) {
+  if (isMobile || (ref && !startMeasure)) {
     return {
       isMobile,
-      measurements: {},
+      measurements: null,
       MeasureComponent: () => null,
       reset: () => {},
     }

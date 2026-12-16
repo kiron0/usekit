@@ -9,7 +9,15 @@ import { allDocs } from "@/contentlayer/generated"
 import "@/styles/mdx.css"
 
 import { getBaseURL } from "@/lib/baseUrl"
+import { HookCatalog } from "@/components/hook-catalog"
 import { DocsDetails } from "@/components/docs-details"
+
+const hookSummaries = allDocs
+  .filter((doc) => doc.title.startsWith("use"))
+  .map(({ _id, title, description, slugAsParams }) => ({
+    _id, title, description, slugAsParams,
+  }))
+  .sort((a, b) => a.title.localeCompare(b.title))
 
 interface DocPageProps {
   params: {
@@ -91,5 +99,9 @@ export default async function DocPage(props: {
 
   const toc = await getTableOfContents(doc.body.raw)
 
-  return <DocsDetails doc={doc} toc={toc} />
+  const details = <DocsDetails doc={doc} toc={toc} />
+  if (doc.slugAsParams === "hooks" || doc.slugAsParams === "changelog") {
+    return <HookCatalog value={hookSummaries}>{details}</HookCatalog>
+  }
+  return details
 }

@@ -27,7 +27,7 @@ export function ThemeCustomizer() {
     <>
       <Drawer>
         <DrawerTrigger asChild>
-          <Button variant="ghost" className="md:hidden" size="icon">
+          <Button aria-label="Customize theme" variant="ghost" className="md:hidden" size="icon">
             <PaletteIcon />
           </Button>
         </DrawerTrigger>
@@ -39,7 +39,7 @@ export function ThemeCustomizer() {
       <div className="hidden items-center md:flex">
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon">
+            <Button aria-label="Customize theme" variant="ghost" size="icon">
               <PaletteIcon />
             </Button>
           </PopoverTrigger>
@@ -57,12 +57,8 @@ export function ThemeCustomizer() {
 }
 
 export function Customizer() {
-  const [mounted, setMounted] = React.useState(false)
   const { setTheme, resolvedTheme: theme } = useTheme()
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
 
   return (
     <div className="w-full">
@@ -90,7 +86,7 @@ export function Customizer() {
             {baseColors.map((color) => {
               const isActive = theme?.includes(color.name)
 
-              return mounted ? (
+              return theme ? (
                 <Button
                   variant="outline"
                   size="sm"
@@ -109,14 +105,14 @@ export function Customizer() {
                   style={
                     {
                       "--theme-primary": `hsl(${
-                        color?.activeColor[theme === "dark" ? "dark" : "light"]
+                        color?.activeColor[theme.includes("dark") ? "dark" : "light"]
                       })`,
                     } as React.CSSProperties
                   }
                 >
                   <span
                     className={cn(
-                      "flex size-4 shrink-0 items-center justify-center rounded-full bg-[--theme-primary]"
+                      "flex size-4 shrink-0 items-center justify-center rounded-full bg-(--theme-primary)"
                     )}
                   >
                     {isActive && <CheckIcon className="text-white" />}
@@ -132,7 +128,7 @@ export function Customizer() {
         <div className="space-y-1.5">
           <Label className="text-xs">Mode</Label>
           <div className="grid grid-cols-3 gap-2">
-            {mounted ? (
+            {theme ? (
               <>
                 <Button
                   variant="outline"

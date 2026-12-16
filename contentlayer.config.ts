@@ -1,4 +1,3 @@
-import { getHighlighter } from "@shikijs/compat"
 import {
   defineDocumentType,
   makeSource,
@@ -50,6 +49,8 @@ export const Doc = defineDocumentType(() => ({
 }))
 
 export default makeSource({
+  // The generated module uses an explicit path mapping without the legacy baseUrl.
+  disableImportAliasWarning: true,
   contentDirPath: "./content",
   documentTypes: [Doc],
   mdx: {
@@ -72,7 +73,6 @@ export default makeSource({
       [
         rehypePrettyCode,
         {
-          getHighlighter,
           theme: "github-dark",
         },
       ],

@@ -44,7 +44,7 @@ describe("usePageLoadTime", () => {
             domComplete: 260,
             duration: 300,
           },
-        ] as PerformanceEntry[],
+        ] as PerformanceNavigationTiming[],
     })
 
     await waitFor(() => {

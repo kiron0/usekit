@@ -3,23 +3,15 @@
 import * as React from "react"
 
 import { docsConfig } from "@/config/docs"
-import { allDocs } from "@/contentlayer/generated"
+import { HookCatalog } from "@/components/hook-catalog"
 
 import { HookCard } from "./hooks-list"
 
 export function ChangelogNewHooks() {
-  const allDocsMap = React.useMemo(() => {
-    return new Map(allDocs.map((doc) => [doc.title, doc]))
-  }, [])
-
-  const newHooks = React.useMemo(() => {
-    const hooksGroup = docsConfig.sidebarNav.find(
-      (group) => group.title === "Hooks"
-    )
-
-    if (!hooksGroup?.items) return []
-
-    return hooksGroup.items
+  const catalog = React.useContext(HookCatalog)
+  const allDocsMap = new Map(catalog.map((doc) => [doc.title, doc]))
+  const hooksGroup = docsConfig.sidebarNav.find((group) => group.title === "Hooks")
+  const newHooks = (hooksGroup?.items ?? [])
       .filter((item) => item.label === "New" && item.title.startsWith("use"))
       .map((item) => {
         const doc = allDocsMap.get(item.title)
@@ -32,7 +24,6 @@ export function ChangelogNewHooks() {
           href: item.href ?? `/docs/hooks/${item.title}`,
         }
       })
-  }, [allDocsMap])
 
   if (!newHooks.length) return null
 

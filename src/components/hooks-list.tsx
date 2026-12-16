@@ -9,7 +9,7 @@ import { docsConfig } from "@/config/docs"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { CopyButton } from "@/components/copy-button"
-import { allDocs } from "@/contentlayer/generated"
+import { HookCatalog } from "@/components/hook-catalog"
 
 interface HookCardProps {
   id: string
@@ -79,24 +79,14 @@ export function HooksList() {
     )
   }, [])
 
-  const allDocsHooks = React.useMemo(() => {
-    return allDocs
-      .filter((doc) => doc.title.startsWith("use"))
-      .sort((a, b) => a.title.localeCompare(b.title))
-      .map((doc) => ({
-        id: doc._id,
-        title: doc.title,
-        description: doc.description,
-        slug: doc.slugAsParams,
-      }))
-  }, [])
-
-  const hooks = React.useMemo(() => {
-    return allDocsHooks.map((doc) => ({
-      ...doc,
-      label: docsConfigHooksMap.get(doc.title),
-    }))
-  }, [allDocsHooks, docsConfigHooksMap])
+  const catalog = React.useContext(HookCatalog)
+  const hooks = React.useMemo(() => catalog.map((doc) => ({
+    id: doc._id,
+    title: doc.title,
+    description: doc.description,
+    slug: doc.slugAsParams,
+    label: docsConfigHooksMap.get(doc.title),
+  })), [catalog, docsConfigHooksMap])
 
   const [query, setQuery] = React.useState("")
 

@@ -21,15 +21,11 @@ export function ComponentPreviewFull({
   open,
   setOpen,
 }: ComponentPreviewFullProps) {
-  const [mounted, setMounted] = React.useState(false)
 
   const title = name
     .replace(/-/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase())
 
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
 
   React.useEffect(() => {
     if (!open) {
@@ -66,7 +62,7 @@ export function ComponentPreviewFull({
         <span className="sr-only">Open full preview</span>
         <Maximize2 />
       </Button>
-      {mounted && open
+      {open && typeof document !== "undefined"
         ? createPortal(
             <div
               className="fixed inset-0 z-[120] h-svh w-screen bg-background"

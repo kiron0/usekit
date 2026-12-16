@@ -5,10 +5,8 @@ import { useNativeShare } from "../../registry/hooks/use-native-share"
 
 describe("useNativeShare", () => {
   afterEach(() => {
-    delete (navigator as Navigator & { share?: unknown; canShare?: unknown })
-      .share
-    delete (navigator as Navigator & { share?: unknown; canShare?: unknown })
-      .canShare
+    Reflect.deleteProperty(navigator, "share")
+    Reflect.deleteProperty(navigator, "canShare")
   })
 
   it("shares with the native api when supported", async () => {

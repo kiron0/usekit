@@ -1,5 +1,4 @@
 import type { NextConfig } from "next"
-import { createContentlayerPlugin } from "next-contentlayer2"
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -26,12 +25,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  webpack: (config) => {
-    config.cache = false
-    return config
-  },
 }
 
-const withContentlayer = createContentlayerPlugin({})
-
-export default withContentlayer(nextConfig)
+export default nextConfig

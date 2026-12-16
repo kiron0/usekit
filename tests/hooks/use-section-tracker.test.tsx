@@ -57,12 +57,12 @@ describe("useSectionTracker", () => {
           target: first,
           intersectionRatio: 0.7,
           boundingClientRect: { top: 300 },
-        } as IntersectionObserverEntry,
+        } as unknown as IntersectionObserverEntry,
         {
           target: second,
           intersectionRatio: 0.8,
           boundingClientRect: { top: 120 },
-        } as IntersectionObserverEntry,
+        } as unknown as IntersectionObserverEntry,
       ])
     })
 

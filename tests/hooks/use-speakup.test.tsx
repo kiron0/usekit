@@ -61,13 +61,14 @@ describe("useSpeakup", () => {
 
     Object.defineProperty(window, "SpeechRecognition", {
       configurable: true,
-      value: globalThis.SpeechRecognition,
+      value: TestSpeechRecognition,
     })
 
+    const stopTrack = vi.fn()
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
       value: {
-        getUserMedia: vi.fn().mockResolvedValue({}),
+        getUserMedia: vi.fn().mockResolvedValue({getTracks: () => [{stop: stopTrack}]}),
       },
     })
 
@@ -78,6 +79,7 @@ describe("useSpeakup", () => {
     })
 
     expect(result.current.isSupported).toBe(true)
+    expect(stopTrack).toHaveBeenCalledOnce()
 
     act(() => {
       result.current.startListening()

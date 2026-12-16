@@ -16,7 +16,7 @@ import { DocsPager } from "@/components/pager"
 import { ScrambleText } from "@/components/scramble-text"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { DashboardTableOfContents } from "@/components/toc"
-import { Doc } from "@/contentlayer/generated/types"
+import { Doc } from "@/contentlayer/generated"
 
 interface DocsDetailsProps {
   doc: Doc

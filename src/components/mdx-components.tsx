@@ -306,11 +306,14 @@ const components = {
   ),
 }
 
+const mdxGlobals = {}
+
 export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code)
+  const Component = useMDXComponent(code, mdxGlobals)
 
   return (
     <div className="mdx">
+      {/* eslint-disable-next-line react-hooks/static-components -- Contentlayer compiles a memoized component from each MDX document. */}
       <Component components={components} />
     </div>
   )

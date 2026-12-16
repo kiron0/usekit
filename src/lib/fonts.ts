@@ -1,11 +1,2 @@
-import { Geist, Geist_Mono } from "next/font/google"
-
-export const fontSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-})
-
-export const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-})
+export { GeistSans as fontSans } from "geist/font/sans"
+export { GeistMono as fontMono } from "geist/font/mono"

@@ -40,7 +40,7 @@ describe("useAutoScroll", () => {
       { initialProps: { dep: 0 } }
     )
 
-    const element = document.createElement("div") as HTMLUListElement
+    const element = document.createElement("ul")
     element.scrollTo = vi.fn()
     Object.defineProperties(element, {
       scrollHeight: { configurable: true, value: 500 },

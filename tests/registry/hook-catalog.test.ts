@@ -7,7 +7,7 @@ import { hooks } from "../../registry/hooks"
 import registryItemSchema from "../../registry/schema"
 
 const rootDir = process.cwd()
-const importedHookModules = import.meta.glob("../../registry/hooks/*.ts", {
+const importedHookModules = import.meta.glob<Record<string, unknown>>("../../registry/hooks/*.ts", {
   eager: true,
 })
 const hookFiles = fs

@@ -9,16 +9,16 @@ interface DebounceOptions {
   maxWait?: number
 }
 
-interface ControlFunctions {
+interface ControlFunctions<Result> {
   cancel: () => void
-  flush: () => void
+  flush: () => Result | undefined
   isPending: () => boolean
 }
 
 export type DebouncedState<T extends (...args: any) => ReturnType<T>> = ((
   ...args: Parameters<T>
 ) => ReturnType<T> | undefined) &
-  ControlFunctions
+  ControlFunctions<ReturnType<T>>
 
 export function useDebounceCallback<T extends (...args: any) => ReturnType<T>>(
   func: T,

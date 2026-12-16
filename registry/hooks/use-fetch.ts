@@ -1,6 +1,6 @@
 import * as React from "react"
 
-type UseFetchOptions = RequestInit & {
+type UseFetchOptions = Omit<RequestInit, "cache"> & {
   cache?: boolean
 }
 
@@ -23,6 +23,7 @@ export function useFetch<T = unknown>(
   const cache = React.useRef<Map<string, T>>(new Map())
 
   React.useEffect(() => {
+    const { cache: useCache, ...request } = options ?? {}
     const abortController = new AbortController()
 
     setState({
@@ -33,14 +34,14 @@ export function useFetch<T = unknown>(
 
     const fetchData = async () => {
       try {
-        if (options?.cache && cache.current.has(url)) {
+        if (useCache && cache.current.has(url)) {
           const cachedData = cache.current.get(url)
           setState({ data: cachedData, error: undefined, loading: false })
           return
         }
 
         const response = await fetch(url, {
-          ...options,
+          ...request,
           signal: abortController.signal,
         })
 
@@ -50,7 +51,7 @@ export function useFetch<T = unknown>(
 
         const data = (await response.json()) as T
 
-        if (options?.cache) {
+        if (useCache) {
           cache.current.set(url, data)
         }
 
@@ -58,7 +59,7 @@ export function useFetch<T = unknown>(
           setState({ data, error: undefined, loading: false })
         }
       } catch (error: any) {
-        if (error.name === "AbortError") return
+        if (abortController.signal.aborted || error.name === "AbortError") return
 
         setState({
           data: undefined,

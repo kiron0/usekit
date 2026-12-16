@@ -3,7 +3,6 @@
 import * as React from "react"
 import Link, { LinkProps } from "next/link"
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
-import { useRouter } from "nextjs-toploader/app"
 
 import { docsConfig } from "@/config/docs"
 import { cn } from "@/lib/utils"
@@ -34,15 +33,6 @@ export function MobileNav() {
     event.preventDefault()
     firstFocusableRef.current?.focus()
   }, [])
-
-  let assignedInitialFocus = false
-  const reserveInitialFocusRef = () => {
-    if (assignedInitialFocus) {
-      return undefined
-    }
-    assignedInitialFocus = true
-    return firstFocusableRef
-  }
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
@@ -81,13 +71,13 @@ export function MobileNav() {
         <div className="overflow-auto p-6">
           <div className="flex flex-col gap-y-3">
             {docsConfig.mainNav.map(
-              (item) =>
+              (item, index) =>
                 item.href && (
                   <MobileLink
                     key={item.href}
                     href={item.href}
-                    onOpenChange={setOpen}
-                    ref={reserveInitialFocusRef()}
+                    onOpenChange={onOpenChange}
+                    ref={index === 0 ? firstFocusableRef : undefined}
                   >
                     {item.title}
                   </MobileLink>
@@ -124,9 +114,8 @@ export function MobileNav() {
                           (item.href ? (
                             <MobileLink
                               href={item.href}
-                              onOpenChange={setOpen}
+                              onOpenChange={onOpenChange}
                               className="text-muted-foreground"
-                              ref={reserveInitialFocusRef()}
                             >
                               {item.title}
                               {item.label && (
@@ -163,13 +152,11 @@ interface MobileLinkProps extends LinkProps {
 
 const MobileLink = React.forwardRef<HTMLAnchorElement, MobileLinkProps>(
   ({ href, onOpenChange, className, children, ...props }, ref) => {
-    const router = useRouter()
     return (
       <Link
         ref={ref}
         href={href}
         onClick={() => {
-          router.push(href.toString())
           onOpenChange?.(false)
         }}
         className={cn("text-base", className)}

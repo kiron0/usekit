@@ -65,7 +65,7 @@ describe("useInfiniteScroll", () => {
 
     act(() => {
       intersectionCallback?.([
-        { isIntersecting: true, target: trigger } as IntersectionObserverEntry,
+        { isIntersecting: true, target: trigger } as unknown as IntersectionObserverEntry,
       ])
     })
 
@@ -80,7 +80,7 @@ describe("useInfiniteScroll", () => {
     )
     act(() => {
       intersectionCallback?.([
-        { isIntersecting: true, target: trigger } as IntersectionObserverEntry,
+        { isIntersecting: true, target: trigger } as unknown as IntersectionObserverEntry,
       ])
     })
 

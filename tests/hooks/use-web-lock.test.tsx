@@ -40,7 +40,7 @@ describe("useWebLock", () => {
         value: originalLocks,
       })
     } else {
-      delete (navigator as Navigator & { locks?: unknown }).locks
+      Reflect.deleteProperty(navigator, "locks")
     }
   })
 
@@ -103,7 +103,7 @@ describe("useWebLock", () => {
   })
 
   it("reports unsupported browsers", async () => {
-    delete (navigator as Navigator & { locks?: unknown }).locks
+    Reflect.deleteProperty(navigator, "locks")
 
     const { result } = renderHook(() => useWebLock("missing"))
 

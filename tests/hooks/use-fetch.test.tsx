@@ -34,6 +34,7 @@ describe("useFetch", () => {
 
     expect(result.current.data).toEqual({ id: 1, name: "alpha" })
     expect(result.current.error).toBeUndefined()
+    expect(fetchMock.mock.calls[0][1]).not.toHaveProperty("cache")
     expect(fetchMock).toHaveBeenCalledTimes(1)
 
     rerender({ url: "/api/other" })
