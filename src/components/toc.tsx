@@ -30,7 +30,7 @@ export function DashboardTableOfContents({ toc }: TocProps) {
 
   return (
     <div className="space-y-2">
-      <p className="font-medium">On This Page</p>
+      <p className="text-xs font-medium text-muted-foreground">On This Page</p>
       <Tree tree={toc} activeItem={activeHeading} />
     </div>
   )

@@ -23,31 +23,38 @@ export function DocsPager({ doc, variant = "default" }: DocsPagerProps) {
     <div
       className={cn(
         "flex flex-row flex-wrap items-center justify-between md:flex-nowrap",
-        variant === "default" ? "gap-4" : "gap-2"
+        variant === "default" ? "mt-6 gap-4" : "shrink-0 gap-2"
       )}
     >
       {pager?.prev?.href && (
         <Link
           href={pager.prev.href}
+          aria-label={`Previous page, ${pager.prev.title}`}
           className={buttonVariants({
-            size: variant === "default" ? "default" : "sm",
+            size: variant === "default" ? "sm" : "icon-sm",
             variant: "secondary",
+            className: variant === "secondary" ? "size-7" : "max-w-full",
           })}
         >
           <ChevronLeft />
-          {variant === "default" ? pager.prev.title : null}
+          {variant === "default" ? (
+            <span className="truncate">{pager.prev.title}</span>
+          ) : null}
         </Link>
       )}
       {pager?.next?.href && (
         <Link
           href={pager.next.href}
+          aria-label={`Next page, ${pager.next.title}`}
           className={buttonVariants({
-            size: variant === "default" ? "default" : "sm",
+            size: variant === "default" ? "sm" : "icon-sm",
             variant: "secondary",
-            className: "ml-auto",
+            className: variant === "default" ? "ml-auto max-w-full" : "size-7",
           })}
         >
-          {variant === "default" ? pager.next.title : null}
+          {variant === "default" ? (
+            <span className="truncate">{pager.next.title}</span>
+          ) : null}
           <ChevronRight />
         </Link>
       )}

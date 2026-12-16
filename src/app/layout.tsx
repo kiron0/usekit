@@ -6,7 +6,6 @@ import { fontMono, fontSans } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 
 import "@/styles/globals.css"
-import "@/styles/themes.css"
 
 export const metadata: Metadata = {
   title: {
@@ -64,7 +63,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         className={cn(
           "min-h-svh overflow-x-hidden bg-background font-sans antialiased",

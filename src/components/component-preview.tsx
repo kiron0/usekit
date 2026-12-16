@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CodeBlockWrapper } from "@/components/code-block-wrapper"
 import { CopyButton } from "@/components/copy-button"
 import { Icons } from "@/components/icons"
 
@@ -54,60 +54,39 @@ export function ComponentPreview({
 
   return (
     <div
-      className={cn("group relative my-4 flex flex-col space-y-2", className)}
+      className={cn(
+        "group relative flex flex-col overflow-hidden rounded-2xl border",
+        className
+      )}
       {...props}
     >
-      <Tabs defaultValue="preview" className="relative mr-auto w-full">
-        <div className="flex items-center justify-between pb-3">
-          {!hideCode && (
-            <TabsList className="w-full justify-start rounded-none border-b bg-transparent p-0">
-              <TabsTrigger
-                value="preview"
-                className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pt-2 pb-3 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
-              >
-                Preview
-              </TabsTrigger>
-              <TabsTrigger
-                value="code"
-                className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pt-2 pb-3 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
-              >
-                Code
-              </TabsTrigger>
-            </TabsList>
-          )}
-        </div>
-        <TabsContent value="preview" className="relative rounded-md border">
-          <div className="absolute top-4 right-4 space-x-2">
-            <CopyButton value={codeString} />
-            <RerenderComponent onClick={() => setKey((prev) => prev + 1)} />
-            {showFullScreen ? (
-              <ComponentPreviewFull name={name} open={open} setOpen={setOpen}>
-                <PreviewComponent Preview={Preview} />
-              </ComponentPreviewFull>
-            ) : null}
-          </div>
-          <div
-            key={key}
-            className={cn(
-              "preview mt-3 flex min-h-[350px] w-full justify-center px-6 pt-10 pb-6 md:p-10",
-              {
-                "items-center": align === "center",
-                "items-start": align === "start",
-                "items-end": align === "end",
-              }
-            )}
-          >
+      <div className="absolute top-4 right-4 flex gap-1">
+        {hideCode && <CopyButton value={codeString} />}
+        <RerenderComponent onClick={() => setKey((prev) => prev + 1)} />
+        {showFullScreen && (
+          <ComponentPreviewFull name={name} open={open} setOpen={setOpen}>
             <PreviewComponent Preview={Preview} />
-          </div>
-        </TabsContent>
-        <TabsContent value="code">
-          <div className="flex flex-col space-y-4">
-            <div className="w-full rounded-md [&_pre]:my-0 [&_pre]:max-h-[350px] [&_pre]:overflow-auto">
-              {children}
-            </div>
-          </div>
-        </TabsContent>
-      </Tabs>
+          </ComponentPreviewFull>
+        )}
+      </div>
+      <div
+        key={key}
+        className={cn(
+          "preview flex min-h-72 w-full justify-center overflow-x-auto px-6 pt-14 pb-6 sm:p-10",
+          {
+            "items-center": align === "center",
+            "items-start": align === "start",
+            "items-end": align === "end",
+          }
+        )}
+      >
+        <PreviewComponent Preview={Preview} />
+      </div>
+      {!hideCode && (
+        <CodeBlockWrapper className="border-t bg-surface [&_pre]:rounded-none">
+          {children}
+        </CodeBlockWrapper>
+      )}
     </div>
   )
 }

@@ -35,11 +35,9 @@ export function ChangelogNewHooks() {
         New Hooks ({newHooks.length})
       </h2>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {newHooks.map((hook, index) => (
+        {newHooks.map((hook) => (
           <HookCard
             key={hook.id}
-            id={hook.id}
-            index={index + 1}
             title={hook.title}
             description={hook.description}
             label={hook.label}

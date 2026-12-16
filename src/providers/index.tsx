@@ -2,7 +2,6 @@
 
 import { env } from "@/env"
 import { Analytics } from "@vercel/analytics/next"
-import NextTopLoader from "nextjs-toploader"
 
 import { THEMES } from "@/config/colors"
 import { Toaster } from "@/components/ui/toaster"
@@ -31,7 +30,6 @@ export default function Providers({ children }: ProvidersProps) {
             {env.NEXT_PUBLIC_NODE_ENV === "production" && <Analytics />}
           </div>
           <Toaster />
-          <NextTopLoader showForHashAnchor={false} />
         </TooltipProvider>
       </ThemeProvider>
     </>

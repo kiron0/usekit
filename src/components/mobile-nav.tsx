@@ -25,7 +25,7 @@ export function MobileNav() {
   const onOpenChange = React.useCallback(
     (open: boolean) => {
       setOpen(open)
-      setMetaColor(open ? "#09090b" : metaColor)
+      setMetaColor(open ? "#0a0a0a" : metaColor)
     },
     [setMetaColor, metaColor]
   )
@@ -39,7 +39,7 @@ export function MobileNav() {
       <DrawerTrigger asChild>
         <Button
           variant="ghost"
-          className="mr-2 -ml-2 size-8 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
+          className="h-8 gap-2.5 px-0! text-lg hover:bg-transparent lg:hidden"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -47,7 +47,7 @@ export function MobileNav() {
             viewBox="0 0 24 24"
             strokeWidth="1.5"
             stroke="currentColor"
-            className="!size-6"
+            className="size-5"
           >
             <path
               strokeLinecap="round"
@@ -55,7 +55,7 @@ export function MobileNav() {
               d="M3.75 9h16.5m-16.5 6.75h16.5"
             />
           </svg>
-          <span className="sr-only">Toggle Menu</span>
+          Menu
         </Button>
       </DrawerTrigger>
       <DrawerContent

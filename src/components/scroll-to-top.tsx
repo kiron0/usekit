@@ -9,7 +9,7 @@ export function ScrollToTop() {
   const [{ y }, scrollTo] = useWindowScroll()
 
   const scrollToTop = () => {
-    scrollTo({ top: 0, behavior: "smooth" })
+    scrollTo({ top: 0, behavior: "auto" })
   }
 
   if (!y) return null
@@ -23,6 +23,7 @@ export function ScrollToTop() {
         size="icon"
         className="rounded-xl"
         onClick={scrollToTop}
+        aria-label="Scroll to top"
       >
         <ChevronUp className="size-4" />
       </Button>

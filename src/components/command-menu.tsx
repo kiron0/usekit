@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Circle, File, Moon, Sun } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { Circle, File, Moon, Search, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
-import { useRouter } from "nextjs-toploader/app"
 import type { Dialog } from "radix-ui"
 
 import { docsConfig } from "@/config/docs"
@@ -54,16 +54,16 @@ export function CommandMenu({ ...props }: Dialog.DialogProps) {
     <>
       <Button
         variant="outline"
-        className={cn(
-          "relative h-8 w-full justify-start rounded-[0.5rem] bg-muted/50 text-sm font-normal text-muted-foreground shadow-none sm:pr-12 md:w-40 lg:w-56 xl:w-64"
-        )}
+        aria-label="Search documentation"
+        className="relative size-8 border-none bg-transparent p-0! shadow-none transition-colors md:h-8 md:w-48 md:justify-start md:rounded-lg md:bg-muted md:px-3! md:hover:bg-muted/50 lg:w-40 xl:w-64 dark:bg-transparent dark:md:bg-card"
         onClick={() => setOpen(true)}
         {...props}
       >
-        <span className="hidden lg:inline-flex">Search documentation...</span>
-        <span className="inline-flex lg:hidden">Search...</span>
-        <kbd className="pointer-events-none absolute top-[0.3rem] right-[0.3rem] hidden h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 select-none sm:flex">
-          <span className="text-xs">⌘</span>K
+        <Search className="md:hidden" />
+        <span className="hidden xl:inline-flex">Search documentation...</span>
+        <span className="hidden md:inline-flex xl:hidden">Search...</span>
+        <kbd className="absolute right-2 hidden rounded bg-background px-1.5 font-mono text-xs text-muted-foreground md:block">
+          ⌘ K
         </kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>

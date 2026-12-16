@@ -16,7 +16,7 @@ export function DocsNav({ config }: { config: DocsConfig }) {
     <div className="flex flex-col gap-6">
       {items.map((item, index) => (
         <div key={index} className="flex flex-col gap-1">
-          <h4 className="rounded-md px-2 py-1 text-sm font-semibold text-muted-foreground">
+          <h4 className="flex h-8 items-center px-2 text-xs font-medium text-muted-foreground">
             {item.title}
           </h4>
           {item?.items?.length && (
@@ -36,7 +36,7 @@ function DocsNavItems({
   pathname: string | null
 }) {
   return items?.length ? (
-    <div className="grid grid-flow-row auto-rows-max gap-0.5 text-sm">
+    <div className="flex flex-col items-start gap-1 text-sm">
       {items
         .map((item) => ({ ...item }))
         .sort((a, b) => {
@@ -56,11 +56,12 @@ function DocsNavItems({
             <Link
               key={index}
               href={item.href}
+              prefetch={false}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={cn(
-                "group flex h-8 w-full items-center rounded-lg px-2 font-normal text-foreground underline-offset-2 hover:bg-primary/10 hover:text-accent-foreground",
+                "group flex min-h-7 max-w-full items-center rounded-md px-2 py-1 wrap-anywhere transition-colors hover:bg-muted",
                 item.disabled && "cursor-not-allowed opacity-60",
-                pathname === item.href &&
-                  "bg-primary/10 font-medium text-primary"
+                pathname === item.href && "bg-muted font-medium"
               )}
               target={item.external ? "_blank" : ""}
               rel={item.external ? "noreferrer" : ""}

@@ -1,17 +1,16 @@
-import * as React from "react"
-
 import { docsConfig } from "@/config/docs"
 import { DocsNav } from "@/components/docs-nav"
 
-interface DocsLayoutProps {
+export default function DocsLayout({
+  children,
+}: {
   children: React.ReactNode
-}
-
-export default function DocsLayout({ children }: DocsLayoutProps) {
+}) {
   return (
-    <div className="container flex-1 items-start md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
-      <aside className="border-grid fixed top-14 z-30 hidden size-full max-h-[calc(100vh-3.5rem)] shrink-0 border-r md:sticky md:block">
-        <div className="no-scrollbar h-full overflow-auto py-6 pr-4 lg:py-8">
+    <div className="mx-auto w-full max-w-[2000px] flex-1 items-start px-2 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <aside className="sticky top-[calc(var(--header-height)+0.6rem)] hidden h-[calc(100svh-10rem)] lg:block">
+        <div className="absolute top-12 right-2 bottom-0 w-px bg-linear-to-b from-transparent via-border via-20% to-transparent" />
+        <div className="no-scrollbar h-full overflow-y-auto overscroll-contain pt-12 pr-6 pb-10 pl-4">
           <DocsNav config={docsConfig} />
         </div>
       </aside>

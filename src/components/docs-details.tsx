@@ -1,19 +1,11 @@
-"use client"
-
-import * as React from "react"
 import Link from "next/link"
-import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react"
-import Balancer from "react-wrap-balancer"
+import { ExternalLinkIcon } from "lucide-react"
 
-import { Doc } from "@/lib/docs"
-import { TableOfContents } from "@/lib/toc"
-import { cn } from "@/lib/utils"
+import type { Doc } from "@/lib/docs"
+import type { TableOfContents } from "@/lib/toc"
 import { badgeVariants } from "@/components/ui/badge"
 import { Contribute } from "@/components/contribute"
-import { DocGridPattern } from "@/components/doc-grid-pattern"
-import { Loading } from "@/components/loading"
 import { DocsPager } from "@/components/pager"
-import { ScrambleText } from "@/components/scramble-text"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { DashboardTableOfContents } from "@/components/toc"
 
@@ -25,65 +17,43 @@ interface DocsDetailsProps {
 
 export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
   return (
-    <React.Suspense fallback={<Loading />}>
-      <DocGridPattern />
-      <main className="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_300px]">
-        <div className="mx-auto w-full max-w-3xl min-w-0">
-          <div className="mb-4 flex items-center space-x-1 text-sm leading-none text-muted-foreground">
-            <div className="truncate">Docs</div>
-            <ChevronRightIcon className="size-3.5" />
-            <div className="text-foreground">{doc.title}</div>
+    <div className="flex min-w-0 items-start pb-8">
+      <article className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[1.05rem] sm:text-[15px] md:px-0 lg:py-12">
+        <header className="flex flex-col gap-2">
+          <div className="flex items-start justify-between gap-2">
+            <h1 className="min-w-0 scroll-m-24 text-3xl font-semibold tracking-tight wrap-anywhere">
+              {doc.title}
+            </h1>
+            <DocsPager doc={doc} variant="secondary" />
           </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between space-x-2">
-              <ScrambleText
-                text={doc.title}
-                className={cn(
-                  "h-10 w-fit scroll-m-20 text-2xl font-bold tracking-tight md:text-3xl"
-                )}
-              />
-              <DocsPager doc={doc} variant="secondary" />
-            </div>
-            {doc.description && (
-              <p className="text-base text-muted-foreground">
-                <Balancer>{doc.description}</Balancer>
-              </p>
-            )}
-          </div>
-          {doc.links ? (
-            <div className="flex items-center space-x-2 pt-4">
-              {Object.entries(doc.links).map(([k, v]) => (
+          <p className="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
+            {doc.description}
+          </p>
+          {doc.links && (
+            <div className="flex flex-wrap gap-2 pt-2">
+              {Object.entries(doc.links).map(([label, href]) => (
                 <Link
-                  key={k}
-                  href={v}
+                  key={label}
+                  href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className={cn(
-                    badgeVariants({ variant: "secondary" }),
-                    "gap-1"
-                  )}
+                  className={badgeVariants({ variant: "secondary" })}
                 >
-                  {k}
+                  {label}
                   <ExternalLinkIcon className="size-3" />
                 </Link>
               ))}
             </div>
-          ) : null}
-          <div className="pt-8 pb-12">{children}</div>
-          <DocsPager doc={doc} />
-        </div>
-        <div className="hidden text-sm xl:block">
-          <div className="sticky top-20 -mt-6 h-[calc(100vh-3.5rem)] pt-4">
-            <div className="no-scrollbar h-full space-y-4 overflow-auto pb-10">
-              {doc.toc && <DashboardTableOfContents toc={toc} />}
-              {doc.slug.includes("/docs/hooks/") && (
-                <Contribute slug={doc.slug} />
-              )}
-            </div>
-          </div>
-        </div>
-        <ScrollToTop />
-      </main>
-    </React.Suspense>
+          )}
+        </header>
+        {children}
+        <DocsPager doc={doc} />
+      </article>
+      <aside className="sticky top-(--header-height) no-scrollbar hidden max-h-[calc(100svh-var(--header-height))] w-72 shrink-0 space-y-8 overflow-y-auto overscroll-contain px-12 py-12 text-[0.8rem] xl:block">
+        {doc.toc && <DashboardTableOfContents toc={toc} />}
+        {doc.slug.startsWith("/docs/hooks/") && <Contribute slug={doc.slug} />}
+      </aside>
+      <ScrollToTop />
+    </div>
   )
 }

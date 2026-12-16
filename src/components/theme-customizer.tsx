@@ -12,6 +12,7 @@ import { useTheme } from "next-themes"
 
 import { baseColors } from "@/config/colors"
 import { cn } from "@/lib/utils"
+import { useMetaColor } from "@/hooks/use-meta-color"
 import { Button } from "@/components/ui/button"
 import {
   Drawer,
@@ -27,6 +28,33 @@ import {
 } from "@/components/ui/popover"
 import { Skeleton } from "@/components/ui/skeleton"
 
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const { metaColor, setMetaColor } = useMetaColor()
+  React.useEffect(() => setMetaColor(metaColor), [metaColor, setMetaColor])
+
+  function toggle() {
+    const theme = resolvedTheme ?? "light"
+    if (theme === "light" || theme === "dark") {
+      setTheme(theme === "dark" ? "light" : "dark")
+    } else {
+      setTheme(theme.startsWith("dark-") ? theme.slice(5) : `dark-${theme}`)
+    }
+  }
+
+  return (
+    <Button
+      aria-label="Toggle theme"
+      variant="ghost"
+      size="icon-sm"
+      onClick={toggle}
+    >
+      <SunIcon className="dark:hidden" />
+      <MoonIcon className="hidden dark:block" />
+    </Button>
+  )
+}
+
 export function ThemeCustomizer() {
   return (
     <>
@@ -36,7 +64,7 @@ export function ThemeCustomizer() {
             aria-label="Customize theme"
             variant="ghost"
             className="md:hidden"
-            size="icon"
+            size="icon-sm"
           >
             <PaletteIcon />
           </Button>
@@ -49,7 +77,7 @@ export function ThemeCustomizer() {
       <div className="hidden items-center md:flex">
         <Popover>
           <PopoverTrigger asChild>
-            <Button aria-label="Customize theme" variant="ghost" size="icon">
+            <Button aria-label="Customize theme" variant="ghost" size="icon-sm">
               <PaletteIcon />
             </Button>
           </PopoverTrigger>
@@ -80,7 +108,7 @@ export function Customizer() {
         </div>
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           className="ml-auto rounded-[0.5rem]"
           onClick={() => setTheme("system")}
         >

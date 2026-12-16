@@ -50,19 +50,34 @@ const components = {
       {...props}
     />
   ),
-  h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+  h2: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       className={cn(
-        "font-heading mt-12 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0",
+        "group font-heading mt-10 scroll-m-24 text-xl font-semibold tracking-tight first:mt-0",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {props.id && (
+        <a
+          href={`#${props.id}`}
+          className="ml-2 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+          aria-label={`Link to ${props.id}`}
+        >
+          #
+        </a>
+      )}
+    </h2>
   ),
   h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className={cn(
-        "font-heading mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
+        "font-heading mt-8 scroll-m-24 text-lg font-semibold tracking-tight",
         className
       )}
       {...props}
@@ -140,13 +155,7 @@ const components = {
   ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-6 w-full overflow-auto">
-      <table
-        className={cn(
-          "relative w-max min-w-full border text-sm md:text-base",
-          className
-        )}
-        {...props}
-      />
+      <table className={cn("relative w-full text-sm", className)} {...props} />
     </div>
   ),
   tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
@@ -158,7 +167,7 @@ const components = {
   th: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <th
       className={cn(
-        "p-4 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        "p-2 text-left font-medium [&[align=center]]:text-center [&[align=right]]:text-right",
         className
       )}
       {...props}
@@ -167,7 +176,7 @@ const components = {
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "max-w-72 p-4 text-left [&[align=center]]:text-center [&[align=right]]:text-right",
+        "max-w-72 p-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right",
         className
       )}
       {...props}
@@ -203,7 +212,7 @@ const components = {
       <>
         <pre
           className={cn(
-            "mt-6 max-h-[650px] overflow-x-auto rounded-xl bg-zinc-950 py-4 dark:bg-zinc-900",
+            "mt-6 max-h-[650px] overflow-x-auto rounded-xl bg-surface py-4",
             className
           )}
           {...props}
@@ -220,7 +229,7 @@ const components = {
   code: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <code
       className={cn(
-        "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm",
+        "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-[0.8125rem]",
         className
       )}
       data-line-numbers
@@ -231,7 +240,7 @@ const components = {
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
     <h3
       className={cn(
-        "font-heading mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
+        "font-heading mt-8 scroll-m-24 text-lg font-semibold tracking-tight",
         className
       )}
       {...props}
@@ -264,7 +273,7 @@ const components = {
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pt-2 pb-3 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none",
+        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pt-2 pb-3 font-semibold text-muted-foreground shadow-none transition-colors data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none",
         className
       )}
       {...props}

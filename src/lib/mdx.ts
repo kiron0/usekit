@@ -44,7 +44,13 @@ export async function compileDoc(source: string) {
       rehypeSlug,
       rehypeComponent,
       saveSource,
-      [rehypePrettyCode, { theme: "github-dark" }],
+      [
+        rehypePrettyCode,
+        {
+          theme: { light: "github-light", dark: "github-dark" },
+          keepBackground: false,
+        },
+      ],
       restoreSource,
       rehypeNpmCommand,
     ],

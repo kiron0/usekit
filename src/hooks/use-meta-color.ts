@@ -7,7 +7,7 @@ export function useMetaColor() {
   const { resolvedTheme } = useTheme()
 
   const metaColor = React.useMemo(() => {
-    return resolvedTheme !== "dark"
+    return !resolvedTheme?.startsWith("dark")
       ? META_THEME_COLORS.light
       : META_THEME_COLORS.dark
   }, [resolvedTheme])

@@ -13,6 +13,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      registry: path.resolve(rootDir, "registry"),
       "@": path.resolve(rootDir, "src"),
     },
   },

@@ -1,23 +1,14 @@
 @reference "./globals.css";
 
-[data-theme="light"] {
-  display: block;
-}
-
-[data-theme="dark"] {
-  display: none;
-}
-
-.dark [data-theme="light"] {
-  display: none;
-}
-
-.dark [data-theme="dark"] {
-  display: block;
-}
-
 [data-rehype-pretty-code-figure] {
-  @apply relative text-white;
+  @apply relative text-foreground;
+
+  span[style] {
+    color: var(--shiki-light);
+    @variant dark {
+      color: var(--shiki-dark);
+    }
+  }
 }
 
 [data-rehype-pretty-code-figure] code {
@@ -39,7 +30,7 @@
 }
 
 [data-rehype-pretty-code-figure] [data-line-numbers] > [data-line]::before {
-  @apply text-xs text-zinc-50/40;
+  @apply text-xs text-muted-foreground;
   counter-increment: line;
   content: counter(line);
   display: inline-block;
@@ -49,7 +40,7 @@
 }
 
 [data-rehype-pretty-code-figure] [data-highlighted-line] {
-  @apply bg-zinc-700/50;
+  @apply bg-foreground/5;
 }
 
 [data-rehype-pretty-code-figure] [data-highlighted-line] span {
@@ -57,7 +48,7 @@
 }
 
 [data-rehype-pretty-code-figure] [data-highlighted-chars] {
-  @apply rounded-md border-zinc-700/70 bg-background/50 px-1 py-px;
+  @apply rounded-md border-border bg-background/50 px-1 py-px;
 }
 
 .dark [data-rehype-pretty-code-figure] [data-highlighted-chars] {
