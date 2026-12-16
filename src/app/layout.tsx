@@ -72,7 +72,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className="min-h-svh overflow-x-hidden bg-background font-sans antialiased">
+      <body
+        className="min-h-svh overflow-x-hidden bg-background font-sans antialiased"
+        suppressHydrationWarning
+      >
         {/* Preserve the brightness of saved color presets before next-themes runs. */}
         <script
           dangerouslySetInnerHTML={{
