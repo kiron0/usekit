@@ -42,7 +42,7 @@ export default function UseWakeLockDemo() {
         <CardContent className="space-y-4 p-0">
           <div className="grid gap-3 md:grid-cols-3">
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Status
               </p>
               <p className="mt-2 text-lg font-semibold">
@@ -50,7 +50,7 @@ export default function UseWakeLockDemo() {
               </p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Best use
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -58,7 +58,7 @@ export default function UseWakeLockDemo() {
               </p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Behavior
               </p>
               <p className="mt-2 text-sm text-muted-foreground">

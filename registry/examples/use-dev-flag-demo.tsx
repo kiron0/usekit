@@ -109,7 +109,7 @@ export default function UseDevFlagDemo() {
                         <h4 className="mb-2 text-sm font-semibold">
                           Debug Information
                         </h4>
-                        <pre className="whitespace-pre-wrap text-xs">
+                        <pre className="text-xs whitespace-pre-wrap">
                           {JSON.stringify(
                             {
                               timestamp: new Date().toISOString(),

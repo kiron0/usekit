@@ -9,11 +9,11 @@ export default function UseTimeOfDayDemo() {
     <div className="flex flex-col items-center justify-center gap-4 p-4">
       <p className="text-lg">
         Current Time of Day:{" "}
-        <span className="rounded-md bg-primary px-1.5 py-0.5 font-bold capitalize text-primary-foreground">
+        <span className="rounded-md bg-primary px-1.5 py-0.5 font-bold text-primary-foreground capitalize">
           {timeOfDay}
         </span>
       </p>
-      <p className="text-balance text-center text-sm text-muted-foreground">
+      <p className="text-center text-sm text-balance text-muted-foreground">
         This hook returns the current time of day as a string, which can be one
         of &quot;morning&quot;, &quot;afternoon&quot;, &quot;evening&quot;, or
         &quot;night&quot; based on the current time. It updates automatically as

@@ -245,7 +245,7 @@ export default function UseResponsiveGridDemo() {
                       <LayoutGrid className="h-4 w-4" aria-hidden="true" />
                       {photo.tag}
                     </div>
-                    <span className="text-xs uppercase tracking-wide opacity-80">
+                    <span className="text-xs tracking-wide uppercase opacity-80">
                       #{photo.id}
                     </span>
                   </div>

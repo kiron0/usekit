@@ -47,7 +47,7 @@ export default function UseSnakeGameDemo() {
           <div className="text-lg font-bold tabular-nums">{score}</div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span className="text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs tracking-wide text-muted-foreground uppercase">
             Difficulty:
           </span>
           {Object.values(Difficulty).map((lvl) => (

@@ -92,7 +92,7 @@ export default function UseBroadcastChannelDemo() {
 
           <div className="grid gap-3 md:grid-cols-2">
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Sender state
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -100,7 +100,7 @@ export default function UseBroadcastChannelDemo() {
               </p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Last received
               </p>
               <p className="mt-2 text-sm font-medium">

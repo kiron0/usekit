@@ -82,7 +82,7 @@ export default function UseMergeRefsDemo() {
         />
         <span
           className={cn(
-            "absolute right-3 top-1/2 -translate-y-1/2 text-sm font-semibold transition-colors duration-300",
+            "absolute top-1/2 right-3 -translate-y-1/2 text-sm font-semibold transition-colors duration-300",
             charCountColor
           )}
         >

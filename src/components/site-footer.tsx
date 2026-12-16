@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site"
 export function SiteFooter() {
   return (
     <footer className="border-grid border-t py-3 md:px-8">
-      <div className="container text-balance text-center text-xs leading-loose text-muted-foreground md:text-left">
+      <div className="container text-center text-xs leading-loose text-balance text-muted-foreground md:text-left">
         Built with{" "}
         <Link
           href="/docs/cli"

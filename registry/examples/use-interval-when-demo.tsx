@@ -22,7 +22,7 @@ export default function UseIntervalWhenDemo() {
         id="toggle-interval"
         title="Click to toggle the timer"
         onClick={() => setWhen(!when)}
-        className="absolute left-0 right-0 top-0 z-10 h-full w-full rounded-full bg-transparent text-4xl font-semibold"
+        className="absolute top-0 right-0 left-0 z-10 h-full w-full rounded-full bg-transparent text-4xl font-semibold"
       >
         {count.toLocaleString("en-US", {
           maximumFractionDigits: 2,
@@ -31,7 +31,7 @@ export default function UseIntervalWhenDemo() {
       </button>
       <Label
         htmlFor="toggle-interval"
-        className="absolute bottom-8 left-0 right-0 cursor-pointer text-center text-base capitalize"
+        className="absolute right-0 bottom-8 left-0 cursor-pointer text-center text-base capitalize"
       >
         {when ? "stop" : "start"}
       </Label>

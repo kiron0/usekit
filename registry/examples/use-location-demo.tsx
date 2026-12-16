@@ -48,7 +48,7 @@ export default function UseLocationDemo() {
             >
               <div className="mr-4">{iconMap[key]}</div>
               <div>
-                <h3 className="text-sm font-medium capitalize tracking-tight">
+                <h3 className="text-sm font-medium tracking-tight capitalize">
                   {key}
                 </h3>
                 <pre className="text-xs leading-4">

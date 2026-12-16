@@ -38,7 +38,7 @@ export default function UseMediaQueryDemo() {
           </div>
         ))}
       </div>
-      <p className="mx-auto text-balance text-center text-muted-foreground">
+      <p className="mx-auto text-center text-balance text-muted-foreground">
         Resize your browser window to see changes.
       </p>
     </div>

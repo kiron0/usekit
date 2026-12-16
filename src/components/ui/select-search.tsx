@@ -47,7 +47,7 @@ export function SelectSearch({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-full justify-between border-input bg-transparent px-3 font-normal outline-none outline-offset-0 hover:bg-transparent focus-visible:outline-[3px]"
+          className="w-full justify-between border-input bg-transparent px-3 font-normal outline-offset-0 outline-none hover:bg-transparent focus-visible:outline-[3px]"
           disabled={disabled}
         >
           <span className={cn("truncate", !value && "text-muted-foreground")}>

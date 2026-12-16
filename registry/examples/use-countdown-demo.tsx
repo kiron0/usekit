@@ -207,7 +207,7 @@ export default function UseCountdownDemo() {
           </Button>
         </div>
       )}
-      <p className="text-balance text-center text-sm text-muted-foreground">
+      <p className="text-center text-sm text-balance text-muted-foreground">
         Check the console to see the countdown tick every second.
       </p>
     </div>

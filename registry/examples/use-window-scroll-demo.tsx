@@ -19,7 +19,7 @@ export default function WindowScrollDemo() {
   return (
     <div>
       <div className="relative flex w-full flex-col items-center justify-center">
-        <div className="fixed left-0 right-0 top-1/3 z-50 mx-auto w-80 space-y-4 rounded-xl border border-dashed border-primary bg-muted/10 p-5 backdrop-blur-sm md:left-auto md:right-5 md:top-20 md:mx-0 xl:right-1/3 xl:top-1/4">
+        <div className="fixed top-1/3 right-0 left-0 z-50 mx-auto w-80 space-y-4 rounded-xl border border-dashed border-primary bg-muted/10 p-5 backdrop-blur-sm md:top-20 md:right-5 md:left-auto md:mx-0 xl:top-1/4 xl:right-1/3">
           <p>
             Current position: {x ?? "Loading..."},{" "}
             {y?.toFixed(0) ?? "Loading..."}

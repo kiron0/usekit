@@ -365,7 +365,7 @@ export default function UsePreventZoomDemo() {
                   height={400}
                   onContextMenu={(e) => e.preventDefault()}
                   draggable={false}
-                  className="aspect-square select-none rounded-lg border"
+                  className="aspect-square rounded-lg border select-none"
                 />
               ))}
             </div>
@@ -416,7 +416,7 @@ export default function UsePreventZoomDemo() {
           </CardHeader>
           <CardContent className="space-y-3 sm:space-y-4">
             <textarea
-              className="h-20 w-full resize-none rounded-lg border p-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 sm:h-24 sm:p-3 sm:text-sm"
+              className="h-20 w-full resize-none rounded-lg border p-2 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none sm:h-24 sm:p-3 sm:text-sm"
               placeholder="Type your content here... Try zooming when protection is enabled."
               defaultValue="This is a text editor where zoom might interfere with the writing experience. When zoom is disabled for this section, users can focus on content without accidentally changing the view scale."
             />

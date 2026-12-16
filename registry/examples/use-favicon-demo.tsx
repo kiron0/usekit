@@ -36,7 +36,7 @@ export default function UseFaviconDemo() {
           </Button>
         ))}
       </div>
-      <p className="text-balance text-center text-muted-foreground">
+      <p className="text-center text-balance text-muted-foreground">
         Click on the buttons above to change the favicon of this page. The
         favicon will be updated in the browser tab.
       </p>

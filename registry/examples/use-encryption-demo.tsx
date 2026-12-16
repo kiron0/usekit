@@ -108,7 +108,7 @@ export function CryptoBox({
         <div className="flex flex-col space-y-2">
           <Label>{opResultLabel}</Label>
           <code
-            className="w-fit cursor-pointer select-none rounded-md bg-muted px-2 py-1 font-mono text-sm"
+            className="w-fit cursor-pointer rounded-md bg-muted px-2 py-1 font-mono text-sm select-none"
             onClick={handleCopy}
             title="Click to copy"
           >

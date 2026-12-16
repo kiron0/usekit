@@ -50,13 +50,13 @@ export default function UseIdleCallbackDemo() {
         <CardContent className="space-y-4 p-0">
           <div className="grid gap-3 md:grid-cols-3">
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Runs
               </p>
               <p className="mt-2 text-lg font-semibold">{runs}</p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Last budget
               </p>
               <p className="mt-2 text-lg font-semibold">
@@ -64,7 +64,7 @@ export default function UseIdleCallbackDemo() {
               </p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Timeout path
               </p>
               <p className="mt-2 text-lg font-semibold">

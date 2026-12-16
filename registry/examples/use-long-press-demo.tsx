@@ -76,14 +76,14 @@ function Demo({ setOpen }: { setOpen: (open: boolean) => void }) {
           className="fixed inset-0 z-[48] bg-black/40 backdrop-blur-sm md:z-[998]"
           onClick={() => setOpen(false)}
         />
-        <dialog className="fixed left-1/2 right-1/2 top-1/2 z-[49] grid h-60 w-[95%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-background p-4 text-muted-foreground shadow-md md:z-[999] md:w-full">
+        <dialog className="fixed top-1/2 right-1/2 left-1/2 z-[49] grid h-60 w-[95%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-background p-4 text-muted-foreground shadow-md md:z-[999] md:w-full">
           <div className="relative flex h-full items-center justify-center">
             <X
               size={18}
-              className="absolute right-1 top-1 cursor-pointer"
+              className="absolute top-1 right-1 cursor-pointer"
               onClick={() => setOpen(false)}
             />
-            <p className="text-balance text-center">
+            <p className="text-center text-balance">
               This is a dialog that opens when you press and hold the button for
               500ms or more. The button also triggers a long press event. Open
               the console to see the logs.

@@ -3,14 +3,7 @@ import * as React from "react"
 export type PayloadDiffChangeType = "added" | "removed" | "changed"
 
 type Primitive =
-  | string
-  | number
-  | boolean
-  | bigint
-  | symbol
-  | null
-  | undefined
-  | Date
+  string | number | boolean | bigint | symbol | null | undefined | Date
 
 type PayloadPathInternal<T, Prefix extends string = ""> = T extends Primitive
   ? never
