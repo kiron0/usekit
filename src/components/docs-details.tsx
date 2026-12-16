@@ -16,9 +16,13 @@ interface DocsDetailsProps {
 }
 
 export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
+  const isCatalog = doc.slugAsParams === "hooks"
   return (
     <div className="flex min-w-0 items-start pb-8">
-      <article className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[1.05rem] sm:text-[15px] md:px-0 lg:py-12">
+      <article
+        data-catalog={isCatalog || undefined}
+        className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[1.05rem] sm:text-[15px] md:px-0 lg:py-12 xl:data-catalog:max-w-[62rem] xl:data-catalog:px-6"
+      >
         <header className="flex flex-col gap-2">
           <div className="flex items-start justify-between gap-2">
             <h1 className="min-w-0 scroll-m-24 text-3xl font-semibold tracking-tight wrap-anywhere">
@@ -49,14 +53,16 @@ export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
         {children}
         <DocsPager doc={doc} />
       </article>
-      <aside className="sticky top-[calc(var(--header-height)+1px)] z-30 hidden h-[90svh] w-72 shrink-0 flex-col gap-4 overflow-hidden overscroll-none pt-4 pb-8 xl:flex">
-        <div className="no-scrollbar flex min-h-0 scroll-fade flex-col gap-8 overflow-y-auto px-12 text-[0.8rem]">
-          {doc.toc && <DashboardTableOfContents toc={toc} />}
-          {doc.slug.startsWith("/docs/hooks/") && (
-            <Contribute slug={doc.slug} />
-          )}
-        </div>
-      </aside>
+      {!isCatalog && (
+        <aside className="sticky top-[calc(var(--header-height)+1px)] z-30 hidden h-[90svh] w-72 shrink-0 flex-col gap-4 overflow-hidden overscroll-none pt-4 pb-8 xl:flex">
+          <div className="no-scrollbar flex min-h-0 scroll-fade flex-col gap-8 overflow-y-auto px-12 text-[0.8rem]">
+            {doc.toc && <DashboardTableOfContents toc={toc} />}
+            {doc.slug.startsWith("/docs/hooks/") && (
+              <Contribute slug={doc.slug} />
+            )}
+          </div>
+        </aside>
+      )}
       <ScrollToTop />
     </div>
   )
