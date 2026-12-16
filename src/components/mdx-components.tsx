@@ -21,6 +21,7 @@ import { ComponentPreview } from "@/components/component-preview"
 import { ComponentSource } from "@/components/component-source"
 import { CopyButton } from "@/components/copy-button"
 import { Development } from "@/components/development"
+import { DocsChart } from "@/components/docs-chart"
 import { HooksList } from "@/components/hooks-list"
 
 const components = {
@@ -34,6 +35,7 @@ const components = {
   ComponentSource,
   ComponentPreview,
   Development,
+  DocsChart,
   HooksList,
   ChangelogNewHooks,
   CodeTabs,
