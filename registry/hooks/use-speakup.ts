@@ -142,9 +142,10 @@ export const useTextToVoice = ({
   const chunksRef = React.useRef<string[]>([])
   const currentChunkIndexRef = React.useRef(0)
 
-  const synth = React.useMemo(() => {
-    if (typeof window === "undefined") return null
-    return window.speechSynthesis
+  const [synth, setSynth] = React.useState<SpeechSynthesis | null>(null)
+
+  React.useEffect(() => {
+    setSynth(window.speechSynthesis ?? null)
   }, [])
 
   React.useEffect(() => {

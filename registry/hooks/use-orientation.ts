@@ -58,9 +58,13 @@ function readOrientation(): OrientationState {
 }
 
 export function useOrientation(): OrientationState {
-  const [orientation, setOrientation] = React.useState(readOrientation)
+  const [orientation, setOrientation] = React.useState<OrientationState>({
+    angle: 0,
+    type: "UNKNOWN",
+  })
   React.useEffect(() => {
     const handleOrientationChange = () => setOrientation(readOrientation())
+    handleOrientationChange()
 
     if (screen.orientation && screen.orientation.addEventListener) {
       screen.orientation.addEventListener("change", handleOrientationChange)

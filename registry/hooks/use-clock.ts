@@ -20,17 +20,18 @@ export function useClock(options?: Options): string {
     enabled = true,
   } = options || {}
 
-  const [time, setTime] = React.useState(() => new Date())
+  const getFormattedTime = React.useCallback(() => {
+    return new Intl.DateTimeFormat(locale, formatOptions).format(new Date())
+  }, [locale, formatOptions])
 
-  React.useEffect(() => {
-    if (!enabled) return
+  const subscribe = React.useCallback(
+    (onTick: () => void) => {
+      if (!enabled) return () => {}
+      const timer = setInterval(onTick, interval)
+      return () => clearInterval(timer)
+    },
+    [interval, enabled]
+  )
 
-    const timer = setInterval(() => {
-      setTime(new Date())
-    }, interval)
-
-    return () => clearInterval(timer)
-  }, [interval, enabled])
-
-  return new Intl.DateTimeFormat(locale, formatOptions).format(time)
+  return React.useSyncExternalStore(subscribe, getFormattedTime, () => "")
 }

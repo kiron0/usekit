@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { createPortal } from "react-dom"
 
 import { cn } from "@/lib/utils"
@@ -7,6 +8,8 @@ import {
   useMousePosition,
   type Position,
 } from "registry/hooks/use-mouse-position"
+
+const subscribeNoop = () => () => {}
 
 export default function UseMousePositionDemo() {
   const {
@@ -49,7 +52,13 @@ export default function UseMousePositionDemo() {
 }
 
 function Demo(props: Position) {
-  if (typeof window === "object") {
+  const container = React.useSyncExternalStore(
+    subscribeNoop,
+    () => document.body,
+    () => null
+  )
+
+  if (container) {
     return createPortal(
       <dialog
         className="z-[49] m-2 block rounded-sm border border-dashed border-primary bg-primary/10 p-4 text-muted-foreground shadow-md backdrop-blur md:z-[999]"
@@ -89,7 +98,7 @@ function Demo(props: Position) {
           </tbody>
         </table>
       </dialog>,
-      document.body
+      container
     )
   }
 

@@ -15,8 +15,9 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { useDarkModeSchedule } from "registry/hooks/use-dark-mode-schedule"
 
-function formatTimeUntil(ms: number | null): string {
-  if (ms === null) return "Manual override"
+function formatTimeUntil(ms: number | null, isOverridden: boolean): string {
+  if (isOverridden) return "Manual override"
+  if (ms === null) return "--"
   const minutes = Math.floor(ms / 60000)
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
@@ -29,20 +30,31 @@ export default function UseDarkModeScheduleDemo() {
   const [darkEnd, setDarkEnd] = React.useState("06:00")
   const [fallbackToSystem, setFallbackToSystem] = React.useState(true)
   const [smoothTransition, setSmoothTransition] = React.useState(false)
+  const [isOverridden, setIsOverridden] = React.useState(false)
 
   const {
     currentTheme,
     isDarkMode,
     isScheduleActive,
     timeUntilSwitch,
-    setTheme,
-    reset,
+    setTheme: applyTheme,
+    reset: resetSchedule,
   } = useDarkModeSchedule({
     darkStartTime: darkStart,
     darkEndTime: darkEnd,
     fallbackToSystem,
     smoothTransition,
   })
+
+  const setTheme = (theme: "light" | "dark" | "system") => {
+    setIsOverridden(true)
+    applyTheme(theme)
+  }
+
+  const reset = () => {
+    setIsOverridden(false)
+    resetSchedule()
+  }
 
   return (
     <div className="w-full space-y-6">
@@ -124,7 +136,7 @@ export default function UseDarkModeScheduleDemo() {
               <p>
                 Next switch in:{" "}
                 <span className="font-semibold text-foreground">
-                  {formatTimeUntil(timeUntilSwitch)}
+                  {formatTimeUntil(timeUntilSwitch, isOverridden)}
                 </span>
               </p>
             </div>

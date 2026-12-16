@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 type PermissionStateValue = "granted" | "denied" | "prompt"
 
 interface PermissionStatusLike {
@@ -43,7 +45,11 @@ export function usePermission(name: string): UsePermissionResult {
   const [error, setError] = React.useState<Error | null>(null)
   const requestId = React.useRef(0)
   const statusRef = React.useRef<PermissionStatusLike | null>(null)
-  const isSupported = React.useMemo(() => getPermissionsApi() !== null, [])
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => getPermissionsApi() !== null,
+    () => false
+  )
 
   const detachStatus = React.useCallback(() => {
     requestId.current++

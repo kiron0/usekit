@@ -11,7 +11,7 @@ function getRandomColor() {
 }
 
 export default function UsePreviousDemo() {
-  const [color, setColor] = React.useState(getRandomColor)
+  const [color, setColor] = React.useState("green")
   const previousColor = usePrevious(color)
 
   const handleClick = () => {

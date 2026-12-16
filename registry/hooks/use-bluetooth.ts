@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 interface Props {
   filters?: BluetoothLEScanFilter[]
   optionalServices?: BluetoothServiceUUID[]
@@ -27,7 +29,11 @@ export function useBluetooth({
   const [isConnected, setIsConnected] = React.useState(false)
   const [error, setError] = React.useState<Error | null>(null)
 
-  const isSupported = !!navigator?.bluetooth
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => !!navigator?.bluetooth,
+    () => false
+  )
 
   const reset = React.useCallback(() => {
     setIsConnected(false)
@@ -36,7 +42,7 @@ export function useBluetooth({
   }, [])
 
   const requestDevice = React.useCallback(async () => {
-    if (!isSupported) return
+    if (!isSupported || !navigator?.bluetooth) return
     try {
       const newDevice = await navigator.bluetooth.requestDevice({
         acceptAllDevices: filters?.length ? false : acceptAllDevices,
