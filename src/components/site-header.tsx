@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Plus } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
 import { buttonVariants } from "@/components/ui/button"
@@ -11,7 +12,7 @@ import { ModeSwitcher } from "@/components/mode-switcher"
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full bg-background">
-      <div className="mx-auto flex h-(--header-height) max-w-[2000px] items-center px-6">
+      <div className="mx-auto flex h-(--header-height) max-w-[2000px] items-center px-4 min-[360px]:px-6">
         <MainNav />
         <MobileNav />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
@@ -33,9 +34,11 @@ export function SiteHeader() {
             href="/docs/installation"
             className={buttonVariants({
               size: "sm",
-              className: "h-[31px] rounded-lg px-2.5 text-[0.8rem]",
+              className:
+                "h-[31px] gap-1 rounded-lg border border-transparent bg-clip-padding px-2.5 text-[0.8rem] hover:bg-primary/80 active:translate-y-px",
             })}
           >
+            <Plus aria-hidden="true" className="size-3.5" />
             Install
           </Link>
         </div>

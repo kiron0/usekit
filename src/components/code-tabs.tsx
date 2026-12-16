@@ -1,6 +1,6 @@
 "use client"
 
-import * as React from "react"
+import type * as React from "react"
 
 import { useConfig } from "@/hooks/use-config"
 import { Tabs } from "@/components/ui/tabs"
@@ -8,17 +8,13 @@ import { Tabs } from "@/components/ui/tabs"
 export function CodeTabs({ children }: React.ComponentProps<typeof Tabs>) {
   const [config, setConfig] = useConfig()
 
-  const installationType = React.useMemo(() => {
-    return config.installationType || "cli"
-  }, [config])
-
   return (
     <Tabs
-      value={installationType}
+      value={config.installationType || "cli"}
       onValueChange={(value) =>
         setConfig({ ...config, installationType: value as "cli" | "manual" })
       }
-      className="relative mt-6 w-full"
+      className="relative mt-6 flex w-full flex-col gap-2"
     >
       {children}
     </Tabs>

@@ -4,8 +4,6 @@ import { useState, type ReactNode } from "react"
 import Link from "next/link"
 import {
   ArrowUpRight,
-  Check,
-  Copy,
   Minus,
   Pause,
   Play,
@@ -16,11 +14,13 @@ import {
   Undo2,
 } from "lucide-react"
 
+import { packageCommands } from "@/lib/package-commands"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
+import { CodeBlockCommand } from "@/components/code-block-command"
 import { useCopyToClipboard } from "registry/hooks/use-copy-to-clipboard"
 import { useCounter } from "registry/hooks/use-counter"
 import { useDebounceCallback } from "registry/hooks/use-debounce-callback"
@@ -41,7 +41,7 @@ function Example({
 }) {
   const slug = hook.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase())
   return (
-    <article className="mb-6 flex break-inside-avoid flex-col gap-5 rounded-3xl bg-card p-5 text-sm text-card-foreground shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10">
+    <article className="mb-6 flex break-inside-avoid flex-col gap-5 rounded-[min(var(--radius-4xl),24px)] bg-card p-5 text-sm text-card-foreground shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10">
       <div>
         <h2 className="text-base leading-snug font-medium">{title}</h2>
         <Link
@@ -109,41 +109,17 @@ function ReadingGoal() {
   )
 }
 
+const installCommands = packageCommands(
+  "npx uselab@latest add use-copy-to-clipboard"
+)!
+
 function InstallCommand() {
-  const [copy, copied] = useCopyToClipboard()
-  const [failed, setFailed] = useState(false)
-  const command = "npx uselab@latest add use-copy-to-clipboard"
+  const [copy] = useCopyToClipboard()
   return (
     <Example title="Install a hook" hook="useCopyToClipboard">
-      <pre className="rounded-xl bg-muted p-3 font-mono text-[13px] break-words whitespace-pre-wrap">
-        {command}
-      </pre>
-      <Button
-        className="rounded-full"
-        onClick={async () => {
-          setFailed(false)
-          try {
-            await copy(command)
-          } catch {
-            setFailed(true)
-          }
-        }}
-      >
-        {copied ? (
-          <>
-            <Check />
-            Copied
-          </>
-        ) : (
-          <>
-            <Copy />
-            Copy command
-          </>
-        )}
-      </Button>
-      {failed && (
-        <p role="alert">Select the command above to copy it manually.</p>
-      )}
+      <div className="overflow-hidden rounded-2xl [&_pre]:wrap-anywhere [&_pre]:whitespace-pre-wrap">
+        <CodeBlockCommand commands={installCommands} copyText={copy} />
+      </div>
     </Example>
   )
 }
@@ -312,6 +288,7 @@ function PixelEditor() {
         <Button
           size="icon-sm"
           variant="secondary"
+          className="rounded-full"
           aria-label="Undo"
           disabled={!canUndo}
           onClick={undo}
@@ -321,6 +298,7 @@ function PixelEditor() {
         <Button
           size="icon-sm"
           variant="secondary"
+          className="rounded-full"
           aria-label="Redo"
           disabled={!canRedo}
           onClick={redo}
@@ -421,7 +399,7 @@ function HookSearch({ hooks }: { hooks: string[] }) {
       <div className="-mx-2 min-h-36" aria-live="polite">
         {matches.map((name) => (
           <Link
-            className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 font-mono text-[13px] transition-colors hover:bg-muted"
+            className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 font-mono text-sm transition-colors hover:bg-muted"
             key={name}
             href={`/docs/hooks/${name}`}
           >
@@ -441,7 +419,7 @@ export function HookShowcase({ hooks }: { hooks: string[] }) {
   return (
     <section
       aria-label="Interactive hook examples"
-      className="flex-1 bg-muted p-4 lg:p-6 dark:bg-background"
+      className="flex-1 bg-muted p-4 [--card-foreground:oklch(0.145_0_0)] [--primary:oklch(0.205_0_0)] lg:p-6 dark:bg-background dark:[--accent:var(--secondary)] dark:[--card-foreground:var(--foreground)] dark:[--primary:oklch(0.922_0_0)]"
     >
       <div className="mx-auto max-w-md gap-6 md:max-w-3xl md:columns-2 lg:max-w-[1600px] lg:columns-3 min-[87.5rem]:columns-4">
         <ReadingGoal />

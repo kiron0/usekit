@@ -1,100 +1,70 @@
 "use client"
 
-import * as React from "react"
-import { CheckIcon, ClipboardIcon } from "lucide-react"
+import { Terminal } from "lucide-react"
 
-import { NpmCommands } from "@/types/unist"
+import type { packageCommands } from "@/lib/package-commands"
 import { useConfig } from "@/hooks/use-config"
-import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CopyButton } from "@/components/copy-button"
+
+interface CodeBlockCommandProps {
+  commands: NonNullable<ReturnType<typeof packageCommands>>
+  copyText?: (command: string) => Promise<void>
+}
 
 export function CodeBlockCommand({
-  __npmCommand__,
-  __yarnCommand__,
-  __pnpmCommand__,
-  __bunCommand__,
-}: React.ComponentProps<"pre"> & NpmCommands) {
+  commands,
+  copyText,
+}: CodeBlockCommandProps) {
   const [config, setConfig] = useConfig()
-  const [hasCopied, setHasCopied] = React.useState(false)
-
-  React.useEffect(() => {
-    if (hasCopied) {
-      const timer = setTimeout(() => setHasCopied(false), 2000)
-      return () => clearTimeout(timer)
-    }
-  }, [hasCopied])
-
-  const packageManager = config.packageManager
-  const tabs = React.useMemo(() => {
-    return {
-      pnpm: __pnpmCommand__,
-      npm: __npmCommand__,
-      yarn: __yarnCommand__,
-      bun: __bunCommand__,
-    }
-  }, [__npmCommand__, __pnpmCommand__, __yarnCommand__, __bunCommand__])
-
-  const copyCommand = React.useCallback(() => {
-    const command = tabs[packageManager]
-
-    if (!command) {
-      return
-    }
-
-    navigator.clipboard.writeText(command)
-    setHasCopied(true)
-  }, [packageManager, tabs])
+  const manager = config.packageManager
 
   return (
-    <div className="relative mt-6 max-h-[650px] overflow-x-auto rounded-xl bg-surface text-foreground">
-      <Tabs
-        value={packageManager}
-        onValueChange={(value) => {
-          setConfig({
-            ...config,
-            packageManager: value as "pnpm" | "npm" | "yarn" | "bun",
-          })
-        }}
-      >
-        <div className="flex items-center justify-between border-b px-3 pt-2.5">
-          <TabsList className="h-7 translate-y-[2px] gap-3 bg-transparent p-0 pl-1">
-            {Object.entries(tabs).map(([key]) => {
-              return (
-                <TabsTrigger
-                  key={key}
-                  value={key}
-                  className="rounded-none border-b border-transparent bg-transparent p-0 pb-1.5 font-mono text-muted-foreground data-[state=active]:border-b-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
-                >
-                  {key}
-                </TabsTrigger>
-              )
-            })}
-          </TabsList>
-        </div>
-        {Object.entries(tabs).map(([key, value]) => {
-          return (
-            <TabsContent key={key} value={key} className="mt-0">
-              <pre className="overflow-x-auto px-4 py-5">
-                <code
-                  className="relative font-mono text-[0.8125rem] leading-6"
-                  data-language="bash"
-                >
-                  {value}
-                </code>
-              </pre>
-            </TabsContent>
-          )
-        })}
-      </Tabs>
-      <Button
-        size="icon"
-        variant="ghost"
-        className="absolute top-2 right-2.5 z-10 size-6 text-foreground hover:bg-muted [&_svg]:size-3"
-        onClick={copyCommand}
-      >
-        <span className="sr-only">Copy</span>
-        {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
-      </Button>
-    </div>
+    <Tabs
+      value={manager}
+      onValueChange={(value) =>
+        setConfig({ ...config, packageManager: value as keyof typeof commands })
+      }
+      className="@container min-w-0 bg-code text-sm text-code-foreground"
+    >
+      <div className="flex items-center gap-1 border-b border-border/50 px-2 py-1 @min-[300px]:gap-2 @min-[300px]:px-3">
+        <span className="hidden size-4 shrink-0 place-items-center rounded-[1px] bg-foreground text-code opacity-70 @min-[270px]:grid">
+          <Terminal aria-hidden="true" className="size-3" />
+        </span>
+        <TabsList
+          aria-label="Package manager"
+          className="no-scrollbar min-w-0 justify-start overflow-x-auto rounded-none bg-transparent p-0"
+        >
+          {Object.keys(commands).map((key) => (
+            <TabsTrigger
+              key={key}
+              value={key}
+              className="h-7 border border-transparent px-1.5 pt-0.5 pb-1 text-foreground/60 hover:text-foreground data-[state=active]:border-input data-[state=active]:shadow-none @min-[300px]:px-2 dark:text-muted-foreground dark:hover:text-foreground dark:data-[state=active]:text-foreground"
+            >
+              {key}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <CopyButton
+          key={manager}
+          value={commands[manager]}
+          copyText={copyText}
+          aria-label="Copy command"
+          className="ml-auto opacity-70 hover:opacity-100"
+        />
+      </div>
+      {Object.entries(commands).map(([key, command]) => (
+        <TabsContent key={key} value={key} className="mt-0">
+          <pre className="no-scrollbar overflow-x-auto overscroll-x-contain px-4 py-3.5">
+            <code
+              className="font-mono text-sm leading-none"
+              data-language="bash"
+            >
+              {command}
+            </code>
+          </pre>
+        </TabsContent>
+      ))}
+    </Tabs>
   )
 }

@@ -1,25 +1,55 @@
 ---
 title: Installation
-description: How to install and use useKit hooks in your project
+description: Add a useKit hook to your React project with the uselab CLI or copy the source by hand.
 ---
 
-**useKit** hooks are designed to be lightweight and dependency-free, allowing you to easily integrate them into your projects without any additional setup. Below are the steps to get started:
+## Add a hook
 
-### Method 1: Copy-Paste
+<CodeTabs>
 
-1. **Browse the Collection**: Visit the [hooks](/docs/hooks) page and find the hook you need.
-2. **Copy the Hook**: Click on the hook you want to use and copy the code.
-3. **Paste into Your Project**: Create a new file in your project's `hooks` directory (e.g., `use-local-storage.tsx`) and paste the code.
-4. **Customize as Needed**: Modify the hook to fit your specific use case.
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
 
-### Method 2: Using uselab CLI (Recommended)
-
-You can quickly add useKit hooks to your project using the uselab CLI:
+<TabsContent value="cli">
 
 ```bash
-npx uselab@latest add [hookName]
+npx uselab@latest add use-counter
 ```
 
-Replace `[hookName]` with the name of the hook you want to add (e.g., `use-local-storage`).
+Run this command from your project root. To install a different hook, replace `use-counter` with its name from the [hooks catalog](/docs/hooks).
 
-This will automatically download the hook and add it to your project.
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the source for useCounter.</Step>
+
+<ComponentSource name="use-counter" />
+
+<Step>Save it as `hooks/use-counter.ts` in your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Use the hook
+
+Import [useCounter](/docs/hooks/use-counter) from the file you just added. Adjust the import path to match your project.
+
+```tsx {3,6}
+"use client"
+
+import { useCounter } from "@/hooks/use-counter"
+
+export function Counter() {
+  const { count, increment } = useCounter(0)
+
+  return <button onClick={increment}>Count: {count}</button>
+}
+```

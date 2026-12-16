@@ -63,14 +63,13 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-svh overflow-x-hidden bg-background font-sans antialiased",
-          fontSans.variable,
-          fontMono.variable
-        )}
-      >
+    <html
+      lang="en"
+      className={cn(fontSans.variable, fontMono.variable)}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body className="min-h-svh overflow-x-hidden bg-background font-sans antialiased">
         {/* Preserve the brightness of saved color presets before next-themes runs. */}
         <script
           dangerouslySetInnerHTML={{

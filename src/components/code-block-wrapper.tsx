@@ -27,12 +27,14 @@ export function CodeBlockWrapper({
       <div className={cn("relative overflow-hidden", className)} {...props}>
         <CollapsibleContent
           forceMount
-          className={cn("overflow-hidden", !isOpened && "max-h-32")}
+          className={cn("overflow-hidden", !isOpened && "max-h-24")}
         >
           <div
             className={cn(
-              "[&_pre]:my-0 [&_pre]:max-h-96 [&_pre]:pb-16",
-              !isOpened ? "[&_pre]:overflow-hidden" : "[&_pre]:overflow-auto"
+              "[&_figure]:m-0 [&_figure]:rounded-none [&_pre]:max-h-72",
+              isOpened
+                ? "[&_pre]:pb-16"
+                : "[&_[data-slot=copy-button]]:hidden [&_pre]:overflow-hidden"
             )}
           >
             {children}
@@ -40,15 +42,15 @@ export function CodeBlockWrapper({
         </CollapsibleContent>
         <div
           className={cn(
-            "pointer-events-none absolute flex items-center justify-center bg-linear-to-b from-transparent to-surface p-2",
-            isOpened ? "inset-x-0 bottom-0 h-12" : "inset-0"
+            "pointer-events-none absolute flex items-center justify-center bg-linear-to-t from-code via-code/60 to-transparent",
+            isOpened ? "inset-x-0 bottom-0 h-14" : "inset-0 pb-4"
           )}
         >
           <CollapsibleTrigger asChild>
             <Button
               variant="outline"
               size="sm"
-              className="pointer-events-auto rounded-lg shadow-none dark:bg-background"
+              className="pointer-events-auto rounded-lg bg-background text-foreground shadow-none hover:bg-muted dark:bg-background dark:hover:bg-muted"
             >
               {isOpened ? "Collapse" : expandButtonTitle}
             </Button>

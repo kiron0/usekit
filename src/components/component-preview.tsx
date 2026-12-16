@@ -55,7 +55,7 @@ export function ComponentPreview({
   return (
     <div
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-2xl border",
+        "group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border text-base",
         className
       )}
       {...props}
@@ -83,7 +83,7 @@ export function ComponentPreview({
         <PreviewComponent Preview={Preview} />
       </div>
       {!hideCode && (
-        <CodeBlockWrapper className="border-t bg-surface [&_pre]:rounded-none">
+        <CodeBlockWrapper className="border-t bg-code">
           {children}
         </CodeBlockWrapper>
       )}

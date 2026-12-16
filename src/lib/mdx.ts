@@ -1,25 +1,46 @@
 import * as runtime from "react/jsx-runtime"
 import { evaluate } from "@mdx-js/mdx"
+import type { Root } from "hast"
 import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
+import { unified, type Transformer } from "unified"
 import { visit } from "unist-util-visit"
 
 import type { UnistTree } from "@/types/unist"
 
 import { rehypeComponent } from "./rehype-component"
-import { rehypeNpmCommand } from "./rehype-npm-command"
 
-// Shiki replaces the original pre with a figure. Keep the source for copying.
-function saveSource() {
-  return (tree: UnistTree) => {
-    visit(tree, (node) => {
-      if (node.tagName !== "pre" || !node.properties) return
-      const code = node.children?.[0]
-      if (code?.tagName === "code") {
-        node.properties.__rawstring__ = code.children?.[0]?.value
-      }
+// Shiki transforms each pre in place. Group them so previews use their own
+// palette without shipping four sets of token colors to the browser.
+function highlightCode(): Transformer<Root> {
+  const prose = unified().use(rehypePrettyCode, {
+    theme: { light: "github-light-default", dark: "vesper" },
+    keepBackground: false,
+  })
+  const preview = unified().use(rehypePrettyCode, {
+    theme: { light: "github-light", dark: "github-dark" },
+    keepBackground: false,
+  })
+  return async (tree, file) => {
+    const examples: Root = { type: "root", children: [] }
+    const snippets: Root = { type: "root", children: [] }
+    visit(tree, "element", (node, _, parent) => {
+      if (node.tagName !== "pre") return
+      const code = node.children[0]
+      if (code?.type !== "element" || code.tagName !== "code") return
+      const text = code.children[0]
+      if (text?.type !== "text") return
+      node.properties.__rawstring__ = text.value
+      const isPreview =
+        parent && "name" in parent && parent.name === "ComponentPreview"
+      const group = isPreview ? examples : snippets
+      group.children.push(node)
     })
+    await Promise.all([
+      snippets.children.length && prose.run(snippets, file),
+      examples.children.length && preview.run(examples, file),
+    ])
   }
 }
 
@@ -30,6 +51,14 @@ function restoreSource() {
       const pre = node.children?.find((child) => child.tagName === "pre")
       if (!pre?.properties) return
       pre.properties.__rawstring__ = node.properties.__rawstring__
+      delete pre.properties.style
+      const code = pre.children?.[0]
+      if (
+        code?.properties &&
+        node.properties.__rawstring__.trimEnd().split("\n").length > 4
+      ) {
+        code.properties["data-line-numbers"] = ""
+      }
       delete node.properties.__rawstring__
     })
   }
@@ -40,20 +69,7 @@ export async function compileDoc(source: string) {
   const { default: Content } = await evaluate(source, {
     ...runtime,
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [
-      rehypeSlug,
-      rehypeComponent,
-      saveSource,
-      [
-        rehypePrettyCode,
-        {
-          theme: { light: "github-light", dark: "github-dark" },
-          keepBackground: false,
-        },
-      ],
-      restoreSource,
-      rehypeNpmCommand,
-    ],
+    rehypePlugins: [rehypeSlug, rehypeComponent, highlightCode, restoreSource],
   })
   return Content
 }
