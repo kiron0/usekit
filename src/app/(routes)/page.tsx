@@ -51,7 +51,7 @@ const hookSlugs = docsConfig.sidebarNav.flatMap((section) =>
 export default function Home() {
   return (
     <>
-      <section className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-6 py-8 text-center md:py-16 lg:py-20 xl:gap-4">
+      <section className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-6 py-8 text-center md:pt-16 lg:pt-20 lg:pb-12 xl:gap-4">
         <Link
           href="/docs/changelog"
           className="inline-flex items-center gap-1 rounded-full border border-transparent bg-muted px-2 py-0.5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:ring-3 focus-visible:ring-ring/50"

@@ -1,9 +1,11 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useId, useState, type ReactNode } from "react"
 import Link from "next/link"
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Minus,
   Pause,
   Play,
@@ -21,11 +23,16 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { CodeBlockCommand } from "@/components/code-block-command"
+import { Icons } from "@/components/icons"
 import { useCopyToClipboard } from "registry/hooks/use-copy-to-clipboard"
 import { useCounter } from "registry/hooks/use-counter"
 import { useDebounceCallback } from "registry/hooks/use-debounce-callback"
 import { useHistoryState } from "registry/hooks/use-history-state"
+import { useInputValue } from "registry/hooks/use-input-value"
 import { useList } from "registry/hooks/use-list"
+import { useObjectState } from "registry/hooks/use-object-state"
+import { usePagination } from "registry/hooks/use-pagination"
+import { useSet } from "registry/hooks/use-set"
 import { useStep } from "registry/hooks/use-step"
 import { useStopwatch } from "registry/hooks/use-stopwatch"
 import { useToggle } from "registry/hooks/use-toggle"
@@ -55,6 +62,16 @@ function Example({
     </article>
   )
 }
+
+const weekdays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+]
 
 function ReadingGoal() {
   const { count, increment, decrement } = useCounter(32)
@@ -101,7 +118,7 @@ function ReadingGoal() {
               )}
               style={{ height: `${(value / Math.max(50, count)) * 78}%` }}
             />
-            {"MTWTFSS"[i]}
+            {weekdays[i][0]}
           </div>
         ))}
       </div>
@@ -415,22 +432,233 @@ function HookSearch({ hooks }: { hooks: string[] }) {
   )
 }
 
+function WeeklySchedule() {
+  const days = useSet(["Monday", "Wednesday", "Friday"])
+  return (
+    <Example title="Repeat schedule" hook="useSet">
+      <div className="grid grid-cols-7 gap-1.5">
+        {weekdays.map((day) => (
+          <Button
+            key={day}
+            aria-label={day}
+            aria-pressed={days.has(day)}
+            className="aspect-square h-auto w-full rounded-full p-0"
+            variant={days.has(day) ? "default" : "secondary"}
+            onClick={() => (days.has(day) ? days.delete(day) : days.add(day))}
+          >
+            {day[0]}
+          </Button>
+        ))}
+      </div>
+      <output className="text-muted-foreground">
+        {days.size === 0
+          ? "Doesn’t repeat"
+          : days.size === 7
+            ? "Every day"
+            : `${days.size} ${days.size === 1 ? "day" : "days"} a week`}
+      </output>
+    </Example>
+  )
+}
+
+function TypePreview() {
+  const [type, update] = useObjectState({ size: 72, weight: 500 })
+  return (
+    <Example title="Type preview" hook="useObjectState">
+      <div
+        className="grid h-32 place-items-center rounded-2xl bg-muted leading-none tracking-tighter"
+        style={{ fontSize: type.size, fontWeight: type.weight }}
+      >
+        Aa
+      </div>
+      <label className="flex items-center gap-3">
+        <span className="w-12">Size</span>
+        <input
+          type="range"
+          aria-valuetext={`${type.size} pixels`}
+          min={24}
+          max={96}
+          value={type.size}
+          onChange={(event) => update({ size: event.target.valueAsNumber })}
+          className="min-w-0 flex-1 cursor-pointer accent-primary"
+        />
+        <span
+          className="w-10 text-right text-muted-foreground tabular-nums"
+          aria-hidden="true"
+        >
+          {type.size}px
+        </span>
+      </label>
+      <label className="flex items-center gap-3">
+        <span className="w-12">Weight</span>
+        <input
+          type="range"
+          min={100}
+          max={900}
+          step={100}
+          value={type.weight}
+          onChange={(event) => update({ weight: event.target.valueAsNumber })}
+          className="min-w-0 flex-1 cursor-pointer accent-primary"
+        />
+        <span
+          className="w-10 text-right text-muted-foreground tabular-nums"
+          aria-hidden="true"
+        >
+          {type.weight}
+        </span>
+      </label>
+    </Example>
+  )
+}
+
+function EventBadge() {
+  const name = useInputValue("Alex Morgan")
+  return (
+    <Example title="Event badge" hook="useInputValue">
+      <div className="relative isolate flex h-36 flex-col justify-between overflow-hidden rounded-2xl bg-primary p-4 text-primary-foreground">
+        <Icons.react
+          aria-hidden="true"
+          className="absolute -top-8 -right-10 -z-10 size-48 -rotate-12 opacity-15"
+        />
+        <span className="text-sm font-medium">React Meetup</span>
+        <div>
+          <p className="truncate text-2xl font-semibold tracking-tight">
+            {name.value.trim() || "Guest"}
+          </p>
+          <p className="font-mono text-xs tracking-widest uppercase">
+            Attendee
+          </p>
+        </div>
+      </div>
+      <Input
+        {...name}
+        aria-label="Badge name"
+        placeholder="Your name"
+        className="rounded-full shadow-none"
+      />
+    </Example>
+  )
+}
+
+const traffic = [
+  { week: "Jun 1–7", visits: [320, 460, 410, 580, 370, 500, 630] },
+  { week: "Jun 8–14", visits: [520, 340, 450, 690, 620, 730, 540] },
+  { week: "Jun 15–21", visits: [360, 540, 480, 720, 610, 810, 940] },
+]
+
+function WeeklyVisits() {
+  const fillId = useId()
+  const pages = usePagination({
+    totalItems: traffic.length,
+    itemsPerPage: 1,
+    initialPage: traffic.length,
+  })
+  const { week, visits } = traffic[pages.startIndex]
+  const total = visits.reduce((sum, count) => sum + count, 0)
+  const line = visits
+    .map((count, index) => `${index * 50},${100 - count / 10}`)
+    .join(" ")
+  return (
+    <Example title="Weekly visits" hook="usePagination">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <output className="text-3xl font-semibold tracking-tight tabular-nums">
+          {total.toLocaleString("en-US")}
+        </output>
+        <div className="flex items-center gap-2">
+          <Button
+            size="icon-sm"
+            variant="outline"
+            className="rounded-full"
+            aria-label="Previous week"
+            disabled={!pages.canPreviousPage}
+            onClick={pages.prevPage}
+          >
+            <ChevronLeft />
+          </Button>
+          <span className="text-xs text-muted-foreground tabular-nums">
+            {week}
+          </span>
+          <Button
+            size="icon-sm"
+            variant="outline"
+            className="rounded-full"
+            aria-label="Next week"
+            disabled={!pages.canNextPage}
+            onClick={pages.nextPage}
+          >
+            <ChevronRight />
+          </Button>
+        </div>
+      </div>
+      <div>
+        <svg
+          viewBox="0 0 300 100"
+          preserveAspectRatio="none"
+          className="h-28 w-full text-primary"
+          role="img"
+          aria-label={`Daily visits from Monday to Sunday: ${visits.join(", ")}`}
+        >
+          <defs>
+            <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+              <stop stopColor="currentColor" stopOpacity=".25" />
+              <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 25H300 M0 50H300 M0 75H300"
+            className="stroke-border"
+            strokeDasharray="3 4"
+          />
+          <polygon points={`0,100 ${line} 300,100`} fill={`url(#${fillId})`} />
+          <polyline
+            points={line}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div
+          className="flex justify-between text-xs text-muted-foreground"
+          aria-hidden="true"
+        >
+          {weekdays.map((day) => (
+            <span key={day}>{day[0]}</span>
+          ))}
+        </div>
+      </div>
+    </Example>
+  )
+}
+
 export function HookShowcase({ hooks }: { hooks: string[] }) {
   return (
     <section
       aria-label="Interactive hook examples"
-      className="flex-1 bg-muted p-4 [--card-foreground:oklch(0.145_0_0)] [--primary:oklch(0.205_0_0)] lg:p-6 dark:bg-background dark:[--accent:var(--secondary)] dark:[--card-foreground:var(--foreground)] dark:[--primary:oklch(0.922_0_0)]"
+      className="relative isolate flex-1 bg-muted px-4 pt-4 pb-16 [--card-foreground:oklch(0.145_0_0)] [--primary:oklch(0.205_0_0)] lg:px-6 lg:pt-6 lg:pb-24 dark:bg-background dark:[--accent:var(--secondary)] dark:[--card-foreground:var(--foreground)] dark:[--primary:oklch(0.922_0_0)]"
     >
-      <div className="mx-auto max-w-md gap-6 md:max-w-3xl md:columns-2 lg:max-w-[1600px] lg:columns-3 min-[87.5rem]:columns-4">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-120 bg-linear-to-b from-background via-muted to-transparent dark:hidden"
+      />
+      <div className="mx-auto max-w-md gap-6 md:max-w-3xl md:columns-2 lg:max-w-[1600px] lg:columns-3 min-[87.5rem]:columns-4 min-[118.75rem]:max-w-[1900px] min-[118.75rem]:columns-5">
         <ReadingGoal />
         <InstallCommand />
+        <PixelEditor />
         <Checklist />
-        <QuickStart />
+        <WeeklySchedule />
         <Timer />
+        <TypePreview />
         <Notifications />
         <HookSearch hooks={hooks} />
-        <PixelEditor />
+        <WeeklyVisits />
+        <EventBadge />
+        <QuickStart />
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background via-muted/50 via-40% to-transparent lg:h-56 dark:via-background/50"
+      />
     </section>
   )
 }
