@@ -28,13 +28,12 @@ export function SiteHeader() {
           </Link>
           <span className="h-4 w-px bg-border" />
           <ModeSwitcher />
-          <span className="hidden h-4 w-px bg-border sm:block" />
+          <span className="h-4 w-px bg-border" />
           <Link
             href="/docs/installation"
             className={buttonVariants({
               size: "sm",
-              className:
-                "hidden h-[31px] rounded-lg px-2.5 text-[0.8rem] sm:inline-flex",
+              className: "h-[31px] rounded-lg px-2.5 text-[0.8rem]",
             })}
           >
             Install
