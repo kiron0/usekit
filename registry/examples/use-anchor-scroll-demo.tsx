@@ -52,7 +52,7 @@ export default function UseAnchorScrollDemo() {
               className="rounded-xl border bg-card p-6 shadow-sm"
             >
               <div className="mb-4 flex items-center gap-2">
-                <h3 className="text-lg font-semibold">Section 1</h3>
+                <h3 className="text-base font-semibold">Section 1</h3>
                 <ArrowDown className="h-4 w-4 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground">
@@ -67,7 +67,7 @@ export default function UseAnchorScrollDemo() {
               className="rounded-xl border bg-card p-6 shadow-sm"
             >
               <div className="mb-4 flex items-center gap-2">
-                <h3 className="text-lg font-semibold">Section 2</h3>
+                <h3 className="text-base font-semibold">Section 2</h3>
                 <ArrowDown className="h-4 w-4 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground">
@@ -82,7 +82,7 @@ export default function UseAnchorScrollDemo() {
               className="rounded-xl border bg-card p-6 shadow-sm"
             >
               <div className="mb-4 flex items-center gap-2">
-                <h3 className="text-lg font-semibold">Section 3</h3>
+                <h3 className="text-base font-semibold">Section 3</h3>
                 <ArrowDown className="h-4 w-4 text-muted-foreground" />
               </div>
               <p className="text-sm text-muted-foreground">

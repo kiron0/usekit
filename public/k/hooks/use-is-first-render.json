@@ -10,11 +10,11 @@
       "variants": {
         "ts": {
           "path": "registry/hooks/use-is-first-render.ts",
-          "content": "import * as React from \"react\"\n\nexport function useIsFirstRender() {\n  const renderRef = React.useRef(true)\n\n  if (renderRef.current === true) {\n    renderRef.current = false\n    return true\n  }\n\n  return renderRef.current\n}\n"
+          "content": "import * as React from \"react\"\n\nexport function useIsFirstRender() {\n  const renderRef = React.useRef(true)\n\n  React.useEffect(() => {\n    renderRef.current = false\n  }, [])\n\n  // eslint-disable-next-line react-hooks/refs -- Report whether a render has committed without scheduling an extra render.\n  return renderRef.current\n}\n"
         },
         "js": {
           "path": "registry/hooks/use-is-first-render.js",
-          "content": "import * as React from \"react\"\n\nexport function useIsFirstRender() {\n  const renderRef = React.useRef(true)\n\n  if (renderRef.current === true) {\n    renderRef.current = false\n    return true\n  }\n\n  return renderRef.current\n}\n"
+          "content": "import * as React from \"react\"\nexport function useIsFirstRender() {\n  const renderRef = React.useRef(true)\n  React.useEffect(() => {\n    renderRef.current = false\n  }, [])\n  // eslint-disable-next-line react-hooks/refs -- Report whether a render has committed without scheduling an extra render.\n  return renderRef.current\n}\n"
         }
       }
     }

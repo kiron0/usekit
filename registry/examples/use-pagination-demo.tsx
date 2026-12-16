@@ -58,7 +58,7 @@ export default function UsePaginationDemo() {
 
   return (
     <div className="mx-auto w-full space-y-6">
-      <h1 className="text-center text-xl font-bold">
+      <h1 className="text-center text-base font-semibold">
         Pagination Demo (100 items)
       </h1>
 

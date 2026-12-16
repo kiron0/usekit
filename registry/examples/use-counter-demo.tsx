@@ -10,8 +10,8 @@ export default function UseCounterDemo() {
 
   return (
     <div className="flex flex-col items-center space-y-6">
-      <h1 className="text-2xl font-bold">Counter</h1>
-      <p className="text-4xl font-bold">{count}</p>
+      <h1 className="text-base font-semibold">Counter</h1>
+      <p className="text-2xl font-bold tabular-nums">{count}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button onClick={increment}>Increment</Button>
         <Button onClick={decrement}>Decrement</Button>

@@ -18,7 +18,7 @@ interface UserPreferences {
 export default function UseCookieStorageDemo() {
   const [username, setUsername] = useCookieStorage("username", "guest", {
     path: "/",
-    expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    days: 7,
     sameSite: "lax",
   })
 
@@ -77,7 +77,7 @@ export default function UseCookieStorageDemo() {
       </div>
 
       <div className="col-span-full flex flex-col items-center justify-center space-y-2">
-        <h3 className="text-lg font-semibold underline">Results</h3>
+        <h3 className="text-base font-semibold underline">Results</h3>
         <div className="space-y-2 text-sm">
           <p>Username: {username}</p>
           <div className="flex items-center gap-2">

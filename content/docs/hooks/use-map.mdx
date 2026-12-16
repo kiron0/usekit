@@ -1,6 +1,6 @@
 ---
 title: useMap
-description: Synchronize and update state based on the Map data structure with useMap.
+description: Keep a Map in state with set, delete, and clear helpers that re-render.
 ---
 
 ## Installation
@@ -85,14 +85,12 @@ export function Component() {
 
 ### Parameters
 
-| Name           | Type               | Description                                                     | Default Value | Optional |
-| -------------- | ------------------ | --------------------------------------------------------------- | ------------- | -------- |
-| `initialState` | `Iterable<[K, V]>` | The initial value for the map. Defaults to an empty map (`[]`). | `[]`          | Yes      |
+| Name           | Type               | Description                    | Default Value | Optional |
+| -------------- | ------------------ | ------------------------------ | ------------- | -------- |
+| `initialState` | `Iterable<[K, V]>` | The initial value for the map. | `[]`          | Yes      |
 
 ### Return Values
 
-| Name     | Type                         | Description                                                                                                        |
-| -------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `set`    | `(key: K, value: V) => this` | Adds or updates a key-value pair in the map. Triggers a re-render.                                                 |
-| `delete` | `(key: K) => boolean`        | Removes a key-value pair from the map. Triggers a re-render. Returns `true` if the key existed, otherwise `false`. |
-| `clear`  | `() => void`                 | Clears the map, removing all key-value pairs. Triggers a re-render.                                                |
+| Name  | Type        | Description                                                                                                                                                                                                                                                                         |
+| ----- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `map` | `Map<K, V>` | A reactive `Map`. Its `set`, `delete` and `clear` methods trigger a re-render. `set(key: K, value: V)` adds or updates a key-value pair. `delete(key: K)` removes a key-value pair and returns `true` if the key existed, otherwise `false`. `clear()` removes all key-value pairs. |

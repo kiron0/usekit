@@ -87,9 +87,7 @@ export function useBreadcrumbs(
     getPathname,
   } = options
 
-  const [pathname, setPathname] = React.useState(() =>
-    getCurrentPathname(getPathname)
-  )
+  const [pathname, setPathname] = React.useState("/")
 
   const [items, setItemsState] = React.useState<BreadcrumbItem[]>(() => {
     if (initialItems) {

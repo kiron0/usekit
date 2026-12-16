@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { useErrorBoundary } from "../../registry/hooks/use-error-boundary"
 
-function Thrower() {
+function Thrower(): never {
   throw new Error("Boom")
 }
 
@@ -22,13 +22,9 @@ describe("useErrorBoundary", () => {
     const Boundary = result.current.ErrorBoundary
 
     render(
-      React.createElement(
-        Boundary,
-        {
-          fallback: React.createElement("div", null, "fallback"),
-        },
-        React.createElement(Thrower)
-      )
+      <Boundary fallback={<div>fallback</div>}>
+        <Thrower />
+      </Boundary>
     )
 
     expect(screen.getByText("fallback")).toBeTruthy()

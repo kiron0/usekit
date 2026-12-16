@@ -76,24 +76,31 @@ The hook automatically:
 
 ## API Reference
 
-### `useOnEnterSubmit(ref, submit, options?)`
+### Parameters
 
-| Parameter | Type                                                                          | Description                                                          |
-| --------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `ref`     | `React.RefObject<HTMLFormElement \| HTMLInputElement \| HTMLTextAreaElement>` | React ref to the form element or any input/textarea within the form. |
-| `submit`  | `() => void`                                                                  | Function to call when Enter is pressed and the form is valid.        |
-| `options` | `UseOnEnterSubmitOptions`                                                     | Optional configuration object (see below).                           |
+| Name      | Type                                                                                  | Description                                                          | Default Value | Optional |
+| --------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------- | -------- |
+| `ref`     | `React.RefObject<HTMLFormElement \| HTMLInputElement \| HTMLTextAreaElement \| null>` | React ref to the form element or any input/textarea within the form. | —             | No       |
+| `submit`  | `() => void`                                                                          | Function to call when Enter is pressed and the form is valid.        | —             | No       |
+| `options` | `UseOnEnterSubmitOptions`                                                             | Optional configuration object (see below).                           | `{}`          | Yes      |
 
 ### Options
 
-| Name             | Type      | Description                                          | Default |
-| ---------------- | --------- | ---------------------------------------------------- | ------- |
-| `preventDefault` | `boolean` | Whether to prevent default form submission behavior. | `true`  |
-| `checkValidity`  | `boolean` | Whether to check form validity before submitting.    | `true`  |
+| Name             | Type      | Description                                          | Default Value | Optional |
+| ---------------- | --------- | ---------------------------------------------------- | ------------- | -------- |
+| `preventDefault` | `boolean` | Whether to prevent default form submission behavior. | `true`        | Yes      |
+| `checkValidity`  | `boolean` | Whether to check form validity before submitting.    | `true`        | Yes      |
 
-### Return value
+### Return Values
 
-This hook returns `void`.
+This hook does not return a value.
+
+## Notes
+
+- The hook automatically excludes textarea fields to allow multi-line input
+- Works with native HTML5 validation attributes (`required`, `pattern`, `type="email"`, etc.)
+- Modifier keys (Shift, Ctrl, Alt, Meta) are ignored — only plain Enter triggers submission
+- The hook finds the form element automatically if you pass a ref to an input/textarea
 
 ## Examples
 
@@ -176,10 +183,3 @@ function MyForm() {
 - Improving form UX by reducing clicks
 - Ensuring validation before submission
 - Building accessible forms that work with keyboard navigation
-
-## Notes
-
-- The hook automatically excludes textarea fields to allow multi-line input
-- Works with native HTML5 validation attributes (`required`, `pattern`, `type="email"`, etc.)
-- Modifier keys (Shift, Ctrl, Alt, Meta) are ignored — only plain Enter triggers submission
-- The hook finds the form element automatically if you pass a ref to an input/textarea

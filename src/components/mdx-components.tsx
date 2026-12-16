@@ -1,9 +1,7 @@
-"use client"
-
 import Link from "next/link"
-import { useMDXComponent } from "next-contentlayer2/hooks"
 
-import type { NpmCommands } from "@/types/unist"
+import { compileDoc } from "@/lib/mdx"
+import { packageCommands } from "@/lib/package-commands"
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -23,11 +21,8 @@ import { ComponentPreview } from "@/components/component-preview"
 import { ComponentSource } from "@/components/component-source"
 import { CopyButton } from "@/components/copy-button"
 import { Development } from "@/components/development"
+import { DocsChart } from "@/components/docs-chart"
 import { HooksList } from "@/components/hooks-list"
-
-interface MdxProps {
-  code: string
-}
 
 const components = {
   Accordion,
@@ -40,35 +35,51 @@ const components = {
   ComponentSource,
   ComponentPreview,
   Development,
+  DocsChart,
   HooksList,
   ChangelogNewHooks,
   CodeTabs,
   ComingSoon,
   CodeBlockWrapper: ({ ...props }) => (
-    <CodeBlockWrapper className="rounded-md border" {...props} />
+    <CodeBlockWrapper className="mt-6 rounded-2xl" {...props} />
   ),
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
       className={cn(
-        "font-heading mt-2 scroll-m-20 text-4xl font-bold",
+        "mt-[1.25em] scroll-m-24 font-heading text-[length:1.6em] leading-[1.3] font-semibold first:mt-0",
         className
       )}
       {...props}
     />
   ),
-  h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+  h2: ({
+    className,
+    children,
+    ...props
+  }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       className={cn(
-        "font-heading mt-12 scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight first:mt-0",
+        "group mt-[1.75em] scroll-m-24 font-heading text-[length:1.25em] leading-[1.4] font-semibold first:mt-0",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {props.id && (
+        <a
+          href={`#${props.id}`}
+          className="ml-2 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+          aria-label={`Link to ${props.id}`}
+        >
+          #
+        </a>
+      )}
+    </h2>
   ),
   h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className={cn(
-        "font-heading mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
+        "mt-[1.25em] scroll-m-24 font-heading text-[length:1.125em] leading-[1.45] font-semibold first:mt-0",
         className
       )}
       {...props}
@@ -77,7 +88,7 @@ const components = {
   h4: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h4
       className={cn(
-        "font-heading mt-8 scroll-m-20 text-lg font-semibold tracking-tight",
+        "mt-[1.25em] scroll-m-24 font-heading leading-[1.5] font-semibold first:mt-0",
         className
       )}
       {...props}
@@ -86,7 +97,7 @@ const components = {
   h5: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h5
       className={cn(
-        "mt-8 scroll-m-20 text-lg font-semibold tracking-tight",
+        "mt-[1.25em] scroll-m-24 text-[length:0.875em] font-medium text-muted-foreground uppercase first:mt-0",
         className
       )}
       {...props}
@@ -95,7 +106,7 @@ const components = {
   h6: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h6
       className={cn(
-        "mt-8 scroll-m-20 text-base font-semibold tracking-tight",
+        "mt-[1.25em] scroll-m-24 text-[length:0.8125em] font-medium text-muted-foreground uppercase first:mt-0",
         className
       )}
       {...props}
@@ -103,28 +114,46 @@ const components = {
   ),
   a: ({ className, ...props }: React.HTMLAttributes<HTMLAnchorElement>) => (
     <a
-      className={cn("font-medium underline underline-offset-4", className)}
+      className={cn(
+        "font-medium underline decoration-current/30 underline-offset-4 hover:decoration-current",
+        className
+      )}
       {...props}
     />
   ),
   p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
     <p
-      className={cn("leading-7 [&:not(:first-child)]:mt-6", className)}
+      className={cn(
+        "mt-[1.25em] first:mt-0 [:is(h1,h2,h3,h4,h5,h6)+&]:mt-[1em]",
+        className
+      )}
       {...props}
     />
   ),
   ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
-    <ul className={cn("my-6 ml-6 list-disc", className)} {...props} />
+    <ul
+      className={cn("mt-[1.25em] list-disc ps-[1.5em] first:mt-0", className)}
+      {...props}
+    />
   ),
   ol: ({ className, ...props }: React.HTMLAttributes<HTMLOListElement>) => (
-    <ol className={cn("my-6 ml-6 list-decimal", className)} {...props} />
+    <ol
+      className={cn(
+        "mt-[1.25em] list-decimal ps-[1.5em] first:mt-0",
+        className
+      )}
+      {...props}
+    />
   ),
   li: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <li className={cn("mt-2", className)} {...props} />
+    <li className={cn("mt-[0.5em] ps-[0.4em]", className)} {...props} />
+  ),
+  strong: (props: React.ComponentProps<"strong">) => (
+    <strong className="font-semibold" {...props} />
   ),
   blockquote: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <blockquote
-      className={cn("mt-6 border-l-2 pl-6 italic", className)}
+      className={cn("mt-[1.25em] border-s-2 ps-[1em]", className)}
       {...props}
     />
   ),
@@ -135,10 +164,9 @@ const components = {
   }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={cn("select-none rounded-xl border", className)}
+      className={cn("rounded-xl border select-none", className)}
       alt={alt}
       draggable={false}
-      onContextMenu={(e) => e.preventDefault()}
       {...props}
     />
   ),
@@ -146,10 +174,10 @@ const components = {
     <hr className="my-4 md:my-8" {...props} />
   ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 w-full overflow-auto">
+    <div className="my-6 w-full md:overflow-auto">
       <table
         className={cn(
-          "relative w-max min-w-full border text-sm md:text-base",
+          "mdx-table relative w-full text-sm leading-[1.5] wrap-anywhere tabular-nums",
           className
         )}
         {...props}
@@ -157,15 +185,12 @@ const components = {
     </div>
   ),
   tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
-    <tr
-      className={cn("last:border-b-none m-0 border-b", className)}
-      {...props}
-    />
+    <tr className={cn("border-b", className)} {...props} />
   ),
   th: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <th
       className={cn(
-        "p-4 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-2 py-2 text-start align-bottom font-medium wrap-normal first:ps-0 last:pe-0 [&[align=center]]:text-center [&[align=right]]:text-right",
         className
       )}
       {...props}
@@ -174,7 +199,7 @@ const components = {
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "max-w-72 p-4 text-left [&[align=center]]:text-center [&[align=right]]:text-right",
+        "text-start align-top md:max-w-72 md:px-2 md:py-3 md:first:ps-0 md:first:wrap-normal md:last:pe-0 md:[&[align=center]]:text-center md:[&[align=right]]:text-right",
         className
       )}
       {...props}
@@ -182,35 +207,17 @@ const components = {
   ),
   pre: ({
     className,
-    __npmCommand__,
-    __yarnCommand__,
-    __pnpmCommand__,
-    __bunCommand__,
     __rawstring__,
     ...props
-  }: React.HTMLAttributes<HTMLPreElement> & {
-    __rawstring__?: string
-    __withMeta__?: boolean
-  } & NpmCommands) => {
-    const isNpmCommand =
-      __npmCommand__ && __yarnCommand__ && __pnpmCommand__ && __bunCommand__
-
-    if (isNpmCommand) {
-      return (
-        <CodeBlockCommand
-          __npmCommand__={__npmCommand__}
-          __yarnCommand__={__yarnCommand__}
-          __pnpmCommand__={__pnpmCommand__}
-          __bunCommand__={__bunCommand__}
-        />
-      )
-    }
+  }: React.HTMLAttributes<HTMLPreElement> & { __rawstring__?: string }) => {
+    const commands = __rawstring__ && packageCommands(__rawstring__.trimEnd())
+    if (commands) return <CodeBlockCommand commands={commands} />
 
     return (
       <>
         <pre
           className={cn(
-            "mt-6 max-h-[650px] overflow-x-auto rounded-xl bg-zinc-950 py-4 dark:bg-zinc-900",
+            "no-scrollbar max-h-[650px] min-w-0 overflow-auto overscroll-x-contain px-4 py-3.5 outline-none has-[[data-highlighted-line]]:px-0 has-[[data-line-numbers]]:px-0",
             className
           )}
           {...props}
@@ -218,7 +225,7 @@ const components = {
         {__rawstring__ && (
           <CopyButton
             value={__rawstring__}
-            className="absolute right-4 top-4"
+            className="absolute top-3 right-2 bg-code text-code-foreground"
           />
         )}
       </>
@@ -227,31 +234,32 @@ const components = {
   code: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <code
       className={cn(
-        "relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm",
+        "font-mono",
+        !("data-language" in props) &&
+          "rounded-[0.35em] bg-muted px-[0.3em] py-[0.125em] text-[length:0.85em]",
         className
       )}
-      data-line-numbers
       {...props}
     />
   ),
   Callout,
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
     <h3
-      className={cn(
-        "font-heading mt-8 scroll-m-20 text-xl font-semibold tracking-tight",
-        className
-      )}
+      className={cn("scroll-m-24 text-[length:1em] font-medium", className)}
       {...props}
     />
   ),
   Steps: ({ ...props }) => (
     <div
-      className="[&>h3]:step steps mb-12 ml-4 border-l pl-8 [counter-reset:step]"
+      className="steps mt-6 [counter-reset:step] md:ml-4 md:border-l md:pl-8"
       {...props}
     />
   ),
   Tabs: ({ className, ...props }: React.ComponentProps<typeof Tabs>) => (
-    <Tabs className={cn("relative mt-6 w-full", className)} {...props} />
+    <Tabs
+      className={cn("relative mt-6 flex w-full flex-col gap-2", className)}
+      {...props}
+    />
   ),
   TabsList: ({
     className,
@@ -259,7 +267,7 @@ const components = {
   }: React.ComponentProps<typeof TabsList>) => (
     <TabsList
       className={cn(
-        "w-full justify-start rounded-none border-b bg-transparent p-0",
+        "w-fit justify-start gap-6 rounded-none bg-transparent px-0 py-[3px]",
         className
       )}
       {...props}
@@ -267,15 +275,18 @@ const components = {
   ),
   TabsTrigger: ({
     className,
+    children,
     ...props
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none",
+        "h-[calc(100%-1px)] rounded-none border-b-2 border-transparent bg-transparent px-0 pb-3 text-[length:1em] text-muted-foreground hover:text-primary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none",
         className
       )}
       {...props}
-    />
+    >
+      {props.value === "cli" && children === "CLI" ? "Command" : children}
+    </TabsTrigger>
   ),
   TabsContent: ({
     className,
@@ -283,7 +294,7 @@ const components = {
   }: React.ComponentProps<typeof TabsContent>) => (
     <TabsContent
       className={cn(
-        "relative [&_h3.font-heading]:text-base [&_h3.font-heading]:font-semibold",
+        "relative mt-0 min-w-0 [&>figure:first-child]:mt-0",
         className
       )}
       {...props}
@@ -291,7 +302,10 @@ const components = {
   ),
   Link: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
     <Link
-      className={cn("font-medium underline underline-offset-4", className)}
+      className={cn(
+        "font-medium underline decoration-current/30 underline-offset-4 hover:decoration-current",
+        className
+      )}
       {...props}
     />
   ),
@@ -306,12 +320,11 @@ const components = {
   ),
 }
 
-export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code)
-
+export async function Mdx({ source }: { source: string }) {
+  const Content = await compileDoc(source)
   return (
-    <div className="mdx">
-      <Component components={components} />
+    <div className="mdx min-w-0 flex-1 pb-16 text-[length:1em] leading-[1.75] wrap-break-word sm:pb-0">
+      <Content components={components} />
     </div>
   )
 }

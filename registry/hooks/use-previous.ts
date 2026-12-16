@@ -12,5 +12,6 @@ export function usePrevious<T>(
     previousRef.current = newValue
   }, [newValue])
 
+  // eslint-disable-next-line react-hooks/refs -- Read the last committed value before the effect records this render.
   return previousRef.current
 }

@@ -43,11 +43,9 @@ describe("useTextDirection", () => {
     })
 
     const { container } = render(
-      React.createElement(
-        TextDirectionProvider,
-        { direction: "rtl" },
-        React.createElement("span", null, "content")
-      )
+      <TextDirectionProvider direction="rtl">
+        <span>content</span>
+      </TextDirectionProvider>
     )
 
     expect(container.firstElementChild?.getAttribute("dir")).toBe("rtl")

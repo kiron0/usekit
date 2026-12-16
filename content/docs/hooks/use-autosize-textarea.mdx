@@ -1,6 +1,6 @@
 ---
 title: useAutosizeTextarea
-description: Automatically resize a textarea to fit its content with useAutosizeTextarea.
+description: Grow and shrink a textarea to fit its content as the user types.
 ---
 
 <ComponentPreview name="use-autosize-textarea-demo" />
@@ -73,9 +73,19 @@ export function Component() {
 
 ### Parameters
 
-| Name           | Type                             | Description                                                                  | Default Value             | Optional |
-| -------------- | -------------------------------- | ---------------------------------------------------------------------------- | ------------------------- | -------- |
-| `ref`          | `RefObject<HTMLTextAreaElement>` | A React ref object pointing to the `<textarea>` element to resize.           | **Required**              | No       |
-| `maxHeight`    | `number`                         | The maximum height (in pixels) the textarea can grow to.                     | `Number.MAX_SAFE_INTEGER` | Yes      |
-| `borderWidth`  | `number`                         | The width (in pixels) of the textarea's border, used for height adjustments. | `0`                       | Yes      |
-| `dependencies` | `DependencyList`                 | An array of dependencies to trigger resizing when they change.               | `[]` (empty array)        | Yes      |
+| Name      | Type    | Description                           | Default Value | Optional |
+| --------- | ------- | ------------------------------------- | ------------- | -------- |
+| `options` | `Props` | Configuration object described below. | —             | No       |
+
+### Options
+
+| Name           | Type                                           | Description                                                                  | Default Value             | Optional |
+| -------------- | ---------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------- | -------- |
+| `ref`          | `React.RefObject<HTMLTextAreaElement \| null>` | A React ref object pointing to the `<textarea>` element to resize.           | —                         | No       |
+| `maxHeight`    | `number`                                       | The maximum height (in pixels) the textarea can grow to.                     | `Number.MAX_SAFE_INTEGER` | Yes      |
+| `borderWidth`  | `number`                                       | The width (in pixels) of the textarea's border, used for height adjustments. | `0`                       | Yes      |
+| `dependencies` | `React.DependencyList`                         | An array of dependencies to trigger resizing when they change.               | —                         | No       |
+
+### Return Values
+
+This hook does not return a value.

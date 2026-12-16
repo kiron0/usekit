@@ -11,13 +11,13 @@ interface LoadTiming {
 type PageLoadEvent = "dom-content-loaded" | "load" | "complete"
 
 export function usePageLoadTime() {
-  const [timings, setTimings] = React.useState<LoadTiming>({
+  const [timings, setTimings] = React.useState<LoadTiming>(() => ({
     navigationStart: Date.now(),
     domContentLoaded: null,
     load: null,
     domComplete: null,
     total: null,
-  })
+  }))
 
   const [isLoaded, setIsLoaded] = React.useState(false)
 

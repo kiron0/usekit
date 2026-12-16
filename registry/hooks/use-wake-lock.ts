@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 type WakeLockType = "screen"
 
 interface WakeLockSentinelLike {
@@ -57,7 +59,11 @@ export function useWakeLock(
   const [error, setError] = React.useState<Error | null>(null)
   const sentinelRef = React.useRef<WakeLockSentinelLike | null>(null)
   const desiredRef = React.useRef(false)
-  const isSupported = React.useMemo(() => getWakeLockSupport() !== null, [])
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => getWakeLockSupport() !== null,
+    () => false
+  )
 
   const releaseCurrent = React.useCallback(async (clearDesired: boolean) => {
     const sentinel = sentinelRef.current

@@ -1,6 +1,6 @@
 ---
 title: useMediaQuery
-description: Subscribe and respond to media query changes with useMediaQuery.
+description: Match a CSS media query and update when the result changes.
 ---
 
 <ComponentPreview name="use-media-query-demo" />
@@ -84,12 +84,12 @@ export function Component() {
 
 ### Parameters
 
-| Name    | Type     | Description                        | Default Value          | Optional |
-| ------- | -------- | ---------------------------------- | ---------------------- | -------- |
-| `query` | `string` | The media query to listen changes. | `"(max-width: 768px)"` | No       |
+| Name    | Type     | Description                        | Default Value | Optional |
+| ------- | -------- | ---------------------------------- | ------------- | -------- |
+| `query` | `string` | The media query to listen changes. | —             | No       |
 
 ### Return Values
 
-| Type      | Description                                                                                         |
-| --------- | --------------------------------------------------------------------------------------------------- |
-| `boolean` | Returns a boolean value indicating whether the media query matches the current state of the device. |
+| Name            | Type      | Description                                                                                         |
+| --------------- | --------- | --------------------------------------------------------------------------------------------------- |
+| `isSmallDevice` | `boolean` | Returns a boolean value indicating whether the media query matches the current state of the device. |

@@ -24,6 +24,16 @@ describe("useClipboardHistory", () => {
     })
   })
 
+  it("does not expose the previous history after switching storage keys", () => {
+    const { result, rerender } = renderHook(
+      ({ key }) => useClipboardHistory({ storageKey: key }),
+      { initialProps: { key: "first" } }
+    )
+    act(() => result.current.push("private"))
+    rerender({ key: "second" })
+    expect(result.current.list).toEqual([])
+  })
+
   it("pushes, dedupes, pulls from the clipboard, and securely clears history", async () => {
     const { result } = renderHook(() =>
       useClipboardHistory({ size: 3, secureClear: true })

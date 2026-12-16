@@ -98,60 +98,51 @@ export function UserSettingsForm() {
 
 ## API Reference
 
-### `usePayloadDiffGuard(dbPayload, inputPayload, options?)`
+### Parameters
 
-Designed for forms and admin tools where you want to detect _structural_ and _value_ changes between a canonical payload (DB / server) and a local input payload before firing network calls.
+| Name           | Type                            | Description                                                            | Default Value | Optional |
+| -------------- | ------------------------------- | ---------------------------------------------------------------------- | ------------- | -------- |
+| `dbPayload`    | `T`                             | Canonical payload, usually what you fetched from your API or database. | —             | No       |
+| `inputPayload` | `T`                             | Current local payload, usually your form state.                        | —             | No       |
+| `options`      | `UsePayloadDiffGuardOptions<T>` | Configuration to ignore noisy paths.                                   | `{}`          | Yes      |
 
-#### Parameters
+### Options
 
-```ts
-type PayloadPath<T> = /* derived string-union of JSON-style paths */
+| Name         | Type                                                            | Description                                    | Default Value | Optional |
+| ------------ | --------------------------------------------------------------- | ---------------------------------------------- | ------------- | -------- |
+| `ignorePath` | `(path: PayloadPath<T>, entry: PayloadDiffEntry<T>) => boolean` | Return `true` to exclude a path from the diff. | —             | Yes      |
 
-interface PayloadDiffEntry<T> {
-  path: PayloadPath<T>
-  dbValue: unknown
-  inputValue: unknown
-  type: "added" | "removed" | "changed"
-}
+### Return Values
 
-interface UsePayloadDiffGuardOptions<T> {
-  ignorePath?: (path: PayloadPath<T>, entry: PayloadDiffEntry<T>) => boolean
-}
-```
+| Name            | Type                                                          | Description                                                                                              |
+| --------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `hasChanges`    | `boolean`                                                     | `true` if there is at least one structural or value difference between the two payloads.                 |
+| `isPristine`    | `boolean`                                                     | Convenience inverse of `hasChanges`, ideal for disabling submit buttons.                                 |
+| `diffs`         | `PayloadDiffEntry<T>[]`                                       | Flat list of all differences with JSON-style paths like `user.email` or `items[0].price`.                |
+| `changedPaths`  | `PayloadPath<T>[]`                                            | Unique list of changed paths derived from `diffs`, strongly typed per payload shape.                     |
+| `added`         | `PayloadDiffEntry<T>[]`                                       | Entries where the input introduced a new value that DB did not have.                                     |
+| `removed`       | `PayloadDiffEntry<T>[]`                                       | Entries where DB had a value and the input removed it.                                                   |
+| `changed`       | `PayloadDiffEntry<T>[]`                                       | Entries where both sides exist but values differ.                                                        |
+| `preventSubmit` | `(onSubmit: () => void \| Promise<void>) => Promise<boolean>` | Helper that skips your callback when there are no changes and returns whether a submission actually ran. |
 
-| Name           | Type                             | Description                                                            |
-| -------------- | -------------------------------- | ---------------------------------------------------------------------- |
-| `dbPayload`    | `T`                              | Canonical payload, usually what you fetched from your API or database. |
-| `inputPayload` | `T`                              | Current local payload, usually your form state.                        |
-| `options`      | `UsePayloadDiffGuardOptions<T>?` | Optional configuration to ignore noisy paths.                          |
+### Types
 
-#### Return value
+#### `PayloadPath<T>`
 
-```ts
-interface UsePayloadDiffGuardResult<T> {
-  hasChanges: boolean
-  isPristine: boolean
-  diffs: PayloadDiffEntry<T>[]
-  changedPaths: PayloadPath<T>[]
-  added: PayloadDiffEntry<T>[]
-  removed: PayloadDiffEntry<T>[]
-  changed: PayloadDiffEntry<T>[]
-  preventSubmit: (onSubmit: () => void | Promise<void>) => Promise<boolean>
-}
-```
+Derived string-union of JSON-style paths.
 
-| Name            | Type                             | Description                                                                                              |
-| --------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `hasChanges`    | `boolean`                        | `true` if there is at least one structural or value difference between the two payloads.                 |
-| `isPristine`    | `boolean`                        | Convenience inverse of `hasChanges`, ideal for disabling submit buttons.                                 |
-| `diffs`         | `PayloadDiffEntry<T>[]`          | Flat list of all differences with JSON-style paths like `user.email` or `items[0].price`.                |
-| `changedPaths`  | `PayloadPath<T>[]`               | Unique list of changed paths derived from `diffs`, strongly typed per payload shape.                     |
-| `added`         | `PayloadDiffEntry<T>[]`          | Entries where the input introduced a new value that DB did not have.                                     |
-| `removed`       | `PayloadDiffEntry<T>[]`          | Entries where DB had a value and the input removed it.                                                   |
-| `changed`       | `PayloadDiffEntry<T>[]`          | Entries where both sides exist but values differ.                                                        |
-| `preventSubmit` | `(onSubmit) => Promise<boolean>` | Helper that skips your callback when there are no changes and returns whether a submission actually ran. |
+#### `PayloadDiffEntry<T>`
+
+| Name         | Type                                | Description                        |
+| ------------ | ----------------------------------- | ---------------------------------- |
+| `path`       | `PayloadPath<T>`                    | JSON-style path of the difference. |
+| `dbValue`    | `unknown`                           | Value in the canonical payload.    |
+| `inputValue` | `unknown`                           | Value in the input payload.        |
+| `type`       | `"added" \| "removed" \| "changed"` | Kind of difference.                |
 
 ## Notes
+
+Designed for forms and admin tools where you want to detect _structural_ and _value_ changes between a canonical payload (DB / server) and a local input payload before firing network calls.
 
 - The diff algorithm walks objects and arrays recursively, building stable JSON paths (e.g. `profile.bio`, `items[2].sku`).
 - Only changed paths are emitted—unchanged branches are omitted so review UIs stay focused.

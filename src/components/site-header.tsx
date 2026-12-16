@@ -1,41 +1,46 @@
 import Link from "next/link"
+import { Plus } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
-import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { CommandMenu } from "@/components/command-menu"
 import { Icons } from "@/components/icons"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
-import { ThemeCustomizer } from "@/components/theme-customizer"
+import { ModeSwitcher } from "@/components/mode-switcher"
 
 export function SiteHeader() {
   return (
-    <header className="border-grid sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container-wrapper">
-        <div className="container flex h-14 items-center">
-          <MainNav />
-          <MobileNav />
-          <div className="flex flex-1 items-center justify-between gap-2 md:justify-end">
-            <div className="w-full flex-1 md:w-auto md:flex-none">
-              <CommandMenu />
-            </div>
-            <nav className="flex items-center gap-0.5">
-              <Link
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  buttonVariants({ variant: "ghost", size: "icon" }),
-                  "size-8 px-0"
-                )}
-              >
-                <Icons.gitHub className="size-4" />
-                <span className="sr-only">GitHub</span>
-              </Link>
-              <ThemeCustomizer />
-            </nav>
-          </div>
+    <header className="sticky top-0 z-50 w-full bg-background">
+      <div className="mx-auto flex h-(--header-height) max-w-[2000px] items-center px-4 min-[360px]:px-6">
+        <MainNav />
+        <MobileNav />
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <CommandMenu />
+          <span className="ml-2 hidden h-4 w-px bg-border lg:block" />
+          <Link
+            href={siteConfig.links.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
+          >
+            <Icons.gitHub className="size-4" />
+          </Link>
+          <span className="h-4 w-px bg-border" />
+          <ModeSwitcher />
+          <span className="h-4 w-px bg-border" />
+          <Link
+            href="/docs/installation"
+            className={buttonVariants({
+              size: "sm",
+              className:
+                "h-[31px] gap-1 rounded-lg border border-transparent bg-clip-padding px-2.5 text-[0.8rem] hover:bg-primary/80 active:translate-y-px",
+            })}
+          >
+            <Plus aria-hidden="true" className="size-3.5" />
+            Install
+          </Link>
         </div>
       </div>
     </header>

@@ -120,7 +120,7 @@ export default function UseMultiStepFormDemo() {
       <div className="space-y-2">
         {currentStep === 0 && (
           <>
-            <h2 className="text-lg font-medium">
+            <h2 className="text-base font-semibold">
               Welcome! What&apos;s your name?
             </h2>
             <Input
@@ -140,7 +140,7 @@ export default function UseMultiStepFormDemo() {
 
         {currentStep === 1 && (
           <>
-            <h2 className="text-lg font-medium">Contact Information</h2>
+            <h2 className="text-base font-semibold">Contact Information</h2>
             <Input
               type="email"
               value={userData.email}
@@ -159,7 +159,7 @@ export default function UseMultiStepFormDemo() {
 
         {currentStep === 2 && (
           <>
-            <h2 className="text-lg font-medium">Your Role</h2>
+            <h2 className="text-base font-semibold">Your Role</h2>
             <Select
               value={userData.role}
               onValueChange={(value) =>
@@ -185,7 +185,7 @@ export default function UseMultiStepFormDemo() {
 
         {currentStep === 3 && (
           <>
-            <h2 className="text-lg font-medium">Notification Preferences</h2>
+            <h2 className="text-base font-semibold">Notification Preferences</h2>
             <div className="flex items-center gap-2">
               <Checkbox
                 id="notifications"

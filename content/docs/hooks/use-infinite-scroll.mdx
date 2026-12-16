@@ -1,6 +1,6 @@
 ---
 title: useInfiniteScroll
-description: Implement infinite scrolling functionality with the useInfiniteScroll hook, allowing for dynamic loading of content as the user scrolls.
+description: Load more content as the user nears the end of a list.
 ---
 
 <ComponentPreview name="use-infinite-scroll-demo" showFullScreen />
@@ -85,15 +85,21 @@ export function Component() {
 
 ### Parameters
 
+| Name      | Type      | Description                        | Default Value | Optional |
+| --------- | --------- | ---------------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration object for the hook. | —             | No       |
+
+### Options
+
 | Name         | Type         | Description                                                                                              | Default Value | Optional |
 | ------------ | ------------ | -------------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `onLoadMore` | `() => void` | Callback function to load more content when the user scrolls near the bottom of the page.                | -             | No       |
-| `isLoading`  | `boolean`    | Indicates whether content is currently being loaded. This can be used to prevent multiple load requests. | `false`       | Yes      |
-| `hasMore`    | `boolean`    | Indicates whether there is more content to load. If `false`, the hook will not trigger further loading.  | `true`        | Yes      |
-| `threshold`  | `number`     | The distance from the bottom of the page at which to trigger loading more content. Default is `100`.     | `100`         | Yes      |
+| `onLoadMore` | `() => void` | Callback function to load more content when the user scrolls near the bottom of the page.                | —             | No       |
+| `isLoading`  | `boolean`    | Indicates whether content is currently being loaded. This can be used to prevent multiple load requests. | —             | No       |
+| `hasMore`    | `boolean`    | Indicates whether there is more content to load. If `false`, the hook will not trigger further loading.  | —             | No       |
+| `threshold`  | `number`     | The `IntersectionObserver` threshold at which to trigger loading more content.                           | `0.1`         | Yes      |
 
 ### Return Values
 
-| Name  | Type                                      | Description                                                                                                                     |
-| ----- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `ref` | `React.RefObject<HTMLDivElement \| null>` | A ref to be attached to the scrollable container. This is used to monitor the scroll position and trigger loading more content. |
+| Name  | Type                                      | Description                                                                                                                |
+| ----- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `ref` | `React.RefObject<HTMLDivElement \| null>` | A ref to be attached to the trigger element. This is used to monitor the scroll position and trigger loading more content. |

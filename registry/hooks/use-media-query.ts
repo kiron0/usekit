@@ -1,9 +1,7 @@
 import * as React from "react"
 
 export function useMediaQuery(query: string): boolean {
-  const getDefaultSnapshot = () => false
-
-  const getServerSnapshot = React.useCallback(getDefaultSnapshot, [])
+  const getServerSnapshot = React.useCallback(() => false, [])
 
   const mediaQueryList = React.useMemo(() => {
     if (typeof window === "undefined") {
@@ -26,7 +24,7 @@ export function useMediaQuery(query: string): boolean {
 
   const getSnapshot = React.useCallback(() => {
     if (!mediaQueryList) {
-      return getDefaultSnapshot()
+      return false
     }
     return mediaQueryList.matches
   }, [mediaQueryList])

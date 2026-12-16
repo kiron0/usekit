@@ -1,100 +1,114 @@
 "use client"
 
+import { useLayoutEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { SidebarNavItem } from "@/types/nav"
-import { type DocsConfig } from "@/config/docs"
+import type { DocsConfig } from "@/config/docs"
 import { cn } from "@/lib/utils"
+
+const scrollKey = "docs-sidebar-scroll"
+
+function restorePosition(nav: HTMLElement, pathname: string) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(scrollKey) ?? "null")
+    if (saved?.pathname === pathname && Number.isFinite(saved.scrollTop)) {
+      nav.scrollTop = saved.scrollTop
+      return
+    }
+  } catch {
+    // Storage can be unavailable in private browsing.
+  }
+
+  const active = nav.querySelector('[aria-current="page"]')
+  if (!active) return
+
+  const viewport = nav.getBoundingClientRect()
+  const link = active.getBoundingClientRect()
+  if (link.top < viewport.top || link.bottom > viewport.bottom) {
+    nav.scrollTop +=
+      link.top - viewport.top - (viewport.height - link.height) / 2
+  }
+}
 
 export function DocsNav({ config }: { config: DocsConfig }) {
   const pathname = usePathname()
+  const ref = useRef<HTMLElement>(null)
 
-  const items = config.sidebarNav
+  useLayoutEffect(() => {
+    const nav = ref.current
+    if (!nav) return
 
-  return items.length ? (
-    <div className="flex flex-col gap-6">
-      {items.map((item, index) => (
-        <div key={index} className="flex flex-col gap-1">
-          <h4 className="rounded-md px-2 py-1 text-sm font-semibold text-muted-foreground">
-            {item.title}
-          </h4>
-          {item?.items?.length && (
-            <DocsNavItems items={item?.items} pathname={pathname} />
-          )}
-        </div>
+    // The shared layout keeps its scroll position between docs pages.
+    // Save only when leaving instead of writing to storage on every scroll.
+    function savePosition() {
+      if (!nav?.clientHeight) return
+      try {
+        sessionStorage.setItem(
+          scrollKey,
+          JSON.stringify({ pathname, scrollTop: nav.scrollTop })
+        )
+      } catch {
+        // Navigation still works when storage is blocked.
+      }
+    }
+
+    if (nav.clientHeight) restorePosition(nav, pathname)
+    window.addEventListener("pagehide", savePosition)
+    return () => {
+      savePosition()
+      window.removeEventListener("pagehide", savePosition)
+    }
+  }, [pathname])
+
+  return (
+    <nav
+      ref={ref}
+      aria-label="Documentation"
+      className="no-scrollbar flex min-h-0 w-56 flex-1 scroll-fade flex-col gap-2 overflow-x-hidden overflow-y-auto pl-2.5"
+    >
+      {config.sidebarNav.map(({ title, items }, index) => (
+        <section key={title} className="shrink-0 p-2 first:pt-12">
+          <h2 className="flex h-8 items-center px-2 text-xs font-medium text-muted-foreground">
+            {title}
+          </h2>
+          <ul
+            className={cn("flex flex-col", index === 0 ? "gap-1" : "gap-0.5")}
+          >
+            {(index === 0
+              ? items
+              : [...items].sort((a, b) => a.title.localeCompare(b.title))
+            ).map((item) => (
+              <li key={item.href ?? item.title} className="relative">
+                {item.href && !item.disabled ? (
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
+                    className="flex min-h-[30px] w-fit max-w-full items-center gap-2 rounded-md border border-transparent px-2 text-[0.8rem] font-medium wrap-anywhere transition-colors after:absolute after:inset-0 hover:bg-accent focus-visible:ring-2 aria-[current=page]:border-accent aria-[current=page]:bg-accent"
+                  >
+                    {item.title}
+                    {item.label && (
+                      <span
+                        title={item.label}
+                        className="size-2 shrink-0 rounded-full bg-blue-500"
+                      >
+                        <span className="sr-only">{item.label}</span>
+                      </span>
+                    )}
+                  </Link>
+                ) : (
+                  <span className="block px-2 py-1 text-sm text-muted-foreground">
+                    {item.title} {item.label}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </div>
-  ) : null
-}
-
-function DocsNavItems({
-  items,
-  pathname,
-}: {
-  items: SidebarNavItem[]
-  pathname: string | null
-}) {
-  return items?.length ? (
-    <div className="grid grid-flow-row auto-rows-max gap-0.5 text-sm">
-      {items
-        .map((item) => ({ ...item }))
-        .sort((a, b) => {
-          const aStartsWithUse = a.title.toLowerCase().startsWith("use")
-          const bStartsWithUse = b.title.toLowerCase().startsWith("use")
-
-          if (aStartsWithUse && bStartsWithUse) {
-            return a.title.localeCompare(b.title)
-          }
-
-          if (aStartsWithUse) return -1
-          if (bStartsWithUse) return 1
-          return 0
-        })
-        .map((item, index) =>
-          item.href && !item.disabled ? (
-            <Link
-              key={index}
-              href={item.href}
-              className={cn(
-                "group flex h-8 w-full items-center rounded-lg px-2 font-normal text-foreground underline-offset-2 hover:bg-primary/10 hover:text-accent-foreground",
-                item.disabled && "cursor-not-allowed opacity-60",
-                pathname === item.href &&
-                  "bg-primary/10 font-medium text-primary"
-              )}
-              target={item.external ? "_blank" : ""}
-              rel={item.external ? "noreferrer" : ""}
-            >
-              {item.title}
-              {item.label && (
-                <span
-                  className={cn(
-                    "ml-2 rounded-md bg-primary px-1.5 py-0.5 text-xs leading-none text-primary-foreground no-underline group-hover:no-underline",
-                    item.label.toLowerCase() === "soon" &&
-                      "bg-[#adfa1d] text-[#000000]"
-                  )}
-                >
-                  {item.label}
-                </span>
-              )}
-            </Link>
-          ) : (
-            <span
-              key={index}
-              className={cn(
-                "flex w-full cursor-not-allowed items-center rounded-md p-2 text-muted-foreground hover:underline",
-                item.disabled && "cursor-not-allowed opacity-60"
-              )}
-            >
-              {item.title}
-              {item.label && (
-                <span className="ml-2 rounded-md bg-muted px-1.5 py-0.5 text-xs leading-none text-muted-foreground no-underline group-hover:no-underline">
-                  {item.label}
-                </span>
-              )}
-            </span>
-          )
-        )}
-    </div>
-  ) : null
+    </nav>
+  )
 }

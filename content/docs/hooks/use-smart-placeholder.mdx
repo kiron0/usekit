@@ -54,15 +54,26 @@ export function SkeletonCard() {
 
 ### Parameters
 
-| Name                               | Type                                                    | Description                              | Default Value       |
-| ---------------------------------- | ------------------------------------------------------- | ---------------------------------------- | ------------------- |
-| `type`                             | `"text" \| "avatar" \| "thumbnail" \| "card" \| "list"` | Controls overall layout preset.          | `"text"`            |
-| `options.lines`                    | `number`                                                | Number of lines (for text/list presets). | `3`                 |
-| `options.tone`                     | `"default" \| "soft" \| "contrast"`                     | Background intensity.                    | `"default"`         |
-| `options.shape`                    | `"text" \| "avatar" \| "thumbnail" \| "card"`           | Override skeleton shape.                 | derived from `type` |
-| `options.width` / `options.height` | `string`                                                | Force specific dimensions.               | random widths       |
+| Name      | Type                                                    | Description                               | Default Value | Optional |
+| --------- | ------------------------------------------------------- | ----------------------------------------- | ------------- | -------- |
+| `type`    | `"text" \| "avatar" \| "thumbnail" \| "card" \| "list"` | Controls overall layout preset.           | —             | No       |
+| `options` | `UseSmartPlaceholderOptions`                            | Configuration object for the placeholder. | `{}`          | Yes      |
 
-### Return Value
+### Options
+
+| Name             | Type                                          | Description                                                        | Default Value       | Optional |
+| ---------------- | --------------------------------------------- | ------------------------------------------------------------------ | ------------------- | -------- |
+| `lines`          | `number`                                      | Number of lines (for text/list presets).                           | `3`                 | Yes      |
+| `tone`           | `"default" \| "soft" \| "contrast"`           | Background intensity.                                              | `"default"`         | Yes      |
+| `shape`          | `"text" \| "avatar" \| "thumbnail" \| "card"` | Override skeleton shape.                                           | derived from `type` | Yes      |
+| `animation`      | `"pulse" \| "none"`                           | Skeleton animation. Disabled when the user prefers reduced motion. | `"pulse"`           | Yes      |
+| `animationSpeed` | `"slow" \| "normal" \| "fast"`                | Duration of the animation.                                         | `"normal"`          | Yes      |
+| `density`        | `"compact" \| "comfortable" \| "relaxed"`     | Spacing between lines, rows and blocks.                            | `"comfortable"`     | Yes      |
+| `seed`           | `number \| string`                            | Seed for the random widths and delays.                             | generated id        | Yes      |
+| `width`          | `string`                                      | Force specific width.                                              | random widths       | Yes      |
+| `height`         | `string`                                      | Force specific height.                                             | —                   | Yes      |
+
+### Return Values
 
 | Name     | Type              | Description                                                     |
 | -------- | ----------------- | --------------------------------------------------------------- |

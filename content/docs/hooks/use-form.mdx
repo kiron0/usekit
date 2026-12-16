@@ -1,6 +1,6 @@
 ---
 title: useForm
-description: Manage form state and validation with the useForm hook, providing methods to handle input changes, validation, and submission.
+description: Manage form values, validation, and submission in one place.
 ---
 
 <ComponentPreview name="use-form-demo" />
@@ -213,23 +213,43 @@ export function Component() {
 
 ### Parameters
 
-| Name            | Type                           | Description                                                              | Default Value | Optional |
-| --------------- | ------------------------------ | ------------------------------------------------------------------------ | ------------- | -------- |
-| `initialValues` | `Partial<T>`                   | Initial values for the form fields.                                      | -             | No       |
-| `validate`      | `(values: T) => FormErrors<T>` | Validation function that returns an object with field errors.            | -             | No       |
-| `onSubmit`      | `(values: T) => Promise<void>` | Function to call when the form is submitted. It should return a promise. | -             | No       |
+| Name      | Type         | Description                        | Default Value | Optional |
+| --------- | ------------ | ---------------------------------- | ------------- | -------- |
+| `options` | `Options<T>` | Configuration object for the form. | —             | No       |
+
+### Options
+
+| Name            | Type                                   | Description                                                   | Default Value | Optional |
+| --------------- | -------------------------------------- | ------------------------------------------------------------- | ------------- | -------- |
+| `initialValues` | `T`                                    | Initial values for the form fields.                           | —             | No       |
+| `validate`      | `(values: T) => FormErrors<T>`         | Validation function that returns an object with field errors. | —             | Yes      |
+| `onSubmit`      | `(values: T) => void \| Promise<void>` | Function to call when the form is submitted.                  | —             | Yes      |
 
 ### Return Values
 
-| Name            | Type                                                      | Description                                                                                                                            |
-| --------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `values`        | `T`                                                       | Current values of the form fields.                                                                                                     |
-| `errors`        | `FormErrors<T>`                                           | Current validation errors for the form fields.                                                                                         |
-| `touched`       | `Partial<Record<keyof T, boolean>>`                       | Tracks whether each field has been touched (focused and blurred).                                                                      |
-| `handleChange`  | `(e: React.ChangeEvent<HTMLInputElement>) => void`        | Function to handle input changes. It updates the corresponding field value in `values`.                                                |
-| `handleBlur`    | `(e: React.FocusEvent<HTMLInputElement>) => void`         | Function to handle input blur events. It marks the field as touched in `touched`.                                                      |
-| `handleSubmit`  | `(e?: React.FormEvent<HTMLFormElement>) => Promise<void>` | Function to handle form submission. It validates the form and calls `onSubmit` if there are no errors.                                 |
-| `setFieldValue` | `(field: keyof T, value: T[keyof T]) => void`             | Function to programmatically set a field value. It updates the corresponding field in `values` and clears any errors for that field.   |
-| `setFieldError` | `(field: keyof T, error: string                           | null) => void`                                                                                                                         | Function to set a specific field error. It updates the `errors` object for the specified field. |
-| `resetForm`     | `() => void`                                              | Function to reset the form to its initial state. It clears all field values, errors, and touched states.                               |
-| `isSubmitting`  | `boolean`                                                 | Indicates whether the form is currently being submitted. It is set to `true` when `handleSubmit` is called and reset after submission. |
+| Name            | Type                                                                                           | Description                                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `values`        | `T`                                                                                            | Current values of the form fields.                                                                                                     |
+| `errors`        | `FormErrors<T>`                                                                                | Current validation errors for the form fields.                                                                                         |
+| `touched`       | `FormTouched<T>`                                                                               | Tracks whether each field has been touched (focused and blurred).                                                                      |
+| `handleChange`  | `(e: React.ChangeEvent<HTMLInputElement \| HTMLTextAreaElement \| HTMLSelectElement>) => void` | Function to handle input changes. It updates the corresponding field value in `values`.                                                |
+| `handleBlur`    | `(e: React.FocusEvent<HTMLInputElement \| HTMLTextAreaElement \| HTMLSelectElement>) => void`  | Function to handle input blur events. It marks the field as touched in `touched`.                                                      |
+| `handleSubmit`  | `(e: React.FormEvent<HTMLFormElement>) => void`                                                | Function to handle form submission. It validates the form and calls `onSubmit` if there are no errors.                                 |
+| `setFieldValue` | `<K extends keyof T>(field: K, value: T[K]) => void`                                           | Function to programmatically set a field value. It updates the corresponding field in `values` and clears any errors for that field.   |
+| `setFieldError` | `(field: keyof T, error: string \| undefined) => void`                                         | Function to set a specific field error. It updates the `errors` object for the specified field.                                        |
+| `resetForm`     | `() => void`                                                                                   | Function to reset the form to its initial state. It clears all field values, errors, and touched states.                               |
+| `isSubmitting`  | `boolean`                                                                                      | Indicates whether the form is currently being submitted. It is set to `true` when `handleSubmit` is called and reset after submission. |
+
+### Types
+
+#### `FormErrors<T>`
+
+| Name            | Type                               | Description              |
+| --------------- | ---------------------------------- | ------------------------ |
+| `FormErrors<T>` | `Partial<Record<keyof T, string>>` | Error message per field. |
+
+#### `FormTouched<T>`
+
+| Name             | Type                                | Description             |
+| ---------------- | ----------------------------------- | ----------------------- |
+| `FormTouched<T>` | `Partial<Record<keyof T, boolean>>` | Touched flag per field. |

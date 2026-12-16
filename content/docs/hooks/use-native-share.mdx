@@ -66,18 +66,19 @@ export function ShareButton() {
 
 ## API Reference
 
-### `useNativeShare(options?)`
+### Parameters
 
-#### Parameters
+| Name      | Type                    | Description                                             | Default Value | Optional |
+| --------- | ----------------------- | ------------------------------------------------------- | ------------- | -------- |
+| `options` | `UseNativeShareOptions` | Configuration object for customizing fallback behavior. | `{}`          | Yes      |
 
-| Name         | Type                                         | Description                                                                                           | Optional |
-| ------------ | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- |
-| `options`    | `UseNativeShareOptions`                      | Configuration object for customizing fallback behavior.                                               | Yes      |
-| `onFallback` | `(data: ShareData) => void \| Promise<void>` | Called when native share is unavailable or not allowed; ideal for clipboard or “copy link” fallbacks. | Yes      |
+### Options
 
-#### Return value
+| Name         | Type                                         | Description                                                                                                                                                                                    | Default Value | Optional |
+| ------------ | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `onFallback` | `(data: ShareData) => void \| Promise<void>` | Called when native share is unavailable or not allowed; ideal for clipboard or "copy link" fallbacks. Runs when native share is not supported or when it rejects with a non-user-cancel error. | —             | Yes      |
 
-The hook returns an object `{ canShare, isSharing, error, share }`:
+### Return Values
 
 | Name        | Type                                 | Description                                                                                         |
 | ----------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -86,35 +87,26 @@ The hook returns an object `{ canShare, isSharing, error, share }`:
 | `error`     | `Error \| null`                      | Last non-cancellation error thrown by `share(data)`, if any.                                        |
 | `share`     | `(data: ShareData) => Promise<void>` | Attempts to use `navigator.share`, then falls back to `onFallback` when native share is not usable. |
 
-### `ShareData`
+### Types
 
-The `share(data)` helper accepts a subset of the Web Share API payload:
+#### `ShareData`
 
-```ts
-interface ShareData {
-  title?: string
-  text?: string
-  url?: string
-  files?: File[]
-}
-```
+The `share(data)` helper accepts a subset of the Web Share API payload.
 
-Files are only honored when the browser supports Level 2 of the Web Share API.
-
-### Options
-
-```ts
-interface UseNativeShareOptions {
-  onFallback?: (data: ShareData) => void | Promise<void>
-}
-```
-
-- **`onFallback`**: Run when native share is not supported or when it rejects with a non-user-cancel error. Common choices:
-  - Copy a composed payload to the clipboard.
-  - Open a mailto: link or custom share dialog.
-  - Log/share to in-app activity feeds instead of the OS sheet.
+| Name    | Type     | Description                                                                          |
+| ------- | -------- | ------------------------------------------------------------------------------------ |
+| `title` | `string` | Title of the content to share.                                                       |
+| `text`  | `string` | Text body to share.                                                                  |
+| `url`   | `string` | URL to share.                                                                        |
+| `files` | `File[]` | Files to share. Only honored when the browser supports Level 2 of the Web Share API. |
 
 ## Notes
+
+Common `onFallback` choices:
+
+- Copy a composed payload to the clipboard.
+- Open a mailto: link or custom share dialog.
+- Log/share to in-app activity feeds instead of the OS sheet.
 
 - The hook only treats genuine errors as failures; user cancellations (e.g., dismissing the sheet) do not set `error`.
 - `canShare` reflects whether `navigator.share` exists, but the hook also checks `navigator.canShare` when available to guard against unsupported payloads.

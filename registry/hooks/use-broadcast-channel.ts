@@ -74,14 +74,16 @@ export function useBroadcastChannel<T>(
     [isSupported]
   )
 
-  React.useEffect(() => {
-    if (!isSupported) {
-      setIsClosed(true)
-      return
-    }
-
+  const [previousName, setPreviousName] = React.useState(name)
+  if (name !== previousName) {
+    setPreviousName(name)
     setError(null)
+    setLastMessage(null)
     setIsClosed(false)
+  }
+
+  React.useEffect(() => {
+    if (!isSupported) return
 
     const channel = new BroadcastChannel(name)
     channelRef.current = channel
@@ -103,14 +105,13 @@ export function useBroadcastChannel<T>(
 
       if (channelRef.current === channel) {
         channelRef.current = null
-        setIsClosed(true)
       }
     }
   }, [isSupported, name])
 
   return {
     isSupported,
-    isClosed,
+    isClosed: !isSupported || isClosed,
     lastMessage,
     error,
     postMessage,

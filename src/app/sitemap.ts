@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next"
 
 import { siteConfig } from "@/config/site"
-import { allDocs } from "@/contentlayer/generated"
+import { getDocs } from "@/lib/docs"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url
 
-  const docsEntries = allDocs.map((doc) => ({
+  const docsEntries = getDocs().map(({ doc }) => ({
     url: new URL(doc.slug, baseUrl).toString(),
     lastModified: new Date(),
   }))
@@ -14,10 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/docs`,
       lastModified: new Date(),
     },
     ...docsEntries,

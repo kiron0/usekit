@@ -1,61 +1,18 @@
 import * as React from "react"
 
-declare global {
-  interface Window {
-    SpeechRecognition: new () => SpeechRecognition
-    webkitSpeechRecognition: new () => SpeechRecognition
-  }
+interface Recognition {
+  lang: string
+  onend: (() => void) | null
+  onerror: ((event: { error: string }) => void) | null
+  onresult: ((event: { results: SpeechRecognitionResultList }) => void) | null
+  start(): void
+  stop(): void
+  abort(): void
+}
 
-  class SpeechRecognition extends EventTarget {
-    lang: string
-    continuous: boolean
-    interimResults: boolean
-    maxAlternatives: number
-    onstart: (() => void) | null
-    onend: (() => void) | null
-    onerror: ((event: SpeechRecognitionErrorEvent) => void) | null
-    onresult: ((event: SpeechRecognitionEvent) => void) | null
-    start(): void
-    stop(): void
-    abort(): void
-    listening: boolean
-  }
-
-  interface SpeechRecognitionErrorEvent extends Event {
-    error:
-      | "no-speech"
-      | "aborted"
-      | "audio-capture"
-      | "network"
-      | "not-allowed"
-      | "service-not-allowed"
-      | "bad-grammar"
-      | "language-not-supported"
-    message: string
-  }
-
-  interface SpeechRecognitionEvent extends Event {
-    results: SpeechRecognitionResultList
-    resultIndex: number
-  }
-
-  interface SpeechRecognitionResultList {
-    readonly length: number
-    item(index: number): SpeechRecognitionResult
-    [index: number]: SpeechRecognitionResult
-  }
-
-  interface SpeechRecognitionResult {
-    readonly isFinal: boolean
-    readonly length: number
-    item(index: number): SpeechRecognitionAlternative
-    [index: number]: SpeechRecognitionAlternative
-  }
-
-  interface SpeechRecognitionAlternative {
-    readonly transcript: string
-    readonly confidence: number
-  }
+type SpeechWindow = Window & {
+  SpeechRecognition?: new () => Recognition
+  webkitSpeechRecognition?: new () => Recognition
 }
 
 interface VoiceToTextOptions {
@@ -68,88 +25,83 @@ export const useVoiceToText = ({
   continuous = true,
 }: VoiceToTextOptions = {}) => {
   const [transcript, setTranscript] = React.useState<string>("")
-  const isContinuous = React.useRef<boolean>(continuous)
+  const recognitionRef = React.useRef<Recognition | null>(null)
   const [isListening, setIsListening] = React.useState(false)
   const [status, setStatus] = React.useState<{
     isSupported: boolean
     error?: "permission" | "device" | "api"
   }>({ isSupported: false })
 
-  React.useEffect(() => {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus({ isSupported: false, error: "device" })
-    }
-  }, [])
-
-  const SpeechRecognition = React.useMemo(() => {
-    if (typeof window === "undefined") {
-      setStatus({ isSupported: false, error: "api" })
-      return null
-    }
-    return window.SpeechRecognition || window.webkitSpeechRecognition
-  }, [])
-
-  const recognition = React.useMemo(() => {
-    if (SpeechRecognition) return new SpeechRecognition()
-    else return null
-  }, [SpeechRecognition])
-
-  React.useEffect(() => {
-    if (recognition && lang) recognition.lang = lang
-  }, [recognition, lang])
-
   const startListening = React.useCallback(() => {
-    if (!recognition) return
-    if (recognition?.listening) return
-    recognition?.start()
-    isContinuous.current = continuous
+    const browser = window as SpeechWindow
+    const Recognition =
+      browser.SpeechRecognition ?? browser.webkitSpeechRecognition
+    if (!Recognition || recognitionRef.current) return
+
+    const recognition = new Recognition()
+    recognition.lang = lang
+    recognition.onresult = ({ results }) => {
+      const text = results[0][0].transcript
+      setTranscript((prev) => (prev ? `${prev} ${text}` : text))
+    }
+    recognition.onerror = ({ error }) => {
+      recognitionRef.current = null
+      setIsListening(false)
+      if (error === "not-allowed" || error === "service-not-allowed") {
+        setStatus({ isSupported: false, error: "permission" })
+      }
+    }
+    recognition.onend = () => {
+      if (recognitionRef.current !== recognition) return
+      if (continuous) {
+        recognition.start()
+      } else {
+        recognitionRef.current = null
+        setIsListening(false)
+      }
+    }
+    recognition.start()
+    recognitionRef.current = recognition
     setIsListening(true)
-  }, [recognition, continuous])
+  }, [lang, continuous])
 
   const stopListening = React.useCallback(() => {
-    if (!recognition) return
+    const recognition = recognitionRef.current
+    recognitionRef.current = null
     recognition?.stop()
-    isContinuous.current = false
     setIsListening(false)
-  }, [recognition])
+  }, [])
+
+  React.useEffect(
+    () => () => {
+      const recognition = recognitionRef.current
+      recognitionRef.current = null
+      recognition?.abort()
+    },
+    []
+  )
 
   const reset = React.useCallback(() => setTranscript(""), [])
 
-  React.useEffect(() => {
-    if (!recognition) return
-
-    recognition.onend = () => {
-      setIsListening(false)
-      if (isContinuous.current) {
-        startListening()
-      }
-    }
-    recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
-      console.error(`Speech recognition error: ${event.error}`)
-      if (event.error === "no-speech") {
-        stopListening()
-      }
-      setIsListening(false)
-    }
-
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      setTranscript((prev) => `${prev} ${event.results[0][0].transcript}`)
-    }
-  }, [recognition, startListening, stopListening])
-
   const retry = React.useCallback(async () => {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    const browser = window as SpeechWindow
+    if (!browser.SpeechRecognition && !browser.webkitSpeechRecognition) {
+      setStatus({ isSupported: false, error: "api" })
+      return
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
       setStatus({ isSupported: false, error: "device" })
       return
     }
-    await navigator.mediaDevices
-      .getUserMedia({ audio: true })
-      .then(() => {
-        setStatus({ isSupported: true })
-      })
-      .catch(() => {
-        setStatus({ isSupported: false, error: "device" })
-      })
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      stream.getTracks().forEach((track) => track.stop())
+      setStatus({ isSupported: true })
+    } catch (error) {
+      const denied =
+        error instanceof DOMException && error.name === "NotAllowedError"
+      setStatus({ isSupported: false, error: denied ? "permission" : "device" })
+    }
   }, [])
 
   return {
@@ -190,9 +142,10 @@ export const useTextToVoice = ({
   const chunksRef = React.useRef<string[]>([])
   const currentChunkIndexRef = React.useRef(0)
 
-  const synth = React.useMemo(() => {
-    if (typeof window === "undefined") return null
-    return window.speechSynthesis
+  const [synth, setSynth] = React.useState<SpeechSynthesis | null>(null)
+
+  React.useEffect(() => {
+    setSynth(window.speechSynthesis ?? null)
   }, [])
 
   React.useEffect(() => {
@@ -217,6 +170,7 @@ export const useTextToVoice = ({
     const updateVoices = () => {
       const voices = synth.getVoices()
       setVoices(voices)
+      setSelectedVoice((prev) => prev ?? voices[0] ?? null)
     }
 
     updateVoices()
@@ -224,14 +178,10 @@ export const useTextToVoice = ({
     return () => synth.removeEventListener("voiceschanged", updateVoices)
   }, [synth])
 
-  React.useEffect(() => {
-    if (voices.length > 0 && !selectedVoice) {
-      setSelectedVoice(voices[0])
-    }
-  }, [voices, selectedVoice])
-
   const createUtterance = React.useCallback(
-    (chunkText: string) => {
+    function createUtterance(
+      chunkText: string
+    ): SpeechSynthesisUtterance | null {
       if (!synth) return null
 
       const utterance = new SpeechSynthesisUtterance(chunkText)

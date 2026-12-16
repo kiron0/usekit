@@ -1,6 +1,6 @@
 ---
 title: usePageLeave
-description: Track when a user navigates away from a webpage with usePageLeave.
+description: Run a callback when the user's pointer leaves the page.
 ---
 
 <ComponentPreview name="use-page-leave-demo" />
@@ -69,7 +69,11 @@ export function Component() {
 
 ### Parameters
 
-| Name  | Type        | Description                                                                 | Default Value              | Optional |
-| ----- | ----------- | --------------------------------------------------------------------------- | -------------------------- | -------- |
-| `cb`  | `Function`  | The callback function to be invoked when the user navigates away from page. | -                          | No       |
-| `ref` | `RefObject` | The reference to the element to track the mouse out event.                  | `document.documentElement` | Yes      |
+| Name  | Type                                   | Description                                                                 | Default Value | Optional |
+| ----- | -------------------------------------- | --------------------------------------------------------------------------- | ------------- | -------- |
+| `cb`  | `() => void`                           | The callback function to be invoked when the user navigates away from page. | —             | No       |
+| `ref` | `React.RefObject<HTMLElement \| null>` | The reference to the element to track the mouse out event.                  | —             | No       |
+
+### Return Values
+
+This hook does not return a value.

@@ -13,46 +13,52 @@ interface NetworkInformation extends EventTarget {
   removeEventListener(type: "change", listener: () => void): void
 }
 
-export function useNetworkStatus(): NetworkStatus {
-  const getConnection = (): NetworkInformation | undefined => {
-    return typeof navigator !== "undefined"
-      ? ((navigator as any).connection ??
-          (navigator as any).mozConnection ??
-          (navigator as any).webkitConnection)
-      : undefined
-  }
+const serverStatus: NetworkStatus = { online: true }
 
-  const getStatus = React.useCallback((): NetworkStatus => {
+function getConnection(): NetworkInformation | undefined {
+  return (
+    (navigator as any).connection ??
+    (navigator as any).mozConnection ??
+    (navigator as any).webkitConnection
+  )
+}
+
+function subscribe(onChange: () => void) {
+  const connection = getConnection()
+
+  window.addEventListener("online", onChange)
+  window.addEventListener("offline", onChange)
+  connection?.addEventListener("change", onChange)
+
+  return () => {
+    window.removeEventListener("online", onChange)
+    window.removeEventListener("offline", onChange)
+    connection?.removeEventListener("change", onChange)
+  }
+}
+
+export function useNetworkStatus(): NetworkStatus {
+  const cache = React.useRef<NetworkStatus>(serverStatus)
+
+  const getSnapshot = React.useCallback((): NetworkStatus => {
     const connection = getConnection()
-    return {
-      online: typeof navigator !== "undefined" ? navigator.onLine : true,
+    const next: NetworkStatus = {
+      online: navigator.onLine,
       effectiveType: connection?.effectiveType,
       downlink: connection?.downlink,
     }
+    const prev = cache.current
+    if (
+      prev !== serverStatus &&
+      prev.online === next.online &&
+      prev.effectiveType === next.effectiveType &&
+      prev.downlink === next.downlink
+    ) {
+      return prev
+    }
+    cache.current = next
+    return next
   }, [])
 
-  const [status, setStatus] = React.useState<NetworkStatus>(getStatus)
-
-  const updateStatus = React.useCallback(() => {
-    setStatus(getStatus())
-  }, [getStatus])
-
-  React.useEffect(() => {
-    if (typeof window === "undefined") return
-
-    const connection = getConnection()
-
-    updateStatus()
-    window.addEventListener("online", updateStatus)
-    window.addEventListener("offline", updateStatus)
-    connection?.addEventListener("change", updateStatus)
-
-    return () => {
-      window.removeEventListener("online", updateStatus)
-      window.removeEventListener("offline", updateStatus)
-      connection?.removeEventListener("change", updateStatus)
-    }
-  }, [updateStatus])
-
-  return status
+  return React.useSyncExternalStore(subscribe, getSnapshot, () => serverStatus)
 }

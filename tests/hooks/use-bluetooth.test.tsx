@@ -23,7 +23,7 @@ describe("useBluetooth", () => {
       bluetooth: {
         requestDevice: vi.fn().mockResolvedValue(device),
       },
-    } as Navigator
+    } as unknown as Navigator
 
     const { result } = renderHook(() =>
       useBluetooth({

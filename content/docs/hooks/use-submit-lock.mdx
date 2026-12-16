@@ -73,14 +73,20 @@ function ContactForm() {
 
 ## API Reference
 
-### `useSubmitLock(options?)`
+### Parameters
 
-| Name              | Type      | Description                                                       | Default     |
-| ----------------- | --------- | ----------------------------------------------------------------- | ----------- |
-| `initialLocked`   | `boolean` | Whether the lock should be initially locked.                      | `false`     |
-| `autoUnlockDelay` | `number`  | Automatically unlock after this many milliseconds (0 = disabled). | `undefined` |
+| Name      | Type                   | Description                        | Default Value | Optional |
+| --------- | ---------------------- | ---------------------------------- | ------------- | -------- |
+| `options` | `UseSubmitLockOptions` | Configuration object for the lock. | `{}`          | Yes      |
 
-### Return value
+### Options
+
+| Name              | Type      | Description                                                       | Default Value | Optional |
+| ----------------- | --------- | ----------------------------------------------------------------- | ------------- | -------- |
+| `initialLocked`   | `boolean` | Whether the lock should be initially locked.                      | `false`       | Yes      |
+| `autoUnlockDelay` | `number`  | Automatically unlock after this many milliseconds (0 = disabled). | —             | Yes      |
+
+### Return Values
 
 | Name     | Type         | Description                           |
 | -------- | ------------ | ------------------------------------- |

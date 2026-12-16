@@ -1,6 +1,6 @@
 ---
 title: useRenderCount
-description: Identify unnecessary re-renders and monitor update frequency with useRenderCount.
+description: Count how often a component renders to spot unnecessary re-renders.
 ---
 
 <ComponentPreview name="use-render-count-demo" />
@@ -67,8 +67,12 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name          | Type                 | Description                                           |
-| ------------- | -------------------- | ----------------------------------------------------- |
-| `renderCount` | `React.RefObject<T>` | The total number of times the component has rendered. |
+| Name          | Type     | Description                                           |
+| ------------- | -------- | ----------------------------------------------------- |
+| `renderCount` | `number` | The total number of times the component has rendered. |

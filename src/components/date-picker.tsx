@@ -43,7 +43,7 @@ export function DatePicker({ currentDate, onUpdateDate }: DatePickerProps) {
           id={id}
           variant={"outline"}
           className={cn(
-            "group w-full justify-between border-input bg-background px-3 font-normal outline-none outline-offset-0 hover:bg-background focus-visible:outline-[3px]",
+            "group w-full justify-between border-input bg-background px-3 font-normal outline-offset-0 outline-none hover:bg-background focus-visible:outline-[3px]",
             !currentDate && "text-muted-foreground"
           )}
         >

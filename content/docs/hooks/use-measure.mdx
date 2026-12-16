@@ -1,6 +1,6 @@
 ---
 title: useMeasure
-description: Measure the dimensions of an element with useMeasure, providing options to track changes and observe the element.
+description: Measure an element's width and height and follow changes as it resizes.
 ---
 
 <ComponentPreview name="use-measure-demo" />
@@ -82,10 +82,22 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name     | Type              | Description                                                |
-| -------- | ----------------- | ---------------------------------------------------------- |
-| `ref`    | `React.RefObject` | A ref object to attach to the element you want to measure. |
-| `width`  | `number`          | The width of the element.                                  |
-| `height` | `number`          | The height of the element.                                 |
+| Name         | Type                              | Description                                                  |
+| ------------ | --------------------------------- | ------------------------------------------------------------ |
+| `ref`        | `(node: Element \| null) => void` | A ref callback to attach to the element you want to measure. |
+| `dimensions` | `Dimensions`                      | The measured dimensions of the element.                      |
+
+### Types
+
+#### `Dimensions`
+
+| Name     | Type             | Description                |
+| -------- | ---------------- | -------------------------- |
+| `width`  | `number \| null` | The width of the element.  |
+| `height` | `number \| null` | The height of the element. |

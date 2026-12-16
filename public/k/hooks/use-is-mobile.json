@@ -10,11 +10,11 @@
       "variants": {
         "ts": {
           "path": "registry/hooks/use-is-mobile.ts",
-          "content": "import * as React from \"react\"\n\nconst MOBILE_BREAKPOINT = 768\n\nexport function useIsMobile() {\n  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)\n\n  React.useEffect(() => {\n    if (typeof window !== \"undefined\") {\n      const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)\n      const onChange = () => {\n        setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n      }\n      mql.addEventListener(\"change\", onChange)\n      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n      return () => mql.removeEventListener(\"change\", onChange)\n    }\n  }, [])\n\n  return !!isMobile\n}\n"
+          "content": "import * as React from \"react\"\n\nconst MOBILE_BREAKPOINT = 768\n\nfunction subscribe(onChange: () => void) {\n  const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)\n  query.addEventListener(\"change\", onChange)\n  return () => query.removeEventListener(\"change\", onChange)\n}\n\nexport function useIsMobile() {\n  return React.useSyncExternalStore(\n    subscribe,\n    () => window.innerWidth < MOBILE_BREAKPOINT,\n    () => false\n  )\n}\n"
         },
         "js": {
           "path": "registry/hooks/use-is-mobile.js",
-          "content": "import * as React from \"react\"\n\nconst MOBILE_BREAKPOINT = 768\n\nexport function useIsMobile() {\n  const [isMobile, setIsMobile] = React.useState(undefined)\n\n  React.useEffect(() => {\n    if (typeof window !== \"undefined\") {\n      const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)\n      const onChange = () => {\n        setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n      }\n      mql.addEventListener(\"change\", onChange)\n      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)\n      return () => mql.removeEventListener(\"change\", onChange)\n    }\n  }, [])\n\n  return !!isMobile\n}\n"
+          "content": "import * as React from \"react\"\nconst MOBILE_BREAKPOINT = 768\nfunction subscribe(onChange) {\n  const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)\n  query.addEventListener(\"change\", onChange)\n  return () => query.removeEventListener(\"change\", onChange)\n}\nexport function useIsMobile() {\n  return React.useSyncExternalStore(\n    subscribe,\n    () => window.innerWidth < MOBILE_BREAKPOINT,\n    () => false\n  )\n}\n"
         }
       }
     }

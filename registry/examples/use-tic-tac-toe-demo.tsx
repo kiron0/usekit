@@ -11,9 +11,6 @@ import { useTicTacToe } from "registry/hooks/use-tic-tac-toe"
 export default function UseTicTacToeDemo() {
   const [playerNames, setPlayerNames] = React.useState({ X: "", O: "" })
   const [namesLocked, setNamesLocked] = React.useState(false)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const {
     board,
@@ -32,17 +29,12 @@ export default function UseTicTacToeDemo() {
     return `🕹️ ${resolvedNames[currentPlayer]}'s turn`
   }
 
-  React.useEffect(() => {
-    if (gameOver && winner) {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 2000)
-    }
-  }, [gameOver, winner])
+  useConfetti(gameOver && !!winner, 200)
 
   return (
     <div className="mx-auto w-full px-4 py-8 md:py-10">
       <div className="space-y-6">
-        <h1 className="text-center text-3xl font-extrabold tracking-tight">
+        <h1 className="text-center text-base font-semibold tracking-tight">
           Tic Tac Toe
         </h1>
 
@@ -105,7 +97,7 @@ export default function UseTicTacToeDemo() {
               onClick={() => makeMove(idx)}
               disabled={!!cell || gameOver || !namesLocked}
               variant="outline"
-              className="h-20 w-full text-3xl font-bold sm:h-28"
+              className="h-20 w-full text-2xl font-bold sm:h-28"
             >
               {cell}
             </Button>

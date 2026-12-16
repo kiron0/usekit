@@ -39,20 +39,24 @@ export function useNumberGame(options?: Options) {
     [options?.min, options?.max]
   )
 
-  const [gameState, setGameState] = React.useState<Return>(() =>
-    initializeGame()
-  )
-  const [history, setHistory] = React.useState<History[]>([])
+  const [gameState, setGameState] = React.useState(() => ({
+    ...initializeGame(),
+    history: [] as History[],
+    min: options?.min,
+    max: options?.max,
+  }))
 
-  React.useEffect(() => {
-    setGameState(initializeGame())
-    setHistory([])
-  }, [initializeGame])
+  if (gameState.min !== options?.min || gameState.max !== options?.max) {
+    setGameState({
+      ...initializeGame(),
+      history: [],
+      min: options?.min,
+      max: options?.max,
+    })
+  }
 
   const makeGuess = React.useCallback(
     (guess: number) => {
-      let nextHistoryEntry: History
-
       setGameState((prev) => {
         if (prev.gameOver) return prev
 
@@ -83,10 +87,9 @@ export function useNumberGame(options?: Options) {
           label = guess < prev.targetNumber ? "🔽 Too Low" : "🔼 Too High"
         }
 
-        nextHistoryEntry = { guess, label }
-
         return {
           ...prev,
+          history: [...prev.history, { guess, label }],
           guess,
           attempts,
           message,
@@ -95,25 +98,21 @@ export function useNumberGame(options?: Options) {
           hasLost,
         }
       })
-
-      setHistory((prev) => [...prev, nextHistoryEntry!])
     },
     [options?.maxAttempts]
   )
 
   const resetGame = React.useCallback(() => {
-    setGameState(initializeGame())
-    setHistory([])
+    setGameState((prev) => ({ ...prev, ...initializeGame(), history: [] }))
   }, [initializeGame])
 
-  const { targetNumber: _, ...gameStateWithoutTarget } = gameState
+  const { targetNumber: _, min, max, ...gameStateWithoutTarget } = gameState
 
   return {
     ...gameStateWithoutTarget,
     ...(options?.revealTarget && { targetNumber: gameState.targetNumber }),
     makeGuess,
     resetGame,
-    history,
     maxAttempts: options?.maxAttempts || 10,
   }
 }

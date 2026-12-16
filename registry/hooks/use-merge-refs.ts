@@ -14,7 +14,9 @@ export function useMergeRefs<T>(
   ...refs: Array<RefType<T>>
 ): React.RefCallback<T> {
   const refsRef = React.useRef(refs)
-  refsRef.current = refs
+  React.useInsertionEffect(() => {
+    refsRef.current = refs
+  }, [refs])
 
   return React.useCallback((node: T | null) => {
     for (const ref of refsRef.current) {

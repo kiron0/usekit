@@ -1,6 +1,6 @@
 ---
 title: useStopwatch
-description: Create a stopwatch with useStopwatch, providing options to pause, play, reset, and toggle the stopwatch.
+description: Run a stopwatch with pause, play, reset, and toggle.
 ---
 
 <ComponentPreview name="use-stopwatch-demo" />
@@ -88,13 +88,16 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
 | Name             | Type         | Description                              |
 | ---------------- | ------------ | ---------------------------------------- |
-| `current`        | `number`     | The current value of the stopwatch.      |
+| `current`        | `string`     | The current value of the stopwatch.      |
 | `isPaused`       | `boolean`    | Whether the stopwatch is paused.         |
-| `isOver`         | `boolean`    | Whether the stopwatch is over.           |
 | `currentDays`    | `number`     | The current days of the stopwatch.       |
 | `currentHours`   | `number`     | The current hours of the stopwatch.      |
 | `currentMinutes` | `number`     | The current minutes of the stopwatch.    |

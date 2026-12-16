@@ -108,7 +108,7 @@ export default function UseClipboardHistoryDemo() {
                   className="rounded-lg border bg-muted/30 p-3 text-sm"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <p className="whitespace-pre-wrap break-words font-mono text-xs">
+                    <p className="font-mono text-xs break-words whitespace-pre-wrap">
                       {entry}
                     </p>
                     <Button

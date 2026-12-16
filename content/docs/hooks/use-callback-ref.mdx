@@ -1,6 +1,6 @@
 ---
 title: useCallbackRef
-description: Automatically resize a textarea to fit its content with useAutosizeTextarea.
+description: Keep a stable function reference that calls the latest callback across renders.
 ---
 
 <ComponentPreview name="use-callback-ref-demo" />
@@ -60,10 +60,10 @@ export function Component() {
 
 | Name       | Type             | Description                                                                                                             | Default Value | Optional |
 | ---------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `callback` | `T \| undefined` | The callback function to memoize, where `T` is a function type with any arguments and return value. Can be `undefined`. | `undefined`   | Yes      |
+| `callback` | `T \| undefined` | The callback function to memoize, where `T` is a function type with any arguments and return value. Can be `undefined`. | —             | No       |
 
 ### Return Values
 
-| Name          | Type             | Description                                                                                   |
-| ------------- | ---------------- | --------------------------------------------------------------------------------------------- |
-| `callbackRef` | `T \| undefined` | A memoized version of the callback function that always uses the latest `callback` reference. |
+| Name          | Type | Description                                                                                   |
+| ------------- | ---- | --------------------------------------------------------------------------------------------- |
+| `handleClick` | `T`  | A memoized version of the callback function that always uses the latest `callback` reference. |

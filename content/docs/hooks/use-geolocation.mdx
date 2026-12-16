@@ -1,6 +1,6 @@
 ---
 title: useGeolocation
-description: Access and monitor a user's geolocation (after they give permission) with useGeolocation.
+description: Read and watch the user's location once they grant permission.
 links:
   Geolocation API: https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API
 ---
@@ -93,23 +93,32 @@ export function Component() {
 
 ### Parameters
 
-| Name      | Type     | Description                                                                                                                                                                                                                                                                                 | Default Value                                                | Optional |
-| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- |
-| `options` | `object` | This is an optional configuration object provided when calling `useGeolocation`. It is used when calling `navigator.geolocation.getCurrentPosition()` and `navigator.geolocation.watchPosition()`. Some of the attributes it accepts are `enableHighAccuracy`, `timeout`, and `maximumAge`. | `{ enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }` | Yes      |
+| Name      | Type              | Description                                                                                   | Default Value | Optional |
+| --------- | ----------------- | --------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `options` | `PositionOptions` | Optional configuration object used when calling `navigator.geolocation.getCurrentPosition()`. | —             | Yes      |
+
+### Options
+
+| Name                 | Type      | Description                                                          | Default Value | Optional |
+| -------------------- | --------- | -------------------------------------------------------------------- | ------------- | -------- |
+| `enableHighAccuracy` | `boolean` | Whether to request the most accurate position available.             | —             | Yes      |
+| `timeout`            | `number`  | Maximum time in milliseconds to wait for a position.                 | —             | Yes      |
+| `maximumAge`         | `number`  | Maximum age in milliseconds of a cached position that is acceptable. | —             | Yes      |
 
 ### Return Values
 
-| Name                 | Type       | Description                                                                                                                                    |
-| -------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `loading`            | `boolean`  | A boolean indicating if the geolocation data is currently being fetched.                                                                       |
-| `accuracy`           | `number`   | The accuracy of the latitude and longitude properties in meters.                                                                               |
-| `altitude`           | `number`   | The altitude in meters above the mean sea level.                                                                                               |
-| `altitudeAccuracy`   | number`    | The accuracy of altitude in meters.                                                                                                            |
-| `heading`            | `number`   | The direction in which the device is traveling. This value, specified in degrees, indicates how far off from heading true north the device is. |
-| `latitude`           | `number`   | The latitude in decimal degrees.                                                                                                               |
-| `longitude`          | `number`   | The longitude in decimal degrees.                                                                                                              |
-| `speed`              | `number`   | The current ground speed of the device, specified in meters per second.                                                                        |
-| `timestamp`          | `number`   | The timestamp at which the geolocation data was retrieved.                                                                                     |
-| `error`              | `object`   | An error object, if an error occurred while retrieving the geolocation data.                                                                   |
-| `requestGeolocation` | `Function` | A function that can be called to request the user's geolocation data.                                                                          |
-| `retry`              | `Function` | A function that can be called to retry fetching the geolocation data.                                                                          |
+| Name                 | Type                                        | Description                                                                                                                                    |
+| -------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loading`            | `boolean`                                   | A boolean indicating if the geolocation data is currently being fetched.                                                                       |
+| `accuracy`           | `number \| null`                            | The accuracy of the latitude and longitude properties in meters.                                                                               |
+| `altitude`           | `number \| null`                            | The altitude in meters above the mean sea level.                                                                                               |
+| `altitudeAccuracy`   | `number \| null`                            | The accuracy of altitude in meters.                                                                                                            |
+| `heading`            | `number \| null`                            | The direction in which the device is traveling. This value, specified in degrees, indicates how far off from heading true north the device is. |
+| `latitude`           | `number \| null`                            | The latitude in decimal degrees.                                                                                                               |
+| `longitude`          | `number \| null`                            | The longitude in decimal degrees.                                                                                                              |
+| `speed`              | `number \| null`                            | The current ground speed of the device, specified in meters per second.                                                                        |
+| `timestamp`          | `number \| null`                            | The timestamp at which the geolocation data was retrieved.                                                                                     |
+| `error`              | `GeolocationPositionError \| Error \| null` | An error object, if an error occurred while retrieving the geolocation data.                                                                   |
+| `permissionDenied`   | `boolean`                                   | Whether the user denied the location permission.                                                                                               |
+| `requestGeolocation` | `() => void`                                | A function that can be called to request the user's geolocation data.                                                                          |
+| `retry`              | `() => void`                                | A function that can be called to retry fetching the geolocation data.                                                                          |

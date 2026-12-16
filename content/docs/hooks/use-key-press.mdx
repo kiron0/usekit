@@ -1,6 +1,6 @@
 ---
 title: useKeyPress
-description: Detect and perform actions on key press events with useKeyPress.
+description: Run actions when specific keys are pressed.
 ---
 
 <ComponentPreview name="use-key-press-demo" />
@@ -94,15 +94,30 @@ export function Component() {
 
 ## API Reference
 
-### Parameter
+### Parameters
 
-| Name                        | Type                             | Description                                                                            | Default Value                     | Optional |
-| --------------------------- | -------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------- | -------- |
-| **useKeyPress Options**     |                                  |                                                                                        |                                   |
-| `keyPressItems`             | `KeyPressItem[]`                 | Array of key press combinations and their associated events to monitor.                | Required                          | No       |
-| `tagsToIgnore`              | `string[]`                       | Array of HTML tag names where key events should not trigger (e.g., input fields).      | `["INPUT", "TEXTAREA", "SELECT"]` | Yes      |
-| `triggerOnContentEditable?` | `boolean`                        | Whether to trigger events on elements with `contenteditable="true"`.                   | `false`                           | Yes      |
-| **KeyPressItem Interface**  |                                  |                                                                                        |                                   |
-| `keys`                      | `Array<keyof typeof Keys>`       | Array of key codes (from the `Keys` object) that must be pressed to trigger the event. | Required                          | No       |
-| `event`                     | `(event: KeyboardEvent) => void` | Function to call when the key combination is pressed.                                  | Required                          | No       |
-| `preventDefault`            | `boolean`                        | Whether to call `event.preventDefault()` when the key combination is detected.         | `true`                            | Yes      |
+| Name      | Type     | Description                        | Default Value | Optional |
+| --------- | -------- | ---------------------------------- | ------------- | -------- |
+| `options` | `object` | Configuration object for the hook. | —             | No       |
+
+### Options
+
+| Name                       | Type             | Description                                                                       | Default Value                     | Optional |
+| -------------------------- | ---------------- | --------------------------------------------------------------------------------- | --------------------------------- | -------- |
+| `keyPressItems`            | `KeyPressItem[]` | Array of key press combinations and their associated events to monitor.           | —                                 | No       |
+| `tagsToIgnore`             | `string[]`       | Array of HTML tag names where key events should not trigger (e.g., input fields). | `["INPUT", "TEXTAREA", "SELECT"]` | Yes      |
+| `triggerOnContentEditable` | `boolean`        | Whether to trigger events on elements with `contenteditable="true"`.              | `false`                           | Yes      |
+
+### Return Values
+
+This hook does not return a value.
+
+### Types
+
+#### `KeyPressItem`
+
+| Name             | Type                             | Description                                                                                        |
+| ---------------- | -------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `keys`           | `Array<keyof typeof Keys>`       | Array of key codes (from the `Keys` object) that must be pressed to trigger the event.             |
+| `event`          | `(event: KeyboardEvent) => void` | Function to call when the key combination is pressed.                                              |
+| `preventDefault` | `boolean`                        | Whether to call `event.preventDefault()` when the key combination is detected. Defaults to `true`. |

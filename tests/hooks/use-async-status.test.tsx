@@ -21,7 +21,7 @@ describe("useAsyncStatus", () => {
     )
 
     await act(async () => {
-      void result.current[0]("hello")
+      void result.current[0]()
     })
 
     await waitFor(() => {

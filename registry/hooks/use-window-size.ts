@@ -7,7 +7,14 @@ interface WindowSize {
   outerWidth: number
 }
 
-function getSize() {
+const serverSize: WindowSize = {
+  innerHeight: 0,
+  innerWidth: 0,
+  outerHeight: 0,
+  outerWidth: 0,
+}
+
+function getSize(): WindowSize {
   if (typeof window !== "undefined") {
     return {
       innerHeight: window.innerHeight,
@@ -16,16 +23,11 @@ function getSize() {
       outerWidth: window.outerWidth,
     }
   }
-  return {
-    innerHeight: 0,
-    innerWidth: 0,
-    outerHeight: 0,
-    outerWidth: 0,
-  }
+  return serverSize
 }
 
 export function useWindowSize(): WindowSize {
-  const [windowSize, setWindowSize] = React.useState(getSize())
+  const [windowSize, setWindowSize] = React.useState<WindowSize>(serverSize)
 
   React.useEffect(() => {
     if (typeof window === "undefined") {
@@ -34,22 +36,23 @@ export function useWindowSize(): WindowSize {
 
     const handleResize = () => {
       const newSize = getSize()
-      if (
-        newSize.innerHeight !== windowSize.innerHeight ||
-        newSize.innerWidth !== windowSize.innerWidth ||
-        newSize.outerHeight !== windowSize.outerHeight ||
-        newSize.outerWidth !== windowSize.outerWidth
-      ) {
-        setWindowSize(newSize)
-      }
+      setWindowSize((current) =>
+        newSize.innerHeight === current.innerHeight &&
+        newSize.innerWidth === current.innerWidth &&
+        newSize.outerHeight === current.outerHeight &&
+        newSize.outerWidth === current.outerWidth
+          ? current
+          : newSize
+      )
     }
 
+    handleResize()
     window.addEventListener("resize", handleResize)
 
     return () => {
       window.removeEventListener("resize", handleResize)
     }
-  }, [windowSize])
+  }, [])
 
   return windowSize
 }

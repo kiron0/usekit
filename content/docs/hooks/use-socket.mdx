@@ -27,7 +27,7 @@ npx uselab@latest add use-socket
 <Step>Install the package:</Step>
 
 ```bash
-npm install socket.io-client@4.8.1
+npm install socket.io-client@4.8.4
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -99,22 +99,27 @@ export function Component() {
 
 ### Parameters
 
-| Name                        | Type       | Description                                | Default Value | Optional |
-| --------------------------- | ---------- | ------------------------------------------ | ------------- | -------- |
-| `url`                       | `string`   | The URL of the Socket server.              | -             | No       |
-| `options`                   | `object`   | Socket.IO connection options.              | -             | Yes      |
-| `options.reconnectionDelay` | `number`   | Delay before attempting to reconnect.      | 5000ms        | Yes      |
-| `options.reconnection`      | `boolean`  | Whether to attempt reconnections.          | true          | Yes      |
-| `options.withCredentials`   | `boolean`  | Whether to send credentials with requests. | false         | Yes      |
-| `options.transports`        | `string[]` | Transport methods to use.                  | ["websocket"] | Yes      |
-| `options.autoConnect`       | `boolean`  | Whether to automatically connect.          | true          | Yes      |
-| `options.timeout`           | `number`   | Connection timeout in milliseconds.        | 20000ms       | Yes      |
+| Name      | Type      | Description                   | Default Value | Optional |
+| --------- | --------- | ----------------------------- | ------------- | -------- |
+| `url`     | `string`  | The URL of the Socket server. | —             | No       |
+| `options` | `Options` | Socket.IO connection options. | `{}`          | Yes      |
+
+### Options
+
+| Name                | Type       | Description                                | Default Value              | Optional |
+| ------------------- | ---------- | ------------------------------------------ | -------------------------- | -------- |
+| `reconnectionDelay` | `number`   | Delay before attempting to reconnect.      | `1000`                     | Yes      |
+| `reconnection`      | `boolean`  | Whether to attempt reconnections.          | `true`                     | Yes      |
+| `withCredentials`   | `boolean`  | Whether to send credentials with requests. | `true`                     | Yes      |
+| `transports`        | `string[]` | Transport methods to use.                  | `["websocket", "polling"]` | Yes      |
+| `autoConnect`       | `boolean`  | Whether to automatically connect.          | `true`                     | Yes      |
+| `timeout`           | `number`   | Connection timeout in milliseconds.        | `10000`                    | Yes      |
 
 ### Return Values
 
-| Name          | Type         | Description                                      |
-| ------------- | ------------ | ------------------------------------------------ |
-| `socket`      | `Socket`     | The Socket.IO client instance.                   |
-| `isConnected` | `boolean`    | Indicates if the socket is connected.            |
-| `connect`     | `() => void` | Function to manually connect to the socket.      |
-| `disconnect`  | `() => void` | Function to manually disconnect from the socket. |
+| Name          | Type             | Description                                      |
+| ------------- | ---------------- | ------------------------------------------------ |
+| `socket`      | `Socket \| null` | The Socket.IO client instance.                   |
+| `isConnected` | `boolean`        | Indicates if the socket is connected.            |
+| `connect`     | `() => void`     | Function to manually connect to the socket.      |
+| `disconnect`  | `() => void`     | Function to manually disconnect from the socket. |

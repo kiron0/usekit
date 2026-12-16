@@ -62,7 +62,7 @@ export function Component() {
 
       {open && (
         <Portal>
-          <div className="fixed left-0 top-0 flex h-full w-full items-center justify-center bg-black/50">
+          <div className="fixed top-0 left-0 flex h-full w-full items-center justify-center bg-black/50">
             <div className="rounded bg-white p-4 shadow">
               <h1>Portal Content</h1>
               <button onClick={() => setOpen(false)}>Close</button>
@@ -77,9 +77,13 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name        | Type                        | Description                                              |
-| ----------- | --------------------------- | -------------------------------------------------------- |
-| `Portal`    | `React.ReactPortal \| null` | The portal element.                                      |
-| `container` | `HTMLElement`               | The container element where the portal will be rendered. |
+| Name        | Type                                                                         | Description                                              |
+| ----------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `Portal`    | `({ children }: { children: React.ReactNode }) => React.ReactPortal \| null` | The portal element.                                      |
+| `container` | `HTMLDivElement \| null`                                                     | The container element where the portal will be rendered. |

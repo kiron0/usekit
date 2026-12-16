@@ -21,13 +21,13 @@ describe("useTableExportCSV", () => {
 
   it("creates a download link for csv export", () => {
     const originalCreateElement = document.createElement.bind(document)
-    let createdLink: HTMLAnchorElement | null = null
+    const links: HTMLAnchorElement[] = []
 
     vi.spyOn(document, "createElement").mockImplementation(
       (tagName: string) => {
         const element = originalCreateElement(tagName)
         if (tagName === "a") {
-          createdLink = element as HTMLAnchorElement
+          links.push(element as HTMLAnchorElement)
         }
         return element
       }
@@ -44,8 +44,8 @@ describe("useTableExportCSV", () => {
     })
 
     expect(URL.createObjectURL).toHaveBeenCalledTimes(1)
-    expect(createdLink?.getAttribute("href")).toBe("blob:mock-url")
-    expect(createdLink?.getAttribute("download")).toBe("users.csv")
+    expect(links[0]?.getAttribute("href")).toBe("blob:mock-url")
+    expect(links[0]?.getAttribute("download")).toBe("users.csv")
     expect(HTMLAnchorElement.prototype.click).toHaveBeenCalledTimes(1)
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:mock-url")
   })

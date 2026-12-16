@@ -15,13 +15,13 @@ export default function UseStopwatchDemo() {
           id="toggle-timer"
           title="Click to toggle the timer"
           onClick={() => togglePause()}
-          className="absolute left-0 right-0 top-0 z-10 h-full w-full rounded-full bg-transparent text-2xl font-semibold"
+          className="absolute top-0 right-0 left-0 z-10 h-full w-full rounded-full bg-transparent text-2xl font-semibold"
         >
           {current}
         </button>
         <Label
           htmlFor="toggle-timer"
-          className="absolute bottom-8 left-0 right-0 cursor-pointer text-center text-base capitalize"
+          className="absolute right-0 bottom-8 left-0 cursor-pointer text-center text-base capitalize"
         >
           {isPaused ? "play" : "pause"}
         </Label>

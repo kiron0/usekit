@@ -171,30 +171,32 @@ export function ContactForm() {
 
 ### Parameters
 
-| Parameter | Type      | Description                        |
-| --------- | --------- | ---------------------------------- |
-| `options` | `Options` | Configuration options for the hook |
+| Name      | Type      | Description                         | Default Value | Optional |
+| --------- | --------- | ----------------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration options for the hook. | `{}`          | Yes      |
 
 ### Options
 
-| Option         | Type                        | Description                                                                                       |
-| -------------- | --------------------------- | ------------------------------------------------------------------------------------------------- |
-| `isSubmitting` | `boolean \| undefined`      | Manual submission state. If provided, takes precedence over `formState`.                          |
-| `formState`    | `UseFormState \| undefined` | react-hook-form formState object. Should include `isSubmitting` and/or `isValidating` properties. |
+| Name           | Type           | Description                                                                                       | Default Value | Optional |
+| -------------- | -------------- | ------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `isSubmitting` | `boolean`      | Manual submission state. If provided, takes precedence over `formState`.                          | —             | Yes      |
+| `formState`    | `UseFormState` | react-hook-form formState object. Should include `isSubmitting` and/or `isValidating` properties. | —             | Yes      |
 
-### UseFormState
+### Return Values
 
-| Property             | Type                   | Description                                |
-| -------------------- | ---------------------- | ------------------------------------------ |
-| `isSubmitting`       | `boolean \| undefined` | Whether the form is currently submitting   |
-| `isValidating`       | `boolean \| undefined` | Whether the form is currently validating   |
-| `isSubmitSuccessful` | `boolean \| undefined` | Whether the form submission was successful |
-
-### Returns
-
-| Property   | Type      | Description                                                                                     |
+| Name       | Type      | Description                                                                                     |
 | ---------- | --------- | ----------------------------------------------------------------------------------------------- |
 | `disabled` | `boolean` | Whether form controls should be disabled. Returns `true` when form is submitting or validating. |
+
+### Types
+
+#### `UseFormState`
+
+| Name                 | Type                   | Description                                 |
+| -------------------- | ---------------------- | ------------------------------------------- |
+| `isSubmitting`       | `boolean \| undefined` | Whether the form is currently submitting.   |
+| `isValidating`       | `boolean \| undefined` | Whether the form is currently validating.   |
+| `isSubmitSuccessful` | `boolean \| undefined` | Whether the form submission was successful. |
 
 ## Notes
 

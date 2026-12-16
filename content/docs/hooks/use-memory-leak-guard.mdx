@@ -74,12 +74,29 @@ export function Component() {
 
 ### Parameters
 
-| Name                         | Type                                 | Description                                                                       | Default Value | Optional |
-| ---------------------------- | ------------------------------------ | --------------------------------------------------------------------------------- | ------------- | -------- |
-| `options.refs`               | `React.RefObject<Element \| null>[]` | Refs to watch for detached DOM nodes.                                             | `[]`          | Yes      |
-| `options.timerThresholdMs`   | `number`                             | How long a timer can live before a warning. Applies to intervals and long delays. | `60000`       | Yes      |
-| `options.domCheckIntervalMs` | `number`                             | How often refs are checked for detachment (ms).                                   | `3000`        | Yes      |
-| `options.flushOnUnload`      | `boolean`                            | Warn about active intervals during `beforeunload`.                                | `false`       | Yes      |
+| Name      | Type                        | Description                       | Default Value | Optional |
+| --------- | --------------------------- | --------------------------------- | ------------- | -------- |
+| `options` | `UseMemoryLeakGuardOptions` | Configuration for the leak guard. | `{}`          | Yes      |
+
+### Options
+
+| Name                 | Type                                 | Description                                                                       | Default Value | Optional |
+| -------------------- | ------------------------------------ | --------------------------------------------------------------------------------- | ------------- | -------- |
+| `refs`               | `React.RefObject<Element \| null>[]` | Refs to watch for detached DOM nodes.                                             | `[]`          | Yes      |
+| `timerThresholdMs`   | `number`                             | How long a timer can live before a warning. Applies to intervals and long delays. | `60000`       | Yes      |
+| `domCheckIntervalMs` | `number`                             | How often refs are checked for detachment (ms).                                   | `3000`        | Yes      |
+| `flushOnUnload`      | `boolean`                            | Warn about active intervals during `beforeunload`.                                | `false`       | Yes      |
+
+### Return Values
+
+This hook does not return a value.
+
+## Notes
+
+- Timers are globally patched once per app runtime. Warnings include stack traces captured at creation time to show where the timer originated.
+- Ref detection relies on refs you opt into via `options.refs`. Whenever you intentionally retain DOM nodes (portals, manual caching) remember to release them when appropriate.
+- `useMemoryLeakGuard` only reports issues— it does not automatically clear timers or refs.
+- Combine with React DevTools profiler for a fuller picture of memory growth.
 
 ### Behavior
 
@@ -89,10 +106,3 @@ export function Component() {
 | Long-delayed timeouts | Warns when `setTimeout` delay exceeds `timerThresholdMs`.                                                |
 | Detached refs         | Checks supplied refs and warns if their node is no longer inside `document.body` while still referenced. |
 | Production builds     | The hook is a no-op when `process.env.NODE_ENV === "production"`.                                        |
-
-## Notes
-
-- Timers are globally patched once per app runtime. Warnings include stack traces captured at creation time to show where the timer originated.
-- Ref detection relies on refs you opt into via `options.refs`. Whenever you intentionally retain DOM nodes (portals, manual caching) remember to release them when appropriate.
-- `useMemoryLeakGuard` only reports issues— it does not automatically clear timers or refs.
-- Combine with React DevTools profiler for a fuller picture of memory growth.

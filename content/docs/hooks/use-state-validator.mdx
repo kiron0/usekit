@@ -1,6 +1,6 @@
 ---
 title: useStateValidator
-description: Validate state updates in React components with the useStateValidator hook, providing a way to ensure state changes meet specific criteria before being applied.
+description: Check each state update against rules before it is applied.
 ---
 
 ## Installation
@@ -68,19 +68,35 @@ export function Component() {
 
 ### Parameters
 
-| Name              | Type                    | Description                                                                                                                     | Default Value | Optional |
-| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `initialValue`    | `T \| `(() => T)`       | The initial value of the state. Can be a value or a function that returns a value.                                              | `undefined`   | Yes      |
-| `validator`       | `(value: T) => boolean` | A function that validates the new state value. It should return `true` if the value is valid, or `false` if it is not.          | -             | No       |
-| `onInvalid`       | `() => void`            | A callback function that is called when the new state value is invalid.                                                         | -             | Yes      |
-| `onValid`         | `() => void`            | A callback function that is called when the new state value is valid.                                                           | -             | Yes      |
-| `throwOnInvalid`  | `boolean`               | If `true`, an error will be thrown when the new state value is invalid. If `false`, the state will not be updated.              | `false`       | Yes      |
-| `asyncDebounceMs` | `number`                | The debounce time in milliseconds for asynchronous validation. If set, the validation will be debounced by this amount of time. | `0`           | Yes      |
+| Name           | Type                                 | Description                                                                                                                                                                            | Default Value | Optional |
+| -------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `initialValue` | `T \| (() => T)`                     | The initial value of the state. Can be a value or a function that returns a value.                                                                                                     | —             | Yes      |
+| `validator`    | `Validator<T> \| SchemaValidator<T>` | A function (or Zod schema) that validates the new state value. It should return `true` if the value is valid, or `false` if it is not. A string return is treated as an error message. | —             | Yes      |
+| `options`      | `Options<T>`                         | Configuration object for validation callbacks and behavior.                                                                                                                            | `{}`          | Yes      |
+
+### Options
+
+| Name              | Type                                | Description                                                                                                                     | Default Value | Optional |
+| ----------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `onInvalid`       | `(value: T, error: string) => void` | A callback function that is called when the new state value is invalid.                                                         | —             | Yes      |
+| `onValid`         | `(value: T) => void`                | A callback function that is called when the new state value is valid.                                                           | —             | Yes      |
+| `throwOnInvalid`  | `boolean`                           | If `true`, an error will be thrown when the new state value is invalid. If `false`, the state will not be updated.              | `false`       | Yes      |
+| `asyncDebounceMs` | `number`                            | The debounce time in milliseconds for asynchronous validation. If set, the validation will be debounced by this amount of time. | `300`         | Yes      |
 
 ### Return Values
 
-| Name       | Type                                                     | Description                                                                                                                                                                                                                 |
-| ---------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`    | `T`                                                      | The current state value.                                                                                                                                                                                                    |
-| `setState` | `(value: T \| ((prevState: T) => T)) => void`            | A function to update the state. It accepts a new value or a function that receives the previous state and returns the new state.                                                                                            |
-| `result`   | `{isValid: boolean, error?: string, isPending: boolean}` | An object containing the validation result. `isValid` indicates if the current state is valid, `error` contains an error message if the state is invalid, and `isPending` indicates if the validation is still in progress. |
+| Name       | Type                                      | Description                                                                                                                                                                                                                 |
+| ---------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `state`    | `T`                                       | The current state value.                                                                                                                                                                                                    |
+| `setState` | `React.Dispatch<React.SetStateAction<T>>` | A function to update the state. It accepts a new value or a function that receives the previous state and returns the new state.                                                                                            |
+| `result`   | `Result`                                  | An object containing the validation result. `isValid` indicates if the current state is valid, `error` contains an error message if the state is invalid, and `isPending` indicates if the validation is still in progress. |
+
+### Types
+
+#### `Result`
+
+| Name         | Type      | Description                                  |
+| ------------ | --------- | -------------------------------------------- |
+| `isValid`    | `boolean` | Whether the current state is valid.          |
+| `error?`     | `string`  | Error message if the state is invalid.       |
+| `isPending?` | `boolean` | Whether the validation is still in progress. |

@@ -11,10 +11,10 @@ describe("useSwipe", () => {
     act(() => {
       result.current.onTouchStart({
         touches: [{ clientX: 10, clientY: 10 }],
-      } as React.TouchEvent)
+      } as unknown as React.TouchEvent)
       result.current.onTouchMove({
         touches: [{ clientX: 60, clientY: 15 }],
-      } as React.TouchEvent)
+      } as unknown as React.TouchEvent)
       result.current.onTouchEnd()
     })
 

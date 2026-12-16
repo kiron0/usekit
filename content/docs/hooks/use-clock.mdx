@@ -64,8 +64,23 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+| Name      | Type      | Description                           | Default Value | Optional |
+| --------- | --------- | ------------------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration object described below. | —             | Yes      |
+
+### Options
+
+| Name            | Type                         | Description                                         | Default Value                                                              | Optional |
+| --------------- | ---------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------- | -------- |
+| `locale`        | `string \| string[]`         | Locale used to format the time.                     | `"en-US"`                                                                  | Yes      |
+| `formatOptions` | `Intl.DateTimeFormatOptions` | Formatting options passed to `Intl.DateTimeFormat`. | `{ hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }` | Yes      |
+| `interval`      | `number`                     | Delay between ticks in milliseconds.                | `1000`                                                                     | Yes      |
+| `enabled`       | `boolean`                    | Whether the clock ticks.                            | `true`                                                                     | Yes      |
+
 ### Return Values
 
-| Name   | Type     | Description                               |
-| ------ | -------- | ----------------------------------------- |
-| `time` | `string` | The current time formatted as `HH:mm:ss`. |
+| Name   | Type     | Description                                                                                            |
+| ------ | -------- | ------------------------------------------------------------------------------------------------------ |
+| `time` | `string` | The current time formatted as `HH:mm:ss`. Empty string until mounted, so server HTML hydrates cleanly. |

@@ -22,9 +22,6 @@ export default function UseMemoryGameDemo() {
     isGameComplete,
     matches,
   } = useMemoryGame(symbols)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const handleSymbolsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value)
@@ -44,17 +41,12 @@ export default function UseMemoryGameDemo() {
     resetGame()
   }
 
-  React.useEffect(() => {
-    if (isGameComplete) {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 2000)
-    }
-  }, [isGameComplete])
+  useConfetti(isGameComplete, 200)
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <div className="text-center">
-        <h1 className="text-2xl font-bold">Memory Game</h1>
+        <h1 className="text-base font-semibold">Memory Game</h1>
         <p className="text-sm text-muted-foreground">
           Match all pairs of cards to win!
         </p>
@@ -86,7 +78,7 @@ export default function UseMemoryGameDemo() {
       )}
 
       {isStarted && (
-        <div className="text-lg font-semibold">
+        <div className="text-sm font-medium">
           Matches: {matches} / {symbols.length}
         </div>
       )}
@@ -104,7 +96,7 @@ export default function UseMemoryGameDemo() {
         ))}
       </div>
       {isGameComplete && (
-        <p className="text-xl font-bold text-green-700">🎉 You won!</p>
+        <p className="text-base font-semibold text-green-700">🎉 You won!</p>
       )}
       {isStarted && <Button onClick={handleRestart}>Restart</Button>}
     </div>

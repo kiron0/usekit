@@ -1,6 +1,6 @@
 ---
 title: useScramble
-description: Scramble text with the useScramble hook, providing methods to scramble, unscramble, and toggle between them.
+description: Scramble and unscramble text with a character animation.
 ---
 
 <ComponentPreview name="use-scramble-demo" />
@@ -189,29 +189,35 @@ type RangeOrCharCodes = {
 
 ## API Reference
 
-### Props
+### Parameters
 
-| Name               | Type                       | Default Value | Description                                                                  |
-| ------------------ | -------------------------- | ------------- | ---------------------------------------------------------------------------- |
-| `playOnMount`      | `boolean`                  | `true`        | If `true`, the animation will play automatically when the component mounts.  |
-| `text`             | `string`                   | `''`          | The text to animate.                                                         |
-| `speed`            | `number`                   | `1`           | Animation speed (0-1). `1` is the fastest, `0` pauses the animation.         |
-| `tick`             | `number`                   | `1`           | How many frames to wait before moving the scramble controller forward.       |
-| `step`             | `number`                   | `1`           | How many characters to scramble on each tick.                                |
-| `chance`           | `number`                   | `1`           | Chance of scrambling a character (0-1). `1` means 100% chance.               |
-| `seed`             | `number`                   | `1`           | Number of characters to scramble randomly ahead of the scramble index.       |
-| `scramble`         | `number`                   | `1`           | How many times to scramble each character.                                   |
-| `ignore`           | `string[]`                 | `[' ']`       | Characters to avoid scrambling (e.g., spaces).                               |
-| `range`            | `RangeOrCharCodes`         | `[65, 125]`   | Unicode character range for scrambling.                                      |
-| `overdrive`        | `boolean` or `number`      | `true`        | Enables overdrive mode. If a number is provided, it sets the Unicode code.   |
-| `overflow`         | `boolean`                  | `true`        | If `true`, the animation starts from an empty string.                        |
-| `onAnimationStart` | `Function`                 | `undefined`   | Callback triggered when the animation starts.                                |
-| `onAnimationEnd`   | `Function`                 | `undefined`   | Callback triggered when the animation ends.                                  |
-| `onAnimationFrame` | `(result: string) => void` | `undefined`   | Callback triggered on every animation frame with the current scrambled text. |
+| Name    | Type               | Description                                      | Default Value | Optional |
+| ------- | ------------------ | ------------------------------------------------ | ------------- | -------- |
+| `props` | `UseScrambleProps` | Configuration object for the scramble animation. | —             | No       |
+
+### Options
+
+| Name               | Type                       | Description                                                                  | Default Value | Optional |
+| ------------------ | -------------------------- | ---------------------------------------------------------------------------- | ------------- | -------- |
+| `playOnMount`      | `boolean`                  | If `true`, the animation will play automatically when the component mounts.  | `true`        | Yes      |
+| `text`             | `string`                   | The text to animate.                                                         | `''`          | Yes      |
+| `speed`            | `number`                   | Animation speed (0-1). `1` is the fastest, `0` pauses the animation.         | `1`           | Yes      |
+| `tick`             | `number`                   | How many frames to wait before moving the scramble controller forward.       | `1`           | Yes      |
+| `step`             | `number`                   | How many characters to scramble on each tick.                                | `1`           | Yes      |
+| `chance`           | `number`                   | Chance of scrambling a character (0-1). `1` means 100% chance.               | `1`           | Yes      |
+| `seed`             | `number`                   | Number of characters to scramble randomly ahead of the scramble index.       | `1`           | Yes      |
+| `scramble`         | `number`                   | How many times to scramble each character.                                   | `1`           | Yes      |
+| `ignore`           | `string[]`                 | Characters to avoid scrambling (e.g., spaces).                               | `[' ']`       | Yes      |
+| `range`            | `RangeOrCharCodes`         | Unicode character range for scrambling.                                      | `[65, 125]`   | Yes      |
+| `overdrive`        | `boolean \| number`        | Enables overdrive mode. If a number is provided, it sets the Unicode code.   | `true`        | Yes      |
+| `overflow`         | `boolean`                  | If `true`, the animation starts from an empty string.                        | `true`        | Yes      |
+| `onAnimationStart` | `() => void`               | Callback triggered when the animation starts.                                | —             | Yes      |
+| `onAnimationEnd`   | `() => void`               | Callback triggered when the animation ends.                                  | —             | Yes      |
+| `onAnimationFrame` | `(result: string) => void` | Callback triggered on every animation frame with the current scrambled text. | —             | Yes      |
 
 ### Return Values
 
-| Name     | Type                                  | Description                                              |
-| -------- | ------------------------------------- | -------------------------------------------------------- |
-| `ref`    | `React.RefObject<HTMLElement> \| any` | A ref to attach to the HTML element you want to animate. |
-| `replay` | `() => void`                          | A function to restart the animation.                     |
+| Name     | Type                   | Description                                              |
+| -------- | ---------------------- | -------------------------------------------------------- |
+| `ref`    | `React.RefObject<any>` | A ref to attach to the HTML element you want to animate. |
+| `replay` | `() => void`           | A function to restart the animation.                     |

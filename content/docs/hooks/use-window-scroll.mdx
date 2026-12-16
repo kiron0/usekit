@@ -1,6 +1,6 @@
 ---
 title: useWindowScroll
-description: Track and manipulate the scroll position of a web page with useWindowScroll.
+description: Read and set the page's scroll position.
 ---
 
 <ComponentPreview name="use-window-scroll-demo" />
@@ -59,9 +59,30 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name       | Type       | Description                                                              |
-| ---------- | ---------- | ------------------------------------------------------------------------ |
-| `state`    | `object`   | An object representing the current window scroll position.               |
-| `scrollTo` | `Function` | A function that can be used to scroll the window to a specific position. |
+| Name       | Type                                                                                     | Description                                                              |
+| ---------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `state`    | `ScrollState`                                                                            | An object representing the current window scroll position.               |
+| `scrollTo` | `(optionsOrX: ScrollToOptions \| number, y?: number, behavior?: ScrollBehavior) => void` | A function that can be used to scroll the window to a specific position. |
+
+### Types
+
+#### `ScrollState`
+
+| Name | Type             | Description                 |
+| ---- | ---------------- | --------------------------- |
+| `x`  | `number \| null` | Horizontal scroll position. |
+| `y`  | `number \| null` | Vertical scroll position.   |
+
+#### `ScrollToOptions`
+
+| Name        | Type             | Description                       |
+| ----------- | ---------------- | --------------------------------- |
+| `top?`      | `number`         | Vertical position to scroll to.   |
+| `left?`     | `number`         | Horizontal position to scroll to. |
+| `behavior?` | `ScrollBehavior` | The scrolling behavior.           |

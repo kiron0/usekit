@@ -135,9 +135,8 @@ export const useLocation = (): LocationState => {
     }
   }, [])
 
-  const [locationState, setLocationState] = React.useState<LocationState>(
-    buildState("load")
-  )
+  const [locationState, setLocationState] =
+    React.useState<LocationState>(defaultLocationState)
 
   React.useEffect(() => {
     if (!isClient) {
@@ -146,11 +145,14 @@ export const useLocation = (): LocationState => {
 
     ensureHistoryEventsPatched()
 
-    const handleChange = (trigger: string) => {
-      setTimeout(() => {
-        setLocationState(buildState(trigger))
-      }, 0)
+    const applyState = (trigger: string) => {
+      setLocationState(buildState(trigger))
     }
+    const handleChange = (trigger: string) => {
+      setTimeout(() => applyState(trigger), 0)
+    }
+
+    applyState("load")
 
     const handlePopState = () => handleChange("popstate")
     const handlePushState = () => handleChange("pushstate")

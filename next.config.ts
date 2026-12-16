@@ -1,7 +1,29 @@
 import type { NextConfig } from "next"
-import { createContentlayerPlugin } from "next-contentlayer2"
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  serverExternalPackages: ["rehype-pretty-code", "shiki"],
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ]
+  },
+  async rewrites() {
+    return [
+      { source: "/registry/v1/index.json", destination: "/k/index.json" },
+      {
+        source: "/registry/v1/hooks/:name.json",
+        destination: "/k/hooks/:name.json",
+      },
+    ]
+  },
   async redirects() {
     return [
       {
@@ -18,20 +40,6 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**",
-      },
-    ],
-  },
-  webpack: (config) => {
-    config.cache = false
-    return config
-  },
 }
 
-const withContentlayer = createContentlayerPlugin({})
-
-export default withContentlayer(nextConfig)
+export default nextConfig

@@ -3,10 +3,10 @@ import * as React from "react"
 export function useIsFirstRender() {
   const renderRef = React.useRef(true)
 
-  if (renderRef.current === true) {
+  React.useEffect(() => {
     renderRef.current = false
-    return true
-  }
+  }, [])
 
+  // eslint-disable-next-line react-hooks/refs -- Report whether a render has committed without scheduling an extra render.
   return renderRef.current
 }

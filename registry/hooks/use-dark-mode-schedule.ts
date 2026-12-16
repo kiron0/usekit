@@ -68,6 +68,12 @@ function getSystemPreference(): "light" | "dark" {
     : "light"
 }
 
+function subscribeSystemPreference(onChange: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+  mediaQuery.addEventListener("change", onChange)
+  return () => mediaQuery.removeEventListener("change", onChange)
+}
+
 export function useDarkModeSchedule(
   options: UseDarkModeScheduleOptions = {}
 ): UseDarkModeScheduleReturn {
@@ -83,8 +89,10 @@ export function useDarkModeSchedule(
   const [manualOverride, setManualOverride] = React.useState<
     "light" | "dark" | "system" | null
   >(null)
-  const [systemPref, setSystemPref] = React.useState<"light" | "dark">(
-    getSystemPreference
+  const systemPref = React.useSyncExternalStore<"light" | "dark">(
+    subscribeSystemPreference,
+    getSystemPreference,
+    () => "light"
   )
 
   const darkStartMinutes = React.useMemo(
@@ -96,33 +104,22 @@ export function useDarkModeSchedule(
     [darkEndTime]
   )
 
-  const [currentTime, setCurrentTime] = React.useState(() =>
-    getCurrentTimeInMinutes()
-  )
+  const [currentTime, setCurrentTime] = React.useState<number | null>(null)
 
   React.useEffect(() => {
     const updateTime = () => {
       setCurrentTime(getCurrentTimeInMinutes())
     }
 
+    updateTime()
     const interval = setInterval(updateTime, checkInterval)
     return () => clearInterval(interval)
   }, [checkInterval])
 
-  React.useEffect(() => {
-    if (typeof window === "undefined") return
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
-    const handleChange = (e: MediaQueryListEvent) => {
-      setSystemPref(e.matches ? "dark" : "light")
-    }
-
-    mediaQuery.addEventListener("change", handleChange)
-    return () => mediaQuery.removeEventListener("change", handleChange)
-  }, [])
-
   const isScheduleActive = React.useMemo(
-    () => isTimeInRange(currentTime, darkStartMinutes, darkEndMinutes),
+    () =>
+      currentTime !== null &&
+      isTimeInRange(currentTime, darkStartMinutes, darkEndMinutes),
     [currentTime, darkStartMinutes, darkEndMinutes]
   )
 
@@ -146,7 +143,7 @@ export function useDarkModeSchedule(
   }, [manualOverride, isScheduleActive, fallbackToSystem])
 
   const timeUntilSwitch = React.useMemo(() => {
-    if (manualOverride !== null) return null
+    if (manualOverride !== null || currentTime === null) return null
     return getTimeUntilNextSwitch(currentTime, darkStartMinutes, darkEndMinutes)
   }, [currentTime, darkStartMinutes, darkEndMinutes, manualOverride])
 
@@ -190,10 +187,10 @@ export function useDarkModeSchedule(
   )
 
   React.useEffect(() => {
-    if (manualOverride === null) {
+    if (manualOverride === null && currentTime !== null) {
       applyTheme(effectiveTheme)
     }
-  }, [effectiveTheme, manualOverride, applyTheme])
+  }, [effectiveTheme, manualOverride, applyTheme, currentTime])
 
   const setTheme = React.useCallback(
     (theme: "light" | "dark" | "system") => {

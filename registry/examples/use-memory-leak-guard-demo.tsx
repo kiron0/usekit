@@ -18,6 +18,7 @@ import { useMemoryLeakGuard } from "registry/hooks/use-memory-leak-guard"
 export default function UseMemoryLeakGuardDemo() {
   const [intervalCount, setIntervalCount] = React.useState(0)
   const [logs, setLogs] = React.useState<string[]>([])
+  const [retained, setRetained] = React.useState(false)
   const retainedNodeRef = React.useRef<Element | null>(null)
   const leakyElementRef = React.useRef<HTMLDivElement | null>(null)
   const activeIntervals = React.useRef<number[]>([])
@@ -50,6 +51,7 @@ export default function UseMemoryLeakGuardDemo() {
   const captureNodeLeak = () => {
     if (leakyElementRef.current) {
       retainedNodeRef.current = leakyElementRef.current
+      setRetained(true)
       setLogs((prev) => [
         "Captured DOM node reference without releasing it.",
         ...prev.slice(0, 4),
@@ -59,6 +61,7 @@ export default function UseMemoryLeakGuardDemo() {
 
   const releaseNodeLeak = () => {
     retainedNodeRef.current = null
+    setRetained(false)
     setLogs((prev) => ["Released retained DOM reference.", ...prev.slice(0, 4)])
   }
 
@@ -117,7 +120,7 @@ export default function UseMemoryLeakGuardDemo() {
                 type="button"
                 variant="outline"
                 onClick={releaseNodeLeak}
-                disabled={!retainedNodeRef.current}
+                disabled={!retained}
               >
                 Release reference
               </Button>

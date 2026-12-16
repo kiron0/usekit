@@ -44,10 +44,10 @@ export default function UseSnakeGameDemo() {
       <div className="flex w-full max-w-lg flex-col gap-2 rounded-lg border px-4 py-3">
         <div className="flex items-center justify-between">
           <div className="text-sm text-muted-foreground">Score</div>
-          <div className="text-lg font-bold tabular-nums">{score}</div>
+          <div className="text-base font-bold tabular-nums">{score}</div>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span className="text-xs uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs tracking-wide text-muted-foreground uppercase">
             Difficulty:
           </span>
           {Object.values(Difficulty).map((lvl) => (
@@ -91,7 +91,7 @@ export default function UseSnakeGameDemo() {
 
         {isGameOver && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/80 backdrop-blur-sm">
-            <p className="text-lg font-bold text-destructive">Game Over</p>
+            <p className="text-base font-semibold text-destructive">Game Over</p>
             <Button size="lg" variant="destructive" onClick={resetGame}>
               Restart
             </Button>

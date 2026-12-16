@@ -6,8 +6,7 @@ import { usePageLoadTime } from "../../registry/hooks/use-page-load-time"
 describe("usePageLoadTime", () => {
   const OriginalPerformanceObserver = globalThis.PerformanceObserver
   let callback:
-    | ((list: { getEntries: () => PerformanceEntry[] }) => void)
-    | undefined
+    ((list: { getEntries: () => PerformanceEntry[] }) => void) | undefined
 
   beforeEach(() => {
     callback = undefined
@@ -44,7 +43,7 @@ describe("usePageLoadTime", () => {
             domComplete: 260,
             duration: 300,
           },
-        ] as PerformanceEntry[],
+        ] as PerformanceNavigationTiming[],
     })
 
     await waitFor(() => {

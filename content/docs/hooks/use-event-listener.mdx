@@ -1,6 +1,6 @@
 ---
 title: useEventListener
-description: Automates retries of a callback function until it succeeds with useContinuousRetry.
+description: Listen for events on a window, document, element, or media query and clean up the listener automatically.
 ---
 
 ## Installation
@@ -114,9 +114,22 @@ useEventListener(window, "resize", () => console.log("Window resized"), {
 
 ### Parameters
 
-| Name        | Type                                                                  | Description                                         | Default Value | Optional |
-| ----------- | --------------------------------------------------------------------- | --------------------------------------------------- | ------------- | -------- |
-| `target`    | `RefObject<Element>` \| `Element` \| `Window` \| `Document` \| `null` | DOM element, React ref, or global target            | -             | No       |
-| `eventName` | `string`                                                              | Event name to listen for (e.g., "click", "keydown") | -             | No       |
-| `handler`   | `(event: Event) => void`                                              | Callback function to execute when event occurs      | -             | No       |
-| `options`   | `{ capture: boolean, passive: boolean, once: boolean }`               | Event listener options                              | `{}`          | Yes      |
+| Name        | Type                                 | Description                                                                                                          | Default Value | Optional |
+| ----------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `eventName` | `string`                             | Event name to listen for (e.g., "click", "keydown").                                                                 | —             | No       |
+| `handler`   | `(event: Event) => void`             | Callback function to execute when event occurs.                                                                      | —             | No       |
+| `element`   | `React.RefObject<T>`                 | Ref to the DOM element, document or media query list to attach the listener to. Falls back to `window` when omitted. | `window`      | Yes      |
+| `options`   | `boolean \| AddEventListenerOptions` | Event listener options such as `capture`, `passive`, `once` and `signal`.                                            | —             | Yes      |
+
+### Options
+
+| Name      | Type          | Description                                                                             | Default Value | Optional |
+| --------- | ------------- | --------------------------------------------------------------------------------------- | ------------- | -------- |
+| `capture` | `boolean`     | Listen during the capture phase. Passing a boolean instead of an object sets this flag. | `false`       | Yes      |
+| `once`    | `boolean`     | Remove the listener after it handles its first event.                                   | `false`       | Yes      |
+| `passive` | `boolean`     | Tell the browser the listener will never call `preventDefault()`.                       | —             | Yes      |
+| `signal`  | `AbortSignal` | Remove the listener when the signal aborts.                                             | —             | Yes      |
+
+### Return Values
+
+This hook does not return a value.

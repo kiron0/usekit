@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 interface Options {
   onZoom?: (scale: number) => void
   minScale?: number
@@ -11,11 +13,11 @@ export const usePinchZoom = ({
   minScale = 0.5,
   maxScale = 3,
 }: Options = {}) => {
-  const isTouchSupported =
-    (typeof window !== "undefined" && "ontouchstart" in window) ||
-    (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0)
-
-  const [isSupported, setIsSupported] = React.useState(isTouchSupported)
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => "ontouchstart" in window || navigator.maxTouchPoints > 0,
+    () => false
+  )
   const initialDistance = React.useRef<number | null>(null)
   const lastScale = React.useRef(1)
   const [scale, setScale] = React.useState(1)
@@ -53,11 +55,7 @@ export const usePinchZoom = ({
     initialDistance.current = null
   }, [scale])
 
-  React.useEffect(() => {
-    setIsSupported(isTouchSupported)
-  }, [isTouchSupported])
-
-  if (!isTouchSupported) {
+  if (!isSupported) {
     return {
       isSupported,
     }

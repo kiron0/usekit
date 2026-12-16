@@ -1,6 +1,6 @@
 ---
 title: useMultiStepForm
-description: Manage multi-step forms with the useMultiStepForm hook.
+description: Step through a multi-page form with next, back, and progress.
 ---
 
 <ComponentPreview name="use-multi-step-form-demo" />
@@ -86,11 +86,17 @@ export function Component() {
 
 ### Parameters
 
+| Name      | Type      | Description                            | Default Value | Optional |
+| --------- | --------- | -------------------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration for the multi-step form. | —             | No       |
+
+### Options
+
 | Name           | Type                     | Description                                                          | Default Value | Optional |
 | -------------- | ------------------------ | -------------------------------------------------------------------- | ------------- | -------- |
 | `initialStep`  | `number`                 | The initial step to start from.                                      | `0`           | Yes      |
-| `totalSteps`   | `number`                 | The total number of steps in the form.                               | `1`           | No       |
-| `onStepChange` | `(step: number) => void` | Callback function called when the step changes.                      | `() => {}`    | Yes      |
+| `totalSteps`   | `number`                 | The total number of steps in the form.                               | —             | No       |
+| `onStepChange` | `(step: number) => void` | Callback function called when the step changes.                      | —             | Yes      |
 | `allowLooping` | `boolean`                | Whether to allow looping back to the first step after the last step. | `false`       | Yes      |
 
 ### Return Values

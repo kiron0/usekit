@@ -23,8 +23,8 @@ export function Development() {
 
   return (
     <div key={key} className="flex min-h-[350px] w-full justify-center">
-      <div className="relative w-full rounded-md border pt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-        <div className="absolute right-4 top-4 space-x-2">
+      <div className="relative w-full rounded-md border pt-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none">
+        <div className="absolute top-4 right-4 space-x-2">
           <RerenderComponent onClick={() => setKey((prev) => prev + 1)} />
         </div>
         <div className="flex h-full w-full items-center justify-center p-6">

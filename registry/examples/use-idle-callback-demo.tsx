@@ -50,24 +50,24 @@ export default function UseIdleCallbackDemo() {
         <CardContent className="space-y-4 p-0">
           <div className="grid gap-3 md:grid-cols-3">
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Runs
               </p>
-              <p className="mt-2 text-lg font-semibold">{runs}</p>
+              <p className="mt-2 text-base font-semibold">{runs}</p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Last budget
               </p>
-              <p className="mt-2 text-lg font-semibold">
+              <p className="mt-2 text-base font-semibold">
                 {budget === null ? "Not run yet" : `${budget}ms`}
               </p>
             </div>
             <div className="rounded-lg border p-4">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Timeout path
               </p>
-              <p className="mt-2 text-lg font-semibold">
+              <p className="mt-2 text-base font-semibold">
                 {didTimeout ? "Timed out" : "Idle budget"}
               </p>
             </div>

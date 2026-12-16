@@ -1,6 +1,6 @@
 ---
 title: useQueryState
-description: Manage query parameters in the URL with the useQueryState hook, providing methods to get, set, and remove query parameters.
+description: Read and write URL query parameters as state.
 ---
 
 <ComponentPreview name="use-query-state-demo" />
@@ -178,23 +178,28 @@ batchUpdate({
 
 ### Parameters
 
-| Name                    | Type                                             | Description                                        | Default Value | Optional |
-| ----------------------- | ------------------------------------------------ | -------------------------------------------------- | ------------- | -------- |
-| `paramNames`            | `T[]` (array of string literals)                 | Names of query parameters to manage                | -             | No       |
-| `config`                | Object                                           | Configuration object                               | `{}`          | Yes      |
-| `config.defaults`       | `Partial<Record<T, string>>`                     | Default values for parameters                      | `{}`          | Yes      |
-| `config.validators`     | `Partial<Record<T, (value: string) => unknown>>` | Validation functions for each parameter            | `{}`          | Yes      |
-| `config.normalizeEmpty` | `boolean`                                        | Whether to remove empty string values from URL     | `false`       | Yes      |
-| `config.suspense`       | `boolean`                                        | Whether to use React transitions for state updates | `false`       | Yes      |
+| Name         | Type     | Description                                                     | Default Value | Optional |
+| ------------ | -------- | --------------------------------------------------------------- | ------------- | -------- |
+| `paramNames` | `T[]`    | Names of query parameters to manage (array of string literals). | —             | No       |
+| `config`     | `object` | Configuration object.                                           | `{}`          | Yes      |
+
+### Options
+
+| Name             | Type                                                     | Description                                         | Default Value | Optional |
+| ---------------- | -------------------------------------------------------- | --------------------------------------------------- | ------------- | -------- |
+| `defaults`       | `Partial<Record<T, string>>`                             | Default values for parameters.                      | `{}`          | Yes      |
+| `validators`     | `Partial<{ [K in T]: (value: string) => V[K] \| null }>` | Validation functions for each parameter.            | `{}`          | Yes      |
+| `normalizeEmpty` | `boolean`                                                | Whether to remove empty string values from URL.     | `false`       | Yes      |
+| `suspense`       | `boolean`                                                | Whether to use React transitions for state updates. | `false`       | Yes      |
 
 ### Return Values
 
-| Name          | Type                                                                                                                        | Description                                               |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `values`      | `Record<T, string>`                                                                                                         | Current values of all parameters                          |
-| `errors`      | `Partial<Record<T, string>>`                                                                                                | Validation errors if any                                  |
-| `hasErrors`   | `boolean`                                                                                                                   | Whether any validation errors exist                       |
-| `isPending`   | `boolean`                                                                                                                   | Whether a transition is in progress (when using suspense) |
-| `setState`    | `(updates: Record<string, string \| null \| undefined>, options?: { replace?: boolean, skipTransition?: boolean }) => void` | Function to update one or more parameters                 |
-| `deleteState` | `(key: string, options?: { replace?: boolean, skipTransition?: boolean }) => void`                                          | Function to remove a parameter                            |
-| `batchUpdate` | `(updates: Record<string, string \| null \| undefined>, options?: { replace?: boolean, skipTransition?: boolean }) => void` | Batched update function                                   |
+| Name          | Type                                                                                                                            | Description                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `values`      | `Record<T, string>`                                                                                                             | Current values of all parameters.                          |
+| `errors`      | `Partial<Record<T, string>>`                                                                                                    | Validation errors if any.                                  |
+| `hasErrors`   | `boolean`                                                                                                                       | Whether any validation errors exist.                       |
+| `isPending`   | `boolean`                                                                                                                       | Whether a transition is in progress (when using suspense). |
+| `setState`    | `(updates: Partial<Record<T, string \| null \| undefined>>, options?: { replace?: boolean; skipTransition?: boolean }) => void` | Function to update one or more parameters.                 |
+| `deleteState` | `(key: T, options?: { replace?: boolean; skipTransition?: boolean }) => void`                                                   | Function to remove a parameter.                            |
+| `batchUpdate` | `(updates: Partial<Record<T, string \| null \| undefined>>, options?: { replace?: boolean; skipTransition?: boolean }) => void` | Batched update function.                                   |

@@ -1,47 +1,56 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, ClipboardIcon } from "lucide-react"
+import { Check, Copy } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/ui/button"
-import { notifySuccess } from "@/components/toast"
+import { notifyError } from "@/components/toast"
 
 interface CopyButtonProps extends ButtonProps {
   value: string
-  src?: string
+  copyText?: (value: string) => Promise<void>
 }
 
 export function CopyButton({
   value,
+  copyText = (text) => navigator.clipboard.writeText(text),
   className,
   variant = "ghost",
   ...props
 }: CopyButtonProps) {
   const [hasCopied, setHasCopied] = React.useState(false)
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(value)
-    setHasCopied(true)
-    notifySuccess({
-      title: "Copied",
-      description: "Copied to clipboard successfully",
-    })
-    setTimeout(() => {
+  React.useEffect(() => {
+    if (!hasCopied) return
+    const timer = setTimeout(() => setHasCopied(false), 2000)
+    return () => clearTimeout(timer)
+  }, [hasCopied])
+
+  async function handleCopy() {
+    try {
+      await copyText(value)
+      setHasCopied(true)
+    } catch {
       setHasCopied(false)
-    }, 2000)
+      notifyError({ description: "Select the text and copy it manually." })
+    }
   }
 
   return (
     <Button
+      type="button"
       size="icon"
+      data-slot="copy-button"
       variant={variant}
-      className={cn("relative z-10 size-6 [&_svg]:size-3", className)}
+      className={cn("relative z-10 size-7", className)}
       onClick={handleCopy}
       {...props}
     >
-      <span className="sr-only">Copy</span>
-      {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
+      <span aria-live="polite" className="sr-only">
+        {hasCopied ? "Copied" : "Copy"}
+      </span>
+      {hasCopied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
     </Button>
   )
 }

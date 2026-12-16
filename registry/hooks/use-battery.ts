@@ -27,9 +27,12 @@ interface BatteryManager {
 }
 
 export function useBattery(): BatteryManager {
+  const supported =
+    typeof navigator !== "undefined" &&
+    typeof navigator.getBattery === "function"
   const [state, setState] = React.useState<BatteryManager>({
-    supported: true,
-    loading: true,
+    supported,
+    loading: supported,
     level: null,
     charging: null,
     chargingTime: null,
@@ -37,15 +40,8 @@ export function useBattery(): BatteryManager {
   })
 
   React.useEffect(() => {
-    if (!navigator.getBattery) {
-      setState((s) => ({
-        ...s,
-        supported: false,
-        loading: false,
-      }))
-      return
-    }
-
+    if (!supported) return
+    let active = true
     let battery: Battery | null = null
 
     const handleChange = () => {
@@ -69,6 +65,7 @@ export function useBattery(): BatteryManager {
     navigator
       .getBattery()
       .then((b: Battery) => {
+        if (!active) return
         battery = b
         handleChange()
 
@@ -86,6 +83,7 @@ export function useBattery(): BatteryManager {
       })
 
     return () => {
+      active = false
       if (battery) {
         battery.onlevelchange = null
         battery.onchargingchange = null
@@ -93,7 +91,7 @@ export function useBattery(): BatteryManager {
         battery.ondischargingtimechange = null
       }
     }
-  }, [])
+  }, [supported])
 
   return state
 }

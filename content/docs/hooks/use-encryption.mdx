@@ -1,8 +1,8 @@
 ---
 title: useEncryption
-description: Encrypt and decrypt data with the useEncryption hook, providing methods to encrypt and decrypt strings using AES encryption.
+description: Encrypt and decrypt data with AES-GCM and PBKDF2 from the Web Crypto API.
 links:
-  Crypto JS: https://github.com/brix/crypto-js
+  Web Crypto API: https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API
 ---
 
 <ComponentPreview name="use-encryption-demo" />
@@ -28,16 +28,6 @@ npx uselab@latest add use-encryption
 
 <Steps>
 
-<Step>Install the package:</Step>
-
-```bash
-npm install crypto-js@4.2.0
-```
-
-```bash
-npm install -D @types/crypto-js@4.2.2
-```
-
 <Step>Copy and paste the following code into your project.</Step>
 
 <ComponentSource name="use-encryption" />
@@ -58,16 +48,16 @@ import { useEncryption } from "@/hooks/use-encryption"
 export function Component() {
   const { encrypt, decrypt } = useEncryption()
 
-  const handleEncrypt = () => {
-    const encrypted = encrypt("Sensitive data", "my-secret-key")
+  const handleEncrypt = async () => {
+    const encrypted = await encrypt("Sensitive data", "my-secret-key")
     if (encrypted) {
       console.log("Encrypted:", encrypted)
     }
   }
 
-  const handleDecrypt = () => {
-    const decrypted = decrypt<string>("U2FsdGVkX1...", "my-secret-key")
-    if (decrypted) {
+  const handleDecrypt = async () => {
+    const decrypted = await decrypt<string>("v1.Base64Payload...", "my-secret-key")
+    if (decrypted !== false) {
       console.log("Decrypted:", decrypted)
     }
   }
@@ -83,25 +73,46 @@ export function Component() {
 
 ## API Reference
 
-### Parameters
+### `encrypt()`
 
-#### encrypt()
+#### Parameters
 
 | Name     | Type      | Description                        | Default Value | Optional |
 | -------- | --------- | ---------------------------------- | ------------- | -------- |
-| `data`   | `unknown` | The data to be encrypted           |               | No       |
-| `secret` | `string`  | The secret key used for encryption |               | No       |
+| `data`   | `unknown` | The data to be encrypted           | —             | No       |
+| `secret` | `string`  | The secret key used for encryption | —             | No       |
 
-#### decrypt()
+#### Return Values
+
+| Name        | Type                       | Description                                                             |
+| ----------- | -------------------------- | ----------------------------------------------------------------------- |
+| `encrypted` | `Promise<string \| false>` | Serializes `data` as JSON and encrypts it. Resolves `false` on failure. |
+
+### `decrypt()`
+
+#### Parameters
 
 | Name         | Type     | Description                        | Default Value | Optional |
 | ------------ | -------- | ---------------------------------- | ------------- | -------- |
-| `cipherText` | `string` | The encrypted string to decrypt    |               | No       |
-| `secret`     | `string` | The secret key used for decryption |               | No       |
+| `cipherText` | `string` | The encrypted string to decrypt    | —             | No       |
+| `secret`     | `string` | The secret key used for decryption | —             | No       |
 
-### Return Values
+#### Return Values
 
-| Name      | Type                                                     | Description                                    |
-| --------- | -------------------------------------------------------- | ---------------------------------------------- |
-| `encrypt` | `(data: unknown, secret: string) => string \| null`      | Function to encrypt data using AES encryption. |
-| `decrypt` | `(cipherText: string, secret: string) => string \| null` | Function to decrypt data using AES encryption. |
+| Name        | Type                  | Description                                                                          |
+| ----------- | --------------------- | ------------------------------------------------------------------------------------ |
+| `decrypted` | `Promise<T \| false>` | Decrypts and parses the value. Resolves `false` for a wrong secret or tampered data. |
+
+## How it works
+
+- The secret is stretched with PBKDF2-SHA-256 (600,000 iterations) into a 256-bit AES-GCM key.
+- Every call uses a fresh random 16-byte salt and 12-byte IV, so the same input never produces the same output.
+- AES-GCM authenticates the data: a wrong secret or any change to the cipher text makes `decrypt` resolve `false`.
+- Output format: `v1.` followed by base64 of `salt | iv | ciphertext`.
+
+## Notes
+
+- Requires a secure context (HTTPS or `localhost`), where `crypto.subtle` is available. Node.js 20+ also works.
+- Key derivation is deliberately slow (roughly 100–300 ms) to resist brute force. Avoid calling it in render or tight loops.
+- Cipher text from versions that used `crypto-js` (strings starting with `U2FsdGVkX1`) cannot be decrypted. Decrypt it with the old version and re-encrypt.
+- Encryption in the browser protects data at rest, not from scripts running on your page. Never ship the secret in your bundle.

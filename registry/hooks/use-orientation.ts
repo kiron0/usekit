@@ -36,29 +36,34 @@ const getLegacyOrientation = (): OrientationState => {
   return { angle, type }
 }
 
-export function useOrientation(): OrientationState {
-  const [orientation, setOrientation] = React.useState<OrientationState>(
-    getLegacyOrientation()
-  )
-
-  const handleOrientationChange = () => {
-    if (screen.orientation && typeof screen.orientation.angle === "number") {
-      const { angle, type } = screen.orientation
-      if (
-        typeof window !== "undefined" &&
-        window.orientation !== undefined &&
-        Math.abs(window.orientation) !== Math.abs(angle)
-      ) {
-        setOrientation(getLegacyOrientation())
-      } else {
-        setOrientation({ angle, type: type as OrientationType })
-      }
+function readOrientation(): OrientationState {
+  if (
+    typeof screen !== "undefined" &&
+    screen.orientation &&
+    typeof screen.orientation.angle === "number"
+  ) {
+    const { angle, type } = screen.orientation
+    if (
+      typeof window !== "undefined" &&
+      window.orientation !== undefined &&
+      Math.abs(window.orientation) !== Math.abs(angle)
+    ) {
+      return getLegacyOrientation()
     } else {
-      setOrientation(getLegacyOrientation())
+      return { angle, type }
     }
+  } else {
+    return getLegacyOrientation()
   }
+}
 
+export function useOrientation(): OrientationState {
+  const [orientation, setOrientation] = React.useState<OrientationState>({
+    angle: 0,
+    type: "UNKNOWN",
+  })
   React.useEffect(() => {
+    const handleOrientationChange = () => setOrientation(readOrientation())
     handleOrientationChange()
 
     if (screen.orientation && screen.orientation.addEventListener) {

@@ -1,6 +1,6 @@
 ---
 title: useIdle
-description: Detect user inactivity with useIdle.
+description: Detect when the user has been inactive for a set time.
 ---
 
 <ComponentPreview name="use-idle-demo" />
@@ -70,12 +70,12 @@ export function Component() {
 
 ### Parameters
 
-| Name | Type     | Description                                                                                                                                            | Default Value            | Optional |
-| ---- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | -------- |
-| `ms` | `number` | This is the duration of idle time (in milliseconds) after which the `idle` state will be set to `true`. The default value is `20 * 1000` (20 seconds). | `60 * 1000` (60 seconds) | Yes      |
+| Name | Type     | Description                                                                             | Default Value | Optional |
+| ---- | -------- | --------------------------------------------------------------------------------------- | ------------- | -------- |
+| `ms` | `number` | The duration of idle time (in milliseconds) after which `isIdle` will be set to `true`. | `60 * 1000`   | Yes      |
 
 ### Return Values
 
-| Name   | Type      | Description                                                                                                      |
-| ------ | --------- | ---------------------------------------------------------------------------------------------------------------- |
-| `idle` | `boolean` | A boolean indicating if the user is idle. It is `true` if the user has been idle for at least `ms` milliseconds. |
+| Name     | Type      | Description                                                                                                      |
+| -------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
+| `isIdle` | `boolean` | A boolean indicating if the user is idle. It is `true` if the user has been idle for at least `ms` milliseconds. |

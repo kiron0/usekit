@@ -47,7 +47,7 @@ export default function UseBreakpointDemo() {
       <div
         className={cn(
           "rounded-md bg-yellow-500 p-4",
-          isAbove("lg") ? "p-6 text-lg" : "p-4 text-base"
+          isAbove("lg") ? "p-6 text-base" : "p-4 text-sm"
         )}
       >
         <h3>Dynamically Styled Element</h3>

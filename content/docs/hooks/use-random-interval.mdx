@@ -1,6 +1,6 @@
 ---
 title: useRandomInterval
-description: Execute a callback function at a random interval with useRandomInterval.
+description: Call a function at random intervals between a minimum and maximum delay.
 ---
 
 ## Installation
@@ -64,13 +64,20 @@ export function Component() {
 
 ### Parameters
 
-| Name      | Type                                     | Description                                      | Default Value | Optional |
-| --------- | ---------------------------------------- | ------------------------------------------------ | ------------- | -------- |
-| `cb`      | `() => void`                             | Callback function to execute at random intervals | -             | No       |
-| `options` | `{ minDelay: number, maxDelay: number }` | Configuration object with delay range            | `{}`          | Yes      |
+| Name      | Type         | Description                                       | Default Value | Optional |
+| --------- | ------------ | ------------------------------------------------- | ------------- | -------- |
+| `cb`      | `() => void` | Callback function to execute at random intervals. | —             | No       |
+| `options` | `Options`    | Configuration object with delay range.            | —             | No       |
+
+### Options
+
+| Name       | Type     | Description                                       | Default Value | Optional |
+| ---------- | -------- | ------------------------------------------------- | ------------- | -------- |
+| `minDelay` | `number` | Minimum delay in milliseconds between executions. | —             | No       |
+| `maxDelay` | `number` | Maximum delay in milliseconds between executions. | —             | No       |
 
 ### Return Values
 
-| Type         | Description                                            |
-| ------------ | ------------------------------------------------------ |
-| `() => void` | Cleanup function to stop the random interval execution |
+| Name    | Type         | Description                                             |
+| ------- | ------------ | ------------------------------------------------------- |
+| `clear` | `() => void` | Cleanup function to stop the random interval execution. |

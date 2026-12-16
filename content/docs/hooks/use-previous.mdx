@@ -1,6 +1,6 @@
 ---
 title: usePrevious
-description: Track the previous value of a variable with usePrevious.
+description: Remember a value from the previous render.
 ---
 
 <ComponentPreview name="use-previous-demo" />
@@ -65,11 +65,11 @@ export function Component() {
 
 | Name                   | Type        | Description                                                                                 | Default Value | Optional |
 | ---------------------- | ----------- | ------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `newValue`             | `T`         | The new value to track and return the previous value of.                                    | -             | No       |
+| `newValue`             | `T`         | The new value to track and return the previous value of.                                    | —             | No       |
 | `initialPreviousValue` | `T \| null` | The initial value to use as the previous value before the first update. Defaults to `null`. | `null`        | Yes      |
 
 ### Return Values
 
 | Name            | Type                     | Description                                                                                              |
 | --------------- | ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `previousValue` | `T \| null \| undefined` | The previous value of the provided `newValue`. Initially, this will be `initialPreviousValue` or `null`. |
+| `previousCount` | `T \| null \| undefined` | The previous value of the provided `newValue`. Initially, this will be `initialPreviousValue` or `null`. |

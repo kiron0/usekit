@@ -1,6 +1,6 @@
 ---
 title: useOrientation
-description: Manage and respond to changes in device orientation with useOrientation.
+description: Read the device orientation and react when it changes.
 links:
   Screen Orientation API: https://developer.mozilla.org/en-US/docs/Web/API/Screen_Orientation_API
 ---
@@ -61,9 +61,13 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name    | Type     | Description                                                                                                                                                                                 |
-| ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `angle` | `number` | The current orientation angle of the device in degrees.                                                                                                                                     |
-| `type`  | `string` | The current orientation type of the device (e.g., `portrait-primary`, `landscape-primary`, `portrait-secondary`, `landscape-secondary`). If the type cannot be determined, it is `UNKNOWN`. |
+| Name    | Type                                                                                                      | Description                                                                                                                                                                                 |
+| ------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `angle` | `number`                                                                                                  | The current orientation angle of the device in degrees.                                                                                                                                     |
+| `type`  | `"portrait-primary" \| "landscape-primary" \| "portrait-secondary" \| "landscape-secondary" \| "UNKNOWN"` | The current orientation type of the device (e.g., `portrait-primary`, `landscape-primary`, `portrait-secondary`, `landscape-secondary`). If the type cannot be determined, it is `UNKNOWN`. |

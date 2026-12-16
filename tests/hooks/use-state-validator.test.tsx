@@ -34,7 +34,7 @@ describe("useStateValidator", () => {
     const onInvalid = vi.fn()
 
     const { result } = renderHook(() =>
-      useStateValidator(
+      useStateValidator<string>(
         "good",
         (value: string) => value.length >= 4 || "Too short",
         {

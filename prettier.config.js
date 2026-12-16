@@ -1,9 +1,10 @@
-module.exports = {
+const config = {
   endOfLine: "lf",
   semi: false,
   singleQuote: false,
   tabWidth: 2,
   trailingComma: "es5",
+  tailwindStylesheet: "./src/styles/globals.css",
   plugins: [
     "@ianvs/prettier-plugin-sort-imports",
     "prettier-plugin-tailwindcss",
@@ -20,7 +21,6 @@ module.exports = {
     "^@/hooks/(.*)$",
     "^@/components/ui/(.*)$",
     "^@/components/(.*)$",
-    "^@/contentlayer/(.*)$",
     "^@/styles/(.*)$",
     "^@/app/(.*)$",
     "^registry/(.*)$",
@@ -29,3 +29,5 @@ module.exports = {
   ],
   importOrderParserPlugins: ["typescript", "jsx", "decorators-legacy"],
 }
+
+export default config

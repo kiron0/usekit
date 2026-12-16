@@ -1,6 +1,6 @@
 ---
 title: useAutoScroll
-description: Use the useAutoScroll hook to automatically scroll an element into view when it is focused, with optional parameters for behavior and block alignment.
+description: Scroll an element into view when it receives focus, with control over behavior and block alignment.
 ---
 
 <ComponentPreview name="use-auto-scroll-demo" showFullScreen />
@@ -68,16 +68,21 @@ export function Component() {
 
 ### Parameters
 
-| Name                      | Type                   | Description                            | Default Value | Optional |
-| ------------------------- | ---------------------- | -------------------------------------- | ------------- | -------- |
-| `enabled`                 | `boolean`              | Whether to enable the scroll behavior. | `true`        | No       |
-| `deps`                    | `React.DependencyList` | Dependencies for the effect.           | `[]`          | No       |
-| `options`                 | `AutoScrollOptions`    | Options for the scroll behavior.       | `{}`          | Yes      |
-| `options.smoothScroll`    | `boolean`              | Whether to enable smooth scrolling.    | `true`        | Yes      |
-| `options.scrollThreshold` | `number`               | The scroll threshold in pixels.        | `0`           | Yes      |
+| Name      | Type                   | Description                            | Default Value | Optional |
+| --------- | ---------------------- | -------------------------------------- | ------------- | -------- |
+| `enabled` | `boolean`              | Whether to enable the scroll behavior. | —             | No       |
+| `deps`    | `React.DependencyList` | Dependencies for the effect.           | —             | No       |
+| `options` | `AutoScrollOptions`    | Options for the scroll behavior.       | —             | Yes      |
+
+### Options
+
+| Name              | Type      | Description                         | Default Value | Optional |
+| ----------------- | --------- | ----------------------------------- | ------------- | -------- |
+| `smoothScroll`    | `boolean` | Whether to enable smooth scrolling. | `true`        | Yes      |
+| `scrollThreshold` | `number`  | The scroll threshold in pixels.     | `0.5`         | Yes      |
 
 ### Return Values
 
-| Name  | Type                         | Description                                             |
-| ----- | ---------------------------- | ------------------------------------------------------- |
-| `ref` | `React.RefObject<T \| null>` | A ref to the element that should be scrolled into view. |
+| Name      | Type                         | Description                                             |
+| --------- | ---------------------------- | ------------------------------------------------------- |
+| `listRef` | `React.RefObject<T \| null>` | A ref to the element that should be scrolled into view. |

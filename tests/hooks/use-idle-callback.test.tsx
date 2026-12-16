@@ -18,15 +18,13 @@ describe("useIdleCallback", () => {
     if (originalRequestIdleCallback) {
       window.requestIdleCallback = originalRequestIdleCallback
     } else {
-      delete (window as Window & { requestIdleCallback?: unknown })
-        .requestIdleCallback
+      Reflect.deleteProperty(window, "requestIdleCallback")
     }
 
     if (originalCancelIdleCallback) {
       window.cancelIdleCallback = originalCancelIdleCallback
     } else {
-      delete (window as Window & { cancelIdleCallback?: unknown })
-        .cancelIdleCallback
+      Reflect.deleteProperty(window, "cancelIdleCallback")
     }
   })
 
@@ -90,10 +88,8 @@ describe("useIdleCallback", () => {
   })
 
   it("reports unsupported browsers", () => {
-    delete (window as Window & { requestIdleCallback?: unknown })
-      .requestIdleCallback
-    delete (window as Window & { cancelIdleCallback?: unknown })
-      .cancelIdleCallback
+    Reflect.deleteProperty(window, "requestIdleCallback")
+    Reflect.deleteProperty(window, "cancelIdleCallback")
 
     const callback = vi.fn()
     const { result } = renderHook(() =>

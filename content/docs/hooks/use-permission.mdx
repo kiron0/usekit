@@ -49,17 +49,13 @@ export function PermissionGate() {
 
 ## API Reference
 
-### `usePermission(name)`
+### Parameters
 
-#### Parameters
+| Name   | Type     | Description                                            | Default Value | Optional |
+| ------ | -------- | ------------------------------------------------------ | ------------- | -------- |
+| `name` | `string` | Permission name passed to the browser Permissions API. | —             | No       |
 
-| Name   | Type     | Description                                            | Optional |
-| ------ | -------- | ------------------------------------------------------ | -------- |
-| `name` | `string` | Permission name passed to the browser Permissions API. | No       |
-
-#### Return value
-
-The hook returns an object `{ isSupported, state, error, refresh }`:
+### Return Values
 
 | Name          | Type                                                       | Description                                         |
 | ------------- | ---------------------------------------------------------- | --------------------------------------------------- |

@@ -1,5 +1,6 @@
 import * as React from "react"
-import CryptoJS from "crypto-js"
+
+import { decryptValue, encryptValue } from "./use-encryption"
 
 type SetStateAction<T> = T | ((prevState: T) => T)
 type StorageType = "localStorage" | "sessionStorage"
@@ -12,141 +13,82 @@ export interface UseSecureStorageOptions {
   encryptionKey?: string
 }
 
+export interface UseSecureStorageReturn<T> {
+  value: T
+  setValue: (value: SetStateAction<T>) => Promise<void>
+  remove: () => void
+  isReady: boolean
+}
+
 interface EncryptedValue {
   data: string
   expiresAt?: number
 }
 
 const DEFAULT_STORAGE_TYPE: StorageType = "localStorage"
-const KEY_VERSION_PREFIX = "__key_version__"
-const DEFAULT_KEY_VERSION = 1
+const LOCAL_KEY_SUFFIX = "__secure_key"
+const ROTATED_KEY = "\u0000rotated"
+const MAX_TIMEOUT = 2_147_483_647
+
+function resolveInitial<T>(initialValue: T | (() => T)): T {
+  return typeof initialValue === "function"
+    ? (initialValue as () => T)()
+    : initialValue
+}
 
 function getStorage(storageType: StorageType): Storage | null {
   if (typeof window === "undefined") return null
-  return storageType === "localStorage"
-    ? window.localStorage
-    : window.sessionStorage
-}
-
-function encryptValue<T>(value: T, key: string): string {
   try {
-    return CryptoJS.AES.encrypt(JSON.stringify(value), key).toString()
-  } catch (error) {
-    console.error("Encryption error:", error)
-    throw new Error("Failed to encrypt value")
+    return window[storageType]
+  } catch {
+    return null
   }
 }
 
-function decryptValue<T>(encrypted: string, key: string): T {
+function readEnvelope(raw: string | null): EncryptedValue | null {
+  if (!raw) return null
   try {
-    const bytes = CryptoJS.AES.decrypt(encrypted, key)
-    const decrypted = bytes.toString(CryptoJS.enc.Utf8)
-    if (!decrypted) {
-      throw new Error("Decryption failed: empty result")
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed.data !== "string") return null
+    return {
+      data: parsed.data,
+      expiresAt:
+        typeof parsed.expiresAt === "number" ? parsed.expiresAt : undefined,
     }
-    return JSON.parse(decrypted) as T
-  } catch (error) {
-    console.error("Decryption error:", error)
-    throw new Error("Failed to decrypt value")
+  } catch {
+    return null
   }
-}
-
-function getKeyVersionKey(storageKey: string): string {
-  return `${KEY_VERSION_PREFIX}${storageKey}`
-}
-
-function getLocalEncryptionKey(
-  storageKey: string,
-  storageType: StorageType
-): string | null {
-  const storage = getStorage(storageType)
-  if (!storage) return null
-
-  const keyVersionKey = getKeyVersionKey(storageKey)
-  const storedKeyVersion = storage.getItem(keyVersionKey)
-  const keyVersion = storedKeyVersion
-    ? parseInt(storedKeyVersion, 10)
-    : DEFAULT_KEY_VERSION
-
-  const keyVersionStorageKey = `${storageKey}_key_${keyVersion}`
-  return storage.getItem(keyVersionStorageKey)
-}
-
-function getOrCreateLocalEncryptionKey(
-  storageKey: string,
-  storageType: StorageType
-): string {
-  const storage = getStorage(storageType)
-  if (!storage) {
-    throw new Error("Storage not available")
-  }
-
-  const keyVersionKey = getKeyVersionKey(storageKey)
-  const storedKeyVersion = storage.getItem(keyVersionKey)
-  const keyVersion = storedKeyVersion
-    ? parseInt(storedKeyVersion, 10)
-    : DEFAULT_KEY_VERSION
-
-  const keyVersionStorageKey = `${storageKey}_key_${keyVersion}`
-  let key = storage.getItem(keyVersionStorageKey)
-
-  if (!key) {
-    key = CryptoJS.lib.WordArray.random(256 / 8).toString()
-    storage.setItem(keyVersionStorageKey, key)
-  }
-
-  return key
-}
-
-async function getEncryptionKey(
-  storageKey: string,
-  options: UseSecureStorageOptions
-): Promise<string> {
-  const {
-    encryptionKey,
-    rotateKeyFn,
-    serverKeyEndpoint,
-    storageType = DEFAULT_STORAGE_TYPE,
-  } = options
-
-  if (encryptionKey) {
-    return encryptionKey
-  }
-
-  if (serverKeyEndpoint) {
-    try {
-      const response = await fetch(serverKeyEndpoint)
-      if (response.ok) {
-        const data = await response.json()
-        const serverKey = data.key || data.encryptionKey
-        if (serverKey) return serverKey
-      }
-    } catch (error) {
-      console.warn("Failed to fetch server key, using local key:", error)
-    }
-  }
-
-  if (rotateKeyFn) {
-    try {
-      const key = await Promise.resolve(rotateKeyFn())
-      if (key) return key
-    } catch (error) {
-      console.warn("Key rotation function failed, using local key:", error)
-    }
-  }
-
-  return getOrCreateLocalEncryptionKey(storageKey, storageType)
 }
 
 function isExpired(expiresAt?: number): boolean {
-  if (!expiresAt) return false
-  return Date.now() > expiresAt
+  return expiresAt !== undefined && Date.now() >= expiresAt
 }
 
-export interface UseSecureStorageReturn<T> {
-  value: T
-  setValue: (value: SetStateAction<T>) => void
-  remove: () => void
+function getOrCreateLocalKey(storage: Storage, name: string): string {
+  const keyName = name + LOCAL_KEY_SUFFIX
+  const existing = storage.getItem(keyName)
+  if (existing) return existing
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(32))
+  const key = Array.from(bytes, (byte) =>
+    byte.toString(16).padStart(2, "0")
+  ).join("")
+  storage.setItem(keyName, key)
+  return key
+}
+
+async function fetchServerKey(endpoint: string): Promise<string | null> {
+  try {
+    const response = await fetch(endpoint, {
+      credentials: "same-origin",
+      cache: "no-store",
+    })
+    if (!response.ok) return null
+    const data = await response.json()
+    const key = data?.key ?? data?.encryptionKey
+    return typeof key === "string" && key ? key : null
+  } catch {
+    return null
+  }
 }
 
 export function useSecureStorage<T>(
@@ -154,171 +96,215 @@ export function useSecureStorage<T>(
   initialValue: T | (() => T),
   options: UseSecureStorageOptions = {}
 ): UseSecureStorageReturn<T> {
-  const { storageType = DEFAULT_STORAGE_TYPE, ttl, encryptionKey } = options
+  const {
+    storageType = DEFAULT_STORAGE_TYPE,
+    encryptionKey,
+    serverKeyEndpoint,
+  } = options
+  const [value, setValueState] = React.useState<T>(() =>
+    resolveInitial(initialValue)
+  )
+  const [expiresAt, setExpiresAt] = React.useState<number | undefined>()
+  const [isReady, setIsReady] = React.useState(false)
 
-  const [value, setValue] = React.useState<T>(() => {
-    if (typeof window === "undefined") {
-      return typeof initialValue === "function"
-        ? (initialValue as () => T)()
-        : initialValue
-    }
+  const optionsRef = React.useRef(options)
+  const initialValueRef = React.useRef(initialValue)
+  const valueRef = React.useRef(value)
+  const writeIdRef = React.useRef(0)
+  const eventIdRef = React.useRef(0)
+  const loadedSourceRef = React.useRef<string | null>(null)
+  const keyCacheRef = React.useRef(new Map<string, Promise<string | null>>())
 
-    const storage = getStorage(storageType)
-    if (!storage) {
-      return typeof initialValue === "function"
-        ? (initialValue as () => T)()
-        : initialValue
-    }
-
-    try {
-      const encrypted = storage.getItem(name)
-      if (!encrypted) {
-        return typeof initialValue === "function"
-          ? (initialValue as () => T)()
-          : initialValue
-      }
-
-      const parsed: EncryptedValue = JSON.parse(encrypted)
-
-      if (parsed.expiresAt && isExpired(parsed.expiresAt)) {
-        storage.removeItem(name)
-        return typeof initialValue === "function"
-          ? (initialValue as () => T)()
-          : initialValue
-      }
-
-      const key = encryptionKey || getLocalEncryptionKey(name, storageType)
-      if (key) {
-        try {
-          return decryptValue<T>(parsed.data, key)
-        } catch (error) {
-          console.error(`Failed to decrypt value for key "${name}":`, error)
-        }
-      }
-
-      return typeof initialValue === "function"
-        ? (initialValue as () => T)()
-        : initialValue
-    } catch (error) {
-      console.error(`Error reading secure storage key "${name}":`, error)
-      return typeof initialValue === "function"
-        ? (initialValue as () => T)()
-        : initialValue
-    }
+  React.useEffect(() => {
+    optionsRef.current = options
+    initialValueRef.current = initialValue
   })
 
-  const setSecureValue = React.useCallback(
-    async (newValue: SetStateAction<T>) => {
-      try {
-        const valueToStore =
-          newValue instanceof Function ? newValue(value) : newValue
+  const resolveKey = React.useCallback(
+    async (storage: Storage, storageKey: string): Promise<string> => {
+      const { encryptionKey, serverKeyEndpoint, rotateKeyFn } =
+        optionsRef.current
+      if (encryptionKey) return encryptionKey
 
-        const key = await getEncryptionKey(name, options)
-        if (!key) {
-          throw new Error("Encryption key not available")
+      const cache = keyCacheRef.current
+      if (serverKeyEndpoint) {
+        if (!cache.has(serverKeyEndpoint)) {
+          cache.set(serverKeyEndpoint, fetchServerKey(serverKeyEndpoint))
         }
-
-        const encrypted = encryptValue(valueToStore, key)
-        const expiresAt = ttl ? Date.now() + ttl : undefined
-
-        const encryptedValue: EncryptedValue = {
-          data: encrypted,
-          expiresAt,
-        }
-
-        const storage = getStorage(storageType)
-        if (!storage) return
-
-        storage.setItem(name, JSON.stringify(encryptedValue))
-        setValue(valueToStore)
-      } catch (error) {
-        console.error(`Error setting secure storage key "${name}":`, error)
+        const key = await cache.get(serverKeyEndpoint)
+        if (key) return key
+        cache.delete(serverKeyEndpoint)
+        console.warn("useSecureStorage: server key unavailable, using local key")
       }
+
+      if (rotateKeyFn) {
+        if (!cache.has(ROTATED_KEY)) {
+          cache.set(
+            ROTATED_KEY,
+            Promise.resolve()
+              .then(rotateKeyFn)
+              .then((key) => (typeof key === "string" && key ? key : null))
+              .catch(() => null)
+          )
+        }
+        const key = await cache.get(ROTATED_KEY)
+        if (key) return key
+        cache.delete(ROTATED_KEY)
+        console.warn("useSecureStorage: rotateKeyFn failed, using local key")
+      }
+
+      return getOrCreateLocalKey(storage, storageKey)
     },
-    [name, storageType, ttl, value, options]
+    []
   )
 
-  const removeValue = React.useCallback(() => {
+  const applyValue = React.useCallback(
+    (next: T, nextExpiresAt: number | undefined) => {
+      valueRef.current = next
+      setValueState(next)
+      setExpiresAt(nextExpiresAt)
+    },
+    []
+  )
+
+  const reset = React.useCallback(() => {
+    applyValue(resolveInitial(initialValueRef.current), undefined)
+  }, [applyValue])
+
+  React.useEffect(() => {
+    const storage = getStorage(storageType)
+    const source = storageType + ":" + name
+    const writeId = writeIdRef.current
+    let cancelled = false
+
+    const load = async () => {
+      const envelope = storage ? readEnvelope(storage.getItem(name)) : null
+      let result:
+        | { kind: "value"; value: T; expiresAt?: number }
+        | { kind: "empty" }
+        | { kind: "failed" }
+      if (!storage || !envelope) {
+        result = { kind: "empty" }
+      } else if (isExpired(envelope.expiresAt)) {
+        storage.removeItem(name)
+        result = { kind: "empty" }
+      } else {
+        try {
+          const key = await resolveKey(storage, name)
+          result = {
+            kind: "value",
+            value: await decryptValue<T>(envelope.data, key),
+            expiresAt: envelope.expiresAt,
+          }
+        } catch {
+          result = { kind: "failed" }
+        }
+      }
+
+      await Promise.resolve()
+      if (cancelled || writeId !== writeIdRef.current) return
+      const sameSource = loadedSourceRef.current === source
+      loadedSourceRef.current = source
+      if (result.kind === "value") {
+        applyValue(result.value, result.expiresAt)
+      } else if (result.kind === "empty" || !sameSource) {
+        reset()
+      }
+      setIsReady(true)
+    }
+
+    void load()
+    return () => {
+      cancelled = true
+    }
+  }, [
+    name,
+    storageType,
+    encryptionKey,
+    serverKeyEndpoint,
+    resolveKey,
+    applyValue,
+    reset,
+  ])
+
+  const setValue = React.useCallback(
+    async (next: SetStateAction<T>) => {
+      const resolved =
+        next instanceof Function ? next(valueRef.current) : next
+      const { ttl } = optionsRef.current
+      const nextExpiresAt = ttl ? Date.now() + ttl : undefined
+      const writeId = ++writeIdRef.current
+      applyValue(resolved, nextExpiresAt)
+
+      const storage = getStorage(storageType)
+      if (!storage) return
+      try {
+        const key = await resolveKey(storage, name)
+        const data = await encryptValue(resolved, key)
+        if (writeId !== writeIdRef.current) return
+        const envelope: EncryptedValue = { data, expiresAt: nextExpiresAt }
+        storage.setItem(name, JSON.stringify(envelope))
+      } catch (error) {
+        console.error(`useSecureStorage: failed to store "${name}"`, error)
+      }
+    },
+    [name, storageType, resolveKey, applyValue]
+  )
+
+  const remove = React.useCallback(() => {
+    writeIdRef.current++
     const storage = getStorage(storageType)
     if (storage) {
       storage.removeItem(name)
-      const keyVersionKey = getKeyVersionKey(name)
-      storage.removeItem(keyVersionKey)
+      storage.removeItem(name + LOCAL_KEY_SUFFIX)
     }
-    setValue(
-      typeof initialValue === "function"
-        ? (initialValue as () => T)()
-        : initialValue
-    )
-  }, [name, storageType, initialValue])
-
-  const handleStorageChange = React.useCallback(
-    async (event: StorageEvent) => {
-      if (event.key === name && event.storageArea === getStorage(storageType)) {
-        try {
-          if (!event.newValue) {
-            setValue(
-              typeof initialValue === "function"
-                ? (initialValue as () => T)()
-                : initialValue
-            )
-            return
-          }
-
-          const parsed: EncryptedValue = JSON.parse(event.newValue)
-
-          if (parsed.expiresAt && isExpired(parsed.expiresAt)) {
-            removeValue()
-            return
-          }
-
-          const key = await getEncryptionKey(name, options)
-          if (key) {
-            const decrypted = decryptValue<T>(parsed.data, key)
-            setValue(decrypted)
-          }
-        } catch (error) {
-          console.error(
-            `Error parsing new secure storage value for key "${name}":`,
-            error
-          )
-        }
-      }
-    },
-    [name, storageType, initialValue, options, removeValue]
-  )
+    reset()
+  }, [name, storageType, reset])
 
   React.useEffect(() => {
-    if (typeof window === "undefined") return
-    window.addEventListener("storage", handleStorageChange)
-    return () => window.removeEventListener("storage", handleStorageChange)
-  }, [handleStorageChange])
-
-  React.useEffect(() => {
-    if (typeof window === "undefined") return
-
     const storage = getStorage(storageType)
     if (!storage) return
 
-    const checkExpiration = () => {
-      try {
-        const encrypted = storage.getItem(name)
-        if (!encrypted) return
+    const handleStorage = (event: StorageEvent) => {
+      if (event.storageArea !== storage) return
+      if (event.key !== null && event.key !== name) return
+      const eventId = ++eventIdRef.current
+      const envelope = readEnvelope(event.newValue)
 
-        const parsed: EncryptedValue = JSON.parse(encrypted)
-        if (parsed.expiresAt && isExpired(parsed.expiresAt)) {
-          removeValue()
+      void (async () => {
+        if (!envelope || isExpired(envelope.expiresAt)) {
+          await Promise.resolve()
+          if (eventId === eventIdRef.current) reset()
+          return
         }
-      } catch {}
+        try {
+          const key = await resolveKey(storage, name)
+          const next = await decryptValue<T>(envelope.data, key)
+          if (eventId === eventIdRef.current) {
+            applyValue(next, envelope.expiresAt)
+          }
+        } catch {}
+      })()
     }
 
-    const intervalId = setInterval(checkExpiration, 1000)
-    return () => clearInterval(intervalId)
-  }, [name, storageType, removeValue])
+    window.addEventListener("storage", handleStorage)
+    return () => window.removeEventListener("storage", handleStorage)
+  }, [name, storageType, resolveKey, applyValue, reset])
 
-  return {
-    value,
-    setValue: setSecureValue,
-    remove: removeValue,
-  }
+  React.useEffect(() => {
+    if (expiresAt === undefined) return
+    let timeoutId: ReturnType<typeof setTimeout>
+    const check = () => {
+      const remaining = expiresAt - Date.now()
+      if (remaining <= 0) remove()
+      else timeoutId = setTimeout(check, Math.min(remaining, MAX_TIMEOUT))
+    }
+    timeoutId = setTimeout(
+      check,
+      Math.min(Math.max(expiresAt - Date.now(), 0), MAX_TIMEOUT)
+    )
+    return () => clearTimeout(timeoutId)
+  }, [expiresAt, remove])
+
+  return { value, setValue, remove, isReady }
 }

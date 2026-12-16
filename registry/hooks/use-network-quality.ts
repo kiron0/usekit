@@ -7,11 +7,7 @@ export interface UseNetworkQualityOptions {
 }
 
 export type NetworkQualityCategory =
-  | "excellent"
-  | "good"
-  | "fair"
-  | "poor"
-  | "unknown"
+  "excellent" | "good" | "fair" | "poor" | "unknown"
 
 export interface UseNetworkQualityReturn {
   rtt: number | null
@@ -194,7 +190,8 @@ export function useNetworkQuality(
 
   React.useEffect(() => {
     if (enabled) {
-      measureQuality()
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Start the first network probe before scheduling periodic measurements.
+      void measureQuality()
     }
   }, [enabled, measureQuality])
 

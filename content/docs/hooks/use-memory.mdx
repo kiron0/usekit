@@ -1,6 +1,6 @@
 ---
 title: useMemory
-description: Monitor the memory usage of a web page with useMemory, providing information about the JavaScript heap size.
+description: Read the page's JavaScript heap usage.
 ---
 
 <ComponentPreview name="use-memory-demo" />
@@ -80,19 +80,29 @@ export function Component() {
 
 ### Parameters
 
-| Parameter | Type      | Description                                                  | Default Value | Optional |
+| Name      | Type      | Description                                                  | Default Value | Optional |
 | --------- | --------- | ------------------------------------------------------------ | ------------- | -------- |
 | `options` | `Options` | Configuration for memory polling interval and initial fetch. | `{}`          | Yes      |
 
+### Options
+
+| Name        | Type      | Description                                        | Default Value | Optional |
+| ----------- | --------- | -------------------------------------------------- | ------------- | -------- |
+| `interval`  | `number`  | Polling interval in milliseconds.                  | `1000`        | Yes      |
+| `immediate` | `boolean` | Whether to fetch memory info immediately on mount. | `false`       | Yes      |
+
 ### Return Values
 
-| Type                                                        | Description                                                                                                                                                              |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `{ isSupported: boolean; memory: MemoryInfo \| undefined }` | An object containing: - `isSupported`: Whether `performance.memory` is supported. - `memory`: The current memory info, or `undefined` if not yet fetched or unsupported. |
+| Name          | Type                      | Description                                                                |
+| ------------- | ------------------------- | -------------------------------------------------------------------------- |
+| `isSupported` | `boolean`                 | Whether `performance.memory` is supported.                                 |
+| `memory`      | `MemoryInfo \| undefined` | The current memory info, or `undefined` if not yet fetched or unsupported. |
 
-### `MemoryInfo` Interface
+### Types
 
-| Property               | Type           | Description                                           |
+#### `MemoryInfo`
+
+| Name                   | Type           | Description                                           |
 | ---------------------- | -------------- | ----------------------------------------------------- |
 | `jsHeapSizeLimit`      | `number`       | The maximum size of the JS heap (in bytes).           |
 | `totalJSHeapSize`      | `number`       | The total allocated JS heap size (in bytes).          |

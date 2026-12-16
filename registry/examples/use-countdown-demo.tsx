@@ -109,7 +109,7 @@ export default function UseCountdownDemo() {
               >
                 <Minus className="size-4" />
               </Button>
-              <span className="min-w-[2.5rem] text-center text-lg font-semibold tabular-nums">
+              <span className="min-w-[2.5rem] text-center text-base font-semibold tabular-nums">
                 {amount}
               </span>
               <Button
@@ -187,7 +187,7 @@ export default function UseCountdownDemo() {
       </div>
 
       <div className="space-y-1 text-center">
-        <h3 className="text-5xl font-bold">
+        <h3 className="text-2xl font-bold tabular-nums">
           {complete ? "Complete!" : formatTime(remaining)}
         </h3>
         {isPaused && !complete && (
@@ -207,7 +207,7 @@ export default function UseCountdownDemo() {
           </Button>
         </div>
       )}
-      <p className="text-balance text-center text-sm text-muted-foreground">
+      <p className="text-center text-sm text-balance text-muted-foreground">
         Check the console to see the countdown tick every second.
       </p>
     </div>

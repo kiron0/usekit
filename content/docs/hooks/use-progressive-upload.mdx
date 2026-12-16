@@ -67,19 +67,24 @@ export function Component() {
 
 ### Parameters
 
-| Name           | Type                          | Description                                               | Default Value           | Optional |
-| -------------- | ----------------------------- | --------------------------------------------------------- | ----------------------- | -------- |
-| `file`         | `File \| null`                | The file to upload.                                       | —                       | No       |
-| `options`      | `UseProgressiveUploadOptions` | Configuration object for the progressive upload.          | —                       | No       |
-| `endpoint`     | `string`                      | Server endpoint URL for chunk uploads.                    | —                       | No       |
-| `onProgress`   | `(progress: number) => void`  | Callback fired when upload progress changes (0-100).      | —                       | Yes      |
-| `chunkSize`    | `number`                      | Initial chunk size in bytes.                              | `256 * 1024`            | Yes      |
-| `minChunkSize` | `number`                      | Minimum chunk size when adapting to poor networks.        | `64 * 1024`             | Yes      |
-| `maxChunkSize` | `number`                      | Maximum chunk size when adapting to good networks.        | `2 * 1024 * 1024`       | Yes      |
-| `maxRetries`   | `number`                      | Maximum number of retry attempts per chunk.               | `3`                     | Yes      |
-| `retryDelay`   | `number`                      | Delay in milliseconds between retries.                    | `1000`                  | Yes      |
-| `storageKey`   | `string`                      | localStorage key for persisting upload state.             | `"usekit:upload-state"` | Yes      |
-| `persistState` | `boolean`                     | Whether to persist upload state for resume functionality. | `true`                  | Yes      |
+| Name      | Type                          | Description                                      | Default Value | Optional |
+| --------- | ----------------------------- | ------------------------------------------------ | ------------- | -------- |
+| `file`    | `File \| null`                | The file to upload.                              | —             | No       |
+| `options` | `UseProgressiveUploadOptions` | Configuration object for the progressive upload. | —             | No       |
+
+### Options
+
+| Name           | Type                         | Description                                               | Default Value           | Optional |
+| -------------- | ---------------------------- | --------------------------------------------------------- | ----------------------- | -------- |
+| `endpoint`     | `string`                     | Server endpoint URL for chunk uploads.                    | —                       | No       |
+| `onProgress`   | `(progress: number) => void` | Callback fired when upload progress changes (0-100).      | —                       | Yes      |
+| `chunkSize`    | `number`                     | Initial chunk size in bytes.                              | `256 * 1024`            | Yes      |
+| `minChunkSize` | `number`                     | Minimum chunk size when adapting to poor networks.        | `64 * 1024`             | Yes      |
+| `maxChunkSize` | `number`                     | Maximum chunk size when adapting to good networks.        | `2 * 1024 * 1024`       | Yes      |
+| `maxRetries`   | `number`                     | Maximum number of retry attempts per chunk.               | `3`                     | Yes      |
+| `retryDelay`   | `number`                     | Delay in milliseconds between retries.                    | `1000`                  | Yes      |
+| `storageKey`   | `string`                     | localStorage key for persisting upload state.             | `"usekit:upload-state"` | Yes      |
+| `persistState` | `boolean`                    | Whether to persist upload state for resume functionality. | `true`                  | Yes      |
 
 ### Return Values
 
@@ -92,6 +97,14 @@ export function Component() {
 | `isUploading` | `boolean`             | Whether an upload is currently in progress.    |
 | `isPaused`    | `boolean`             | Whether the upload is currently paused.        |
 | `error`       | `Error \| null`       | Error object if upload failed, null otherwise. |
+
+## Notes
+
+- The hook generates a unique file ID based on file name, size, and last modified date
+- Upload state is cleared automatically when upload completes successfully
+- Chunk size adaptation happens gradually (75% decrease, 25% increase) to avoid sudden changes
+- The hook uses `AbortController` for proper cleanup on unmount or cancellation
+- For production use, ensure your server endpoint properly handles chunked uploads and can reassemble files
 
 ## Features
 
@@ -173,11 +186,3 @@ Your server endpoint should handle chunked uploads. Example structure:
 // 2. When all chunks are received, reassemble the file
 // 3. Return success response for each chunk
 ```
-
-## Notes
-
-- The hook generates a unique file ID based on file name, size, and last modified date
-- Upload state is cleared automatically when upload completes successfully
-- Chunk size adaptation happens gradually (75% decrease, 25% increase) to avoid sudden changes
-- The hook uses `AbortController` for proper cleanup on unmount or cancellation
-- For production use, ensure your server endpoint properly handles chunked uploads and can reassemble files

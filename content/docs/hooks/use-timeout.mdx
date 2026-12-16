@@ -1,6 +1,6 @@
 ---
 title: useTimeout
-description: Run a callback function after a specified delay with useTimeout.
+description: Call a function once after a delay. Pass null as the delay to cancel it.
 links:
   setTimeout API: https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
 ---
@@ -64,7 +64,11 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type               | Description                                                                         | Default Value | Optional |
-| ---------- | ------------------ | ----------------------------------------------------------------------------------- | ------------- | -------- |
-| `callback` | `() => void`       | The function to be executed when the timeout elapses.                               | -             | No       |
-| `delay`    | `null` \| `number` | The duration (in milliseconds) for the timeout. Set to `null` to clear the timeout. | -             | No       |
+| Name       | Type             | Description                                                                         | Default Value | Optional |
+| ---------- | ---------------- | ----------------------------------------------------------------------------------- | ------------- | -------- |
+| `callback` | `() => void`     | The function to be executed when the timeout elapses.                               | —             | No       |
+| `delay`    | `number \| null` | The duration (in milliseconds) for the timeout. Set to `null` to clear the timeout. | —             | No       |
+
+### Return Values
+
+This hook does not return a value.

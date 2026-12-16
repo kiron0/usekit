@@ -1,6 +1,6 @@
 ---
 title: useCountdown
-description: Create countdown timers using useCountdown.
+description: Count down to an end time with pause, resume, and tick or completion callbacks.
 ---
 
 <ComponentPreview name="use-countdown-demo" />
@@ -98,13 +98,18 @@ export function Component() {
 
 ### Parameters
 
-| Name                 | Type       | Description                                                         | Default Value | Optional |
-| -------------------- | ---------- | ------------------------------------------------------------------- | ------------- | -------- |
-| `endTime`            | `number`   | The end time of the countdown in milliseconds since the Unix epoch. | -             | No       |
-| `options`            | `object`   | An object containing the following options                          | -             | Yes      |
-| `options.interval`   | `number`   | The interval in milliseconds at which the countdown should tick.    | `1000`        | Yes      |
-| `options.onComplete` | `Function` | A callback function to be called when the countdown reaches zero.   | -             | Yes      |
-| `options.onTick`     | `Function` | A callback function to be called on each tick of the countdown.     | -             | Yes      |
+| Name      | Type               | Description                                                         | Default Value | Optional |
+| --------- | ------------------ | ------------------------------------------------------------------- | ------------- | -------- |
+| `endTime` | `Date \| number`   | The end time of the countdown in milliseconds since the Unix epoch. | —             | No       |
+| `options` | `CountdownOptions` | An object containing the following options.                         | —             | Yes      |
+
+### Options
+
+| Name         | Type                              | Description                                                       | Default Value | Optional |
+| ------------ | --------------------------------- | ----------------------------------------------------------------- | ------------- | -------- |
+| `interval`   | `number`                          | The interval in milliseconds at which the countdown should tick.  | `1000`        | Yes      |
+| `onComplete` | `(timeRemaining: number) => void` | A callback function to be called when the countdown reaches zero. | —             | Yes      |
+| `onTick`     | `(timeRemaining: number) => void` | A callback function to be called on each tick of the countdown.   | —             | Yes      |
 
 ### Return Values
 

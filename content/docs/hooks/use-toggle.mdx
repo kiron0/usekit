@@ -1,6 +1,6 @@
 ---
 title: useToggle
-description: Easily manage a boolean state with useToggle.
+description: Flip a boolean with one call, or set it directly.
 ---
 
 ## Installation
@@ -85,8 +85,8 @@ export function Component() {
 
 ### Return Values
 
-| Index | Type                                | Description                                |
-| ----- | ----------------------------------- | ------------------------------------------ |
-| `0`   | `boolean`                           | The current toggle state value.            |
-| `1`   | `() => void`                        | Function to toggle the state.              |
-| `2`   | `Dispatch<SetStateAction<boolean>>` | Function to set the toggle state directly. |
+| Name       | Type                                | Description                                |
+| ---------- | ----------------------------------- | ------------------------------------------ |
+| `value`    | `boolean`                           | The current toggle state value.            |
+| `toggle`   | `() => void`                        | Function to toggle the state.              |
+| `setValue` | `Dispatch<SetStateAction<boolean>>` | Function to set the toggle state directly. |

@@ -19,7 +19,7 @@ export default function UseLocationDemo() {
   return (
     <div className="w-full">
       <header className="mb-8 text-center">
-        <h2 className="mb-2 text-2xl tracking-tighter">
+        <h2 className="mb-2 text-base font-semibold">
           📍 useLocation Hook Preview
         </h2>
         <p className="text-gray-neutral">
@@ -48,7 +48,7 @@ export default function UseLocationDemo() {
             >
               <div className="mr-4">{iconMap[key]}</div>
               <div>
-                <h3 className="text-sm font-medium capitalize tracking-tight">
+                <h3 className="text-sm font-medium tracking-tight capitalize">
                   {key}
                 </h3>
                 <pre className="text-xs leading-4">

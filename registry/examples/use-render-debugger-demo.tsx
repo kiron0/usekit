@@ -59,7 +59,7 @@ function ProfileDisplay({ name, email, bio, location }: ProfileProps) {
     "ProfileDisplay",
     { name, email, bio, location },
     {
-      trackOnly: ["name", "location"], // Only track name and location changes
+      trackOnly: ["name", "location"],
       logger: (message, changes) => {
         console.group(message)
         Object.entries(changes).forEach(([key, { from, to }]) => {

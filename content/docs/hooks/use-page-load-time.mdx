@@ -1,6 +1,6 @@
 ---
 title: usePageLoadTime
-description: Measure the time it takes for a page to load with the usePageLoadTime hook, providing insights into performance and user experience.
+description: Measure how long the page took to load.
 ---
 
 ## Installation
@@ -58,11 +58,15 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name          | Type                                                                                                    | Description                                                                   |
-| ------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `timings`     | `{navigationStart: number, domContentLoaded: number, load: number, domComplete: number, total: number}` | An object containing various timing metrics related to the page load process. |
-| `getLoadTime` | `Function`                                                                                              | Function to trigger the calculation of the page load time.                    |
-| `loadTime`    | `number`                                                                                                | The calculated page load time in milliseconds.                                |
-| `isLoaded`    | `boolean`                                                                                               | Indicates whether the load time has been calculated.                          |
+| Name          | Type                                                                                                                                      | Description                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `timings`     | `{ navigationStart: number; domContentLoaded: number \| null; load: number \| null; domComplete: number \| null; total: number \| null }` | An object containing various timing metrics related to the page load process. |
+| `getLoadTime` | `(event?: "dom-content-loaded" \| "load" \| "complete") => number \| null`                                                                | Function to trigger the calculation of the page load time.                    |
+| `loadTime`    | `number \| null`                                                                                                                          | The calculated page load time in milliseconds.                                |
+| `isLoaded`    | `boolean`                                                                                                                                 | Indicates whether the load time has been calculated.                          |

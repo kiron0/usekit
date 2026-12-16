@@ -79,31 +79,31 @@ The hook keeps a consent map for every feature you pass in. You can persist gran
 
 ### Parameters
 
-| Name       | Type                    | Description                                                            | Default |
-| ---------- | ----------------------- | ---------------------------------------------------------------------- | ------- |
-| `features` | `string[]`              | List of feature flags you want to gate (e.g., `["analytics", "ads"]`). | —       |
-| `options`  | `UseConsentGateOptions` | Optional configuration described below.                                | `{}`    |
+| Name       | Type                    | Description                                                            | Default Value | Optional |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- | ------------- | -------- |
+| `features` | `string[]`              | List of feature flags you want to gate (e.g., `["analytics", "ads"]`). | —             | No       |
+| `options`  | `UseConsentGateOptions` | Optional configuration described below.                                | `{}`          | Yes      |
 
 ### Options
 
-| Name           | Type                               | Description                                               | Default            |
-| -------------- | ---------------------------------- | --------------------------------------------------------- | ------------------ |
-| `storageKey`   | `string`                           | LocalStorage key used to persist approvals.               | `"usekit:consent"` |
-| `initialState` | `Partial<Record<string, boolean>>` | Preload server-known consent values.                      | `{}`               |
-| `persist`      | `boolean`                          | Disable persistence when `false` (state stays in memory). | `true`             |
-| `serialize`    | `(state) => string`                | Custom serialization strategy.                            | `JSON.stringify`   |
-| `deserialize`  | `(value) => ConsentState`          | Custom deserialization strategy.                          | `JSON.parse`       |
+| Name           | Type                               | Description                                               | Default Value      | Optional |
+| -------------- | ---------------------------------- | --------------------------------------------------------- | ------------------ | -------- |
+| `storageKey`   | `string`                           | LocalStorage key used to persist approvals.               | `"usekit:consent"` | Yes      |
+| `initialState` | `Partial<Record<string, boolean>>` | Preload server-known consent values.                      | `{}`               | Yes      |
+| `persist`      | `boolean`                          | Disable persistence when `false` (state stays in memory). | `true`             | Yes      |
+| `serialize`    | `(state: ConsentState) => string`  | Custom serialization strategy.                            | `JSON.stringify`   | Yes      |
+| `deserialize`  | `(value: string) => ConsentState`  | Custom deserialization strategy.                          | `JSON.parse`       | Yes      |
 
-### Return Value
+### Return Values
 
-| Name                         | Type                                           | Description                                            |
-| ---------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
-| `allowed(feature)`           | `(feature: string) => boolean`                 | Check whether a specific feature is currently granted. |
-| `request(feature, granted?)` | `(feature: string, granted?: boolean) => void` | Resolve consent (defaults to `true`).                  |
-| `revoke(feature)`            | `(feature: string) => void`                    | Shorthand for `request(feature, false)`.               |
-| `consents`                   | `Record<string, boolean>`                      | Raw map of feature -> grant state.                     |
-| `allowedFeatures`            | `string[]`                                     | List of slugs that are currently allowed.              |
-| `allGranted`                 | `boolean`                                      | `true` when every feature passed in has been granted.  |
+| Name              | Type                                           | Description                                            |
+| ----------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| `allowed`         | `(feature: string) => boolean`                 | Check whether a specific feature is currently granted. |
+| `request`         | `(feature: string, granted?: boolean) => void` | Resolve consent (`granted` defaults to `true`).        |
+| `revoke`          | `(feature: string) => void`                    | Shorthand for `request(feature, false)`.               |
+| `consents`        | `Record<string, boolean>`                      | Raw map of feature -> grant state.                     |
+| `allowedFeatures` | `string[]`                                     | List of slugs that are currently allowed.              |
+| `allGranted`      | `boolean`                                      | `true` when every feature passed in has been granted.  |
 
 ## When to use
 

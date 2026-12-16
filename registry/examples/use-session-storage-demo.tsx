@@ -13,7 +13,7 @@ export default function UseSessionStorageDemo() {
         <Button onClick={() => setCount((c) => c + 1)}>Increment</Button>
         <Button onClick={() => setCount(0)}>Reset</Button>
       </div>
-      <p className="text-balance text-center text-muted-foreground">
+      <p className="text-center text-balance text-muted-foreground">
         Click to increment the counter and watch the count persist in session
         storage!
       </p>

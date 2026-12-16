@@ -35,13 +35,13 @@ describe("usePinchZoom", () => {
           { clientX: 0, clientY: 0 },
           { clientX: 0, clientY: 10 },
         ],
-      } as React.TouchEvent)
+      } as unknown as React.TouchEvent)
       result.current.onTouchMove?.({
         touches: [
           { clientX: 0, clientY: 0 },
           { clientX: 0, clientY: 20 },
         ],
-      } as React.TouchEvent)
+      } as unknown as React.TouchEvent)
       result.current.onTouchEnd?.()
     })
 

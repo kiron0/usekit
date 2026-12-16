@@ -1,6 +1,6 @@
 ---
 title: usePagination
-description: Manage pagination state and logic with the usePagination hook, providing methods to navigate through pages and track current page state
+description: Track the current page and move through pages with next, previous, and go-to helpers.
 ---
 
 <ComponentPreview name="use-pagination-demo" />
@@ -100,25 +100,34 @@ export function Component() {
 
 ### Parameters
 
-| Name                  | Type       | Description                                       | Default Value | Optional |
-| --------------------- | ---------- | ------------------------------------------------- | ------------- | -------- |
-| `totalItems`          | `number`   | Total number of items to paginate.                | `0`           | No       |
-| `itemsPerPage`        | `number`   | Number of items per page.                         | `10`          | No       |
-| `initialPage`         | `number`   | Initial page number to start from.                | `1`           | Yes      |
-| `pageNumbers`         | `number[]` | Array of page numbers to display in pagination.   | `[]`          | Yes      |
-| `canPreviousPage`     | `boolean`  | Whether to allow navigation to the previous page. | `true`        | Yes      |
-| `canNextPage`         | `boolean`  | Whether to allow navigation to the next page.     | `true`        | Yes      |
-| `hasPreviousEllipsis` | `boolean`  | Whether to show an ellipsis for previous pages.   | `false`       | Yes      |
-| `hasNextEllipsis`     | `boolean`  | Whether to show an ellipsis for next pages.       | `false`       | Yes      |
+| Name      | Type      | Description                   | Default Value | Optional |
+| --------- | --------- | ----------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration for pagination. | —             | No       |
+
+### Options
+
+| Name                      | Type      | Description                                                   | Default Value | Optional |
+| ------------------------- | --------- | ------------------------------------------------------------- | ------------- | -------- |
+| `totalItems`              | `number`  | Total number of items to paginate.                            | —             | No       |
+| `itemsPerPage`            | `number`  | Number of items per page.                                     | —             | No       |
+| `initialPage`             | `number`  | Initial page number to start from.                            | `1`           | Yes      |
+| `maxVisiblePages`         | `number`  | Maximum number of page numbers to display in pagination.      | `5`           | Yes      |
+| `resetOnTotalItemsChange` | `boolean` | Whether to reset to the first page when `totalItems` changes. | `true`        | Yes      |
 
 ### Return Values
 
-| Name          | Type                     | Description                                                      |
-| ------------- | ------------------------ | ---------------------------------------------------------------- |
-| `currentPage` | `number`                 | The current page number.                                         |
-| `totalPages`  | `number`                 | The total number of pages based on the item count and page size. |
-| `nextPage`    | `() => void`             | Function to navigate to the next page.                           |
-| `prevPage`    | `() => void`             | Function to navigate to the previous page.                       |
-| `goToPage`    | `(page: number) => void` | Function to navigate to a specific page.                         |
-| `startIndex`  | `number`                 | The index of the first item on the current page.                 |
-| `endIndex`    | `number`                 | The index of the last item on the current page.                  |
+| Name                  | Type                     | Description                                                      |
+| --------------------- | ------------------------ | ---------------------------------------------------------------- |
+| `currentPage`         | `number`                 | The current page number.                                         |
+| `totalPages`          | `number`                 | The total number of pages based on the item count and page size. |
+| `totalItems`          | `number`                 | Total number of items to paginate.                               |
+| `nextPage`            | `() => void`             | Function to navigate to the next page.                           |
+| `prevPage`            | `() => void`             | Function to navigate to the previous page.                       |
+| `goToPage`            | `(page: number) => void` | Function to navigate to a specific page.                         |
+| `startIndex`          | `number`                 | The index of the first item on the current page.                 |
+| `endIndex`            | `number`                 | The index of the last item on the current page.                  |
+| `pageNumbers`         | `number[]`               | Array of page numbers to display in pagination.                  |
+| `canPreviousPage`     | `boolean`                | Whether to allow navigation to the previous page.                |
+| `canNextPage`         | `boolean`                | Whether to allow navigation to the next page.                    |
+| `hasPreviousEllipsis` | `boolean`                | Whether to show an ellipsis for previous pages.                  |
+| `hasNextEllipsis`     | `boolean`                | Whether to show an ellipsis for next pages.                      |

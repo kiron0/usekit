@@ -162,9 +162,9 @@ export default function UsePreventZoomDemo() {
   }
 
   return (
-    <div className="min-h-screen space-y-4 sm:space-y-6 lg:space-y-8">
+    <div className="space-y-4">
       <div className="space-y-2 text-center sm:space-y-4">
-        <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
+        <h1 className="text-base font-semibold">
           usePreventZoom Hook Demo
         </h1>
         <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
@@ -175,7 +175,7 @@ export default function UsePreventZoomDemo() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold">
             <ZoomOutIcon className="h-4 w-4 sm:h-5 sm:w-5" />
             Global Zoom Control
           </CardTitle>
@@ -268,7 +268,7 @@ export default function UsePreventZoomDemo() {
         >
           <CardHeader>
             <CardTitle className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-base sm:text-lg">Modal Section</span>
+              <span className="text-sm">Modal Section</span>
               <Badge
                 variant={modalZoomEnabled ? "default" : "secondary"}
                 className="w-fit text-xs"
@@ -339,7 +339,7 @@ export default function UsePreventZoomDemo() {
         >
           <CardHeader>
             <CardTitle className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-base sm:text-lg">Image Gallery</span>
+              <span className="text-sm">Image Gallery</span>
               <Badge
                 variant={galleryZoomEnabled ? "default" : "secondary"}
                 className="w-fit text-xs"
@@ -365,7 +365,7 @@ export default function UsePreventZoomDemo() {
                   height={400}
                   onContextMenu={(e) => e.preventDefault()}
                   draggable={false}
-                  className="aspect-square select-none rounded-lg border"
+                  className="aspect-square rounded-lg border select-none"
                 />
               ))}
             </div>
@@ -402,7 +402,7 @@ export default function UsePreventZoomDemo() {
         >
           <CardHeader>
             <CardTitle className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-base sm:text-lg">Text Editor</span>
+              <span className="text-sm">Text Editor</span>
               <Badge
                 variant={textEditorZoomEnabled ? "destructive" : "secondary"}
                 className="w-fit text-xs"
@@ -416,7 +416,7 @@ export default function UsePreventZoomDemo() {
           </CardHeader>
           <CardContent className="space-y-3 sm:space-y-4">
             <textarea
-              className="h-20 w-full resize-none rounded-lg border p-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 sm:h-24 sm:p-3 sm:text-sm"
+              className="h-20 w-full resize-none rounded-lg border p-2 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none sm:h-24 sm:p-3 sm:text-sm"
               placeholder="Type your content here... Try zooming when protection is enabled."
               defaultValue="This is a text editor where zoom might interfere with the writing experience. When zoom is disabled for this section, users can focus on content without accidentally changing the view scale."
             />
@@ -447,7 +447,7 @@ export default function UsePreventZoomDemo() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg sm:text-xl">How to Test</CardTitle>
+          <CardTitle className="text-base font-semibold">How to Test</CardTitle>
           <CardDescription className="text-sm">
             Try these interactions to see the zoom prevention in action
           </CardDescription>

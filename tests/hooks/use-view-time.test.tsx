@@ -7,8 +7,7 @@ import { useViewTime } from "../../registry/hooks/use-view-time"
 describe("useViewTime", () => {
   const originalObserver = globalThis.IntersectionObserver
   let observerCallback:
-    | ((entries: Array<{ intersectionRatio: number }>) => void)
-    | undefined
+    ((entries: Array<{ intersectionRatio: number }>) => void) | undefined
   let now = 0
 
   beforeEach(() => {

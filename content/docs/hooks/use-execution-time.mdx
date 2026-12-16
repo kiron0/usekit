@@ -1,6 +1,6 @@
 ---
 title: useExecutionTime
-description: Measure the execution time of a function with the useExecutionTime hook, providing methods to start, stop, and get the elapsed time.
+description: Measure how long a function takes, with start, stop, and elapsed time.
 ---
 
 <ComponentPreview name="use-execution-time-demo" />
@@ -66,10 +66,14 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name            | Type       | Description                                                                                                   |
-| --------------- | ---------- | ------------------------------------------------------------------------------------------------------------- |
-| `runWithTiming` | `function` | A function that takes a callback and returns a new function that measures the execution time of the callback. |
-| `time`          | `number`   | The elapsed time in milliseconds since the last call to `runWithTiming`.                                      |
-| `isRunning`     | `boolean`  | Indicates whether the timer is currently running.                                                             |
+| Name            | Type                                           | Description                                                                                                     |
+| --------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `runWithTiming` | `<T>(fn: () => T \| Promise<T>) => Promise<T>` | A function that takes a callback, runs it, measures its execution time and resolves with the callback's result. |
+| `time`          | `number \| null`                               | The elapsed time in milliseconds of the last call to `runWithTiming`, or `null` before any call.                |
+| `isRunning`     | `boolean`                                      | Indicates whether the timer is currently running.                                                               |

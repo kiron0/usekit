@@ -1,6 +1,6 @@
 ---
 title: useDraggable
-description: A hook to manage draggable elements with useDraggable.
+description: Make an element draggable and know while it is being dragged.
 ---
 
 <ComponentPreview name="use-draggable-demo" showFullScreen />
@@ -301,13 +301,19 @@ export default SnapToGridDraggable
 
 ### Parameters
 
-| Name      | Type       | Description                                                    | Default Value | Optional |
-| --------- | ---------- | -------------------------------------------------------------- | ------------- | -------- |
-| `canDrag` | `function` | A function that determines whether the element can be dragged. | `() => true`  | Yes      |
+| Name      | Type         | Description                           | Default Value | Optional |
+| --------- | ------------ | ------------------------------------- | ------------- | -------- |
+| `options` | `Options<T>` | Configuration object described below. | `{}`          | Yes      |
+
+### Options
+
+| Name      | Type                      | Description                                                                                                     | Default Value | Optional |
+| --------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `canDrag` | `(element: T) => boolean` | A function that determines whether the element can be dragged. When omitted, the element can always be dragged. | —             | Yes      |
 
 ### Return Values
 
-| Name         | Type           | Description                                                                |
-| ------------ | -------------- | -------------------------------------------------------------------------- |
-| `ref`        | `RefObject<T>` | A React ref object to attach to the draggable element.                     |
-| `isDragging` | `boolean`      | A boolean value indicating whether the element is currently being dragged. |
+| Name         | Type                   | Description                                                                |
+| ------------ | ---------------------- | -------------------------------------------------------------------------- |
+| `ref`        | `RefObject<T \| null>` | A React ref object to attach to the draggable element.                     |
+| `isDragging` | `boolean`              | A boolean value indicating whether the element is currently being dragged. |

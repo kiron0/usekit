@@ -56,18 +56,21 @@ export function WarmCacheButton() {
 
 ## API Reference
 
-### `useIdleCallback(callback, options?)`
+### Parameters
 
-#### Parameters
+| Name       | Type                                   | Description                                         | Default Value | Optional |
+| ---------- | -------------------------------------- | --------------------------------------------------- | ------------- | -------- |
+| `callback` | `(deadline: IdleDeadlineLike) => void` | Runs when the browser grants idle time.             | —             | No       |
+| `options`  | `UseIdleCallbackOptions`               | Controls automatic scheduling and timeout behavior. | `{}`          | Yes      |
 
-| Name       | Type                                   | Description                                         | Optional |
-| ---------- | -------------------------------------- | --------------------------------------------------- | -------- |
-| `callback` | `(deadline: IdleDeadlineLike) => void` | Runs when the browser grants idle time.             | No       |
-| `options`  | `UseIdleCallbackOptions`               | Controls automatic scheduling and timeout behavior. | Yes      |
+### Options
 
-#### Return value
+| Name        | Type      | Description                                                 | Default Value | Optional |
+| ----------- | --------- | ----------------------------------------------------------- | ------------- | -------- |
+| `timeout`   | `number`  | Maximum wait time before the browser must run the callback. | —             | Yes      |
+| `autoStart` | `boolean` | Whether the hook should schedule immediately on mount.      | `true`        | Yes      |
 
-The hook returns an object `{ isSupported, isPending, didTimeout, start, cancel }`:
+### Return Values
 
 | Name          | Type            | Description                                                                                         |
 | ------------- | --------------- | --------------------------------------------------------------------------------------------------- |
@@ -76,18 +79,6 @@ The hook returns an object `{ isSupported, isPending, didTimeout, start, cancel 
 | `didTimeout`  | `boolean`       | Whether the last callback ran because the timeout elapsed rather than because the browser was idle. |
 | `start`       | `() => boolean` | Schedules the idle callback and returns whether scheduling succeeded.                               |
 | `cancel`      | `() => void`    | Cancels any pending idle callback.                                                                  |
-
-### Options
-
-```ts
-interface UseIdleCallbackOptions {
-  timeout?: number
-  autoStart?: boolean
-}
-```
-
-- `timeout`: Maximum wait time before the browser must run the callback.
-- `autoStart`: Whether the hook should schedule immediately on mount. Defaults to `true`.
 
 ## Notes
 

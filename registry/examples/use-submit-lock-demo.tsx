@@ -188,12 +188,12 @@ export default function UseSubmitLockDemo() {
                   {locked ? (
                     <>
                       <XCircle className="h-5 w-5 text-yellow-500" />
-                      <span className="text-lg font-semibold">Locked</span>
+                      <span className="text-base font-semibold">Locked</span>
                     </>
                   ) : (
                     <>
                       <CheckCircle2 className="h-5 w-5 text-green-500" />
-                      <span className="text-lg font-semibold">Ready</span>
+                      <span className="text-base font-semibold">Ready</span>
                     </>
                   )}
                 </div>

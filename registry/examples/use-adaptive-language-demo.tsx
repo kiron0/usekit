@@ -73,8 +73,8 @@ export default function UseAdaptiveLanguageDemo() {
   return (
     <div className="w-full space-y-6">
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-col gap-1.5">
             <Label>{translations.currentLocale}</Label>
             <p className="text-sm text-muted-foreground">
               {locale}{" "}
@@ -85,7 +85,7 @@ export default function UseAdaptiveLanguageDemo() {
               )}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col gap-1.5">
             <Label htmlFor="locale-select">{translations.selectLanguage}</Label>
             <Select value={locale} onValueChange={setLocale}>
               <SelectTrigger id="locale-select" className="w-[100px]">
@@ -103,7 +103,7 @@ export default function UseAdaptiveLanguageDemo() {
         </div>
 
         <div className="space-y-2 rounded-md border bg-muted/30 p-4">
-          <h3 className="text-lg font-semibold">{translations.greeting}!</h3>
+          <h3 className="text-base font-semibold">{translations.greeting}!</h3>
           <p className="text-muted-foreground">{translations.welcome}</p>
           <p className="text-sm text-muted-foreground">
             {translations.description}

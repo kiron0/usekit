@@ -186,12 +186,12 @@ export default function UseOnEnterSubmitDemo() {
                   {submitCount > 0 ? (
                     <>
                       <CheckCircle2 className="h-5 w-5 text-green-500" />
-                      <span className="text-lg font-semibold">Submitted</span>
+                      <span className="text-base font-semibold">Submitted</span>
                     </>
                   ) : (
                     <>
                       <XCircle className="h-5 w-5 text-muted-foreground" />
-                      <span className="text-lg font-semibold">Ready</span>
+                      <span className="text-base font-semibold">Ready</span>
                     </>
                   )}
                 </div>

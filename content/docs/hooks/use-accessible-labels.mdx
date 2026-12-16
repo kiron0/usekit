@@ -78,24 +78,24 @@ In development, the hook warns whenever a control is missing both a label and `l
 
 ### Parameters
 
-| Name      | Type                         | Description                           | Default |
-| --------- | ---------------------------- | ------------------------------------- | ------- |
-| `options` | `UseAccessibleLabelsOptions` | Configuration object described below. | `—`     |
+| Name      | Type                         | Description                           | Default Value | Optional |
+| --------- | ---------------------------- | ------------------------------------- | ------------- | -------- |
+| `options` | `UseAccessibleLabelsOptions` | Configuration object described below. | —             | No       |
 
 ### Options
 
-| Name          | Type                     | Description                                                          | Default         |
-| ------------- | ------------------------ | -------------------------------------------------------------------- | --------------- |
-| `id`          | `string`                 | Force a deterministic `id`. Defaults to a generated id.              | generated       |
-| `label`       | `string`                 | Visible copy that becomes `aria-label`.                              | `""`            |
-| `labelledBy`  | `string`                 | Supply an existing element id instead of `aria-label`.               | `undefined`     |
-| `fallback`    | `string \| () => string` | Lazy string used when `label` is missing (e.g., icon-only controls). | `undefined`     |
-| `description` | `string`                 | Optional inline description mapped to `aria-description`.            | `undefined`     |
-| `describedBy` | `string`                 | Reference an external helper-text id via `aria-describedby`.         | `undefined`     |
-| `prefix`      | `string`                 | Customize the generated id prefix (defaults to `usekit-a11y`).       | `"usekit-a11y"` |
-| `warn`        | `boolean`                | Disable dev-time warnings when set to `false`.                       | `true`          |
+| Name          | Type                       | Description                                                          | Default Value   | Optional |
+| ------------- | -------------------------- | -------------------------------------------------------------------- | --------------- | -------- |
+| `id`          | `string`                   | Force a deterministic `id`. Defaults to a generated id.              | —               | Yes      |
+| `label`       | `string`                   | Visible copy that becomes `aria-label`.                              | —               | Yes      |
+| `labelledBy`  | `string`                   | Supply an existing element id instead of `aria-label`.               | —               | Yes      |
+| `fallback`    | `string \| (() => string)` | Lazy string used when `label` is missing (e.g., icon-only controls). | —               | Yes      |
+| `description` | `string`                   | Optional inline description mapped to `aria-description`.            | —               | Yes      |
+| `describedBy` | `string`                   | Reference an external helper-text id via `aria-describedby`.         | —               | Yes      |
+| `prefix`      | `string`                   | Customize the generated id prefix.                                   | `"usekit-a11y"` | Yes      |
+| `warn`        | `boolean`                  | Disable dev-time warnings when set to `false`.                       | `true`          | Yes      |
 
-### Return Value
+### Return Values
 
 | Name              | Type                                                                     | Description                                                |
 | ----------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |

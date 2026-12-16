@@ -2,7 +2,9 @@ import * as React from "react"
 
 export function useLogger(name: string, ...rest: any[]): void {
   const currentRestRef = React.useRef(rest)
-  currentRestRef.current = rest
+  React.useLayoutEffect(() => {
+    currentRestRef.current = rest
+  }, [rest])
 
   React.useEffect(() => {
     console.log(`${name} mounted`, ...currentRestRef.current)

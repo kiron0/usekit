@@ -1,6 +1,6 @@
 ---
 title: usePreventZoom
-description: Prevent zooming on touch devices with usePreventZoom, providing global and element-specific zoom control with advanced features.
+description: Block pinch and keyboard zoom on touch devices, for the whole page or one element.
 ---
 
 ## Installation
@@ -140,51 +140,43 @@ const App = () => {
 
 ## API Reference
 
-### usePreventZoom
+### Parameters
 
-```tsx
-usePreventZoom(options?: Options): Return
-```
+| Name      | Type      | Description                                      | Default Value | Optional |
+| --------- | --------- | ------------------------------------------------ | ------------- | -------- |
+| `options` | `Options` | Configuration for which zoom methods to disable. | `{}`          | Yes      |
 
-**Parameters:**
+### Options
 
-| Name       | Type      | Default | Description                                                |
-| ---------- | --------- | ------- | ---------------------------------------------------------- |
-| `scroll`   | `boolean` | `true`  | Disable zoom via mouse wheel + Ctrl key                    |
-| `keyboard` | `boolean` | `true`  | Disable zoom via keyboard shortcuts (Ctrl +, Ctrl -, etc.) |
-| `pinch`    | `boolean` | `true`  | Disable zoom via pinch gesture on touch devices            |
-| `global`   | `boolean` | `false` | Start with global zoom disabled when hook initializes      |
+| Name       | Type      | Description                                                 | Default Value | Optional |
+| ---------- | --------- | ----------------------------------------------------------- | ------------- | -------- |
+| `scroll`   | `boolean` | Disable zoom via mouse wheel + Ctrl key.                    | `true`        | Yes      |
+| `keyboard` | `boolean` | Disable zoom via keyboard shortcuts (Ctrl +, Ctrl -, etc.). | `true`        | Yes      |
+| `pinch`    | `boolean` | Disable zoom via pinch gesture on touch devices.            | `true`        | Yes      |
+| `global`   | `boolean` | Start with global zoom disabled when hook initializes.      | `false`       | Yes      |
 
-**Return Value:**
+### Return Values
 
 | Name                | Type                                   | Description                                                                |
 | ------------------- | -------------------------------------- | -------------------------------------------------------------------------- |
-| `disableGlobal`     | `() => void`                           | Function to disable zoom globally across the entire website                |
-| `enableGlobal`      | `() => void`                           | Function to enable zoom globally across the entire website                 |
-| `isGlobalDisabled`  | `boolean`                              | Current state indicating if zoom is disabled globally                      |
+| `disableGlobal`     | `() => void`                           | Function to disable zoom globally across the entire website.               |
+| `enableGlobal`      | `() => void`                           | Function to enable zoom globally across the entire website.                |
+| `isGlobalDisabled`  | `boolean`                              | Current state indicating if zoom is disabled globally.                     |
 | `disableForElement` | `(element: HTMLElement) => () => void` | Function to disable zoom for a specific element. Returns cleanup function. |
-| `enableForElement`  | `(element: HTMLElement) => void`       | Function to enable zoom for a specific element                             |
-| `toggleGlobal`      | `() => void`                           | Function to toggle the global zoom disabled state                          |
+| `enableForElement`  | `(element: HTMLElement) => void`       | Function to enable zoom for a specific element.                            |
+| `toggleGlobal`      | `() => void`                           | Function to toggle the global zoom disabled state.                         |
 
-### TypeScript Interfaces
+## Notes
 
-```tsx
-interface Options {
-  scroll?: boolean
-  keyboard?: boolean
-  pinch?: boolean
-  global?: boolean
-}
-
-interface Return {
-  disableGlobal: () => void
-  enableGlobal: () => void
-  isGlobalDisabled: boolean
-  disableForElement: (element: HTMLElement) => () => void
-  enableForElement: (element: HTMLElement) => void
-  toggleGlobal: () => void
-}
-```
+- **Simple API**: Single `usePreventZoom` function with options object and return object
+- **Global Control**: When global zoom is disabled, it affects the entire website
+- **Element-Specific**: Element-specific zoom control only affects interactions within that element
+- **Cleanup**: Element-specific listeners are automatically cleaned up when the component unmounts
+- **Touch Devices**: Pinch-to-zoom prevention works on mobile and tablet devices
+- **Keyboard Shortcuts**: Prevents common zoom shortcuts like Ctrl+Plus, Ctrl+Minus, Ctrl+0, Ctrl+=
+- **Mouse Wheel**: Prevents zoom via Ctrl+scroll wheel combination
+- **Performance**: Uses React callbacks and proper event listener management for optimal performance
+- **TypeScript**: Full TypeScript support with exported `Options` and `Return` interfaces
 
 ## Examples
 
@@ -252,15 +244,3 @@ const ImageGallery = () => {
   )
 }
 ```
-
-## Notes
-
-- **Simple API**: Single `usePreventZoom` function with options object and return object
-- **Global Control**: When global zoom is disabled, it affects the entire website
-- **Element-Specific**: Element-specific zoom control only affects interactions within that element
-- **Cleanup**: Element-specific listeners are automatically cleaned up when the component unmounts
-- **Touch Devices**: Pinch-to-zoom prevention works on mobile and tablet devices
-- **Keyboard Shortcuts**: Prevents common zoom shortcuts like Ctrl+Plus, Ctrl+Minus, Ctrl+0, Ctrl+=
-- **Mouse Wheel**: Prevents zoom via Ctrl+scroll wheel combination
-- **Performance**: Uses React callbacks and proper event listener management for optimal performance
-- **TypeScript**: Full TypeScript support with exported `Options` and `Return` interfaces

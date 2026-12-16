@@ -585,8 +585,10 @@ export function useConsoleCapture(
   const levelsRef = React.useRef<Set<LogLevel>>(new Set(levels))
   const maxLogsRef = React.useRef<number>(maxLogsOption)
 
-  levelsRef.current = new Set(levels)
-  maxLogsRef.current = maxLogsOption
+  React.useLayoutEffect(() => {
+    levelsRef.current = new Set(levels)
+    maxLogsRef.current = maxLogsOption
+  }, [levels, maxLogsOption])
 
   const lastProvidedComponentPathRef = React.useRef<string | undefined>(
     componentPath

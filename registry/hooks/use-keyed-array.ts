@@ -10,24 +10,20 @@ interface Options<T> {
 
 export function useKeyedArray<T>(items: T[], options?: Options<T>): Keyed<T>[] {
   const { getKey } = options || {}
-  const keyMapRef = React.useRef(new WeakMap<object, string>())
-  const counterRef = React.useRef(0)
+  const [getObjectKey] = React.useState(() => {
+    const keys = new WeakMap<object, string>()
+    let next = 0
+    return (item: object) => {
+      if (!keys.has(item)) keys.set(item, `object-${next++}`)
+      return keys.get(item)!
+    }
+  })
 
   return items.map((item, index) => {
-    let key: string
-
+    const key = getKey?.(item, index)
     if (typeof item === "object" && item !== null) {
-      const existing = keyMapRef.current.get(item)
-      if (existing) {
-        key = existing
-      } else {
-        key = getKey?.(item, index) ?? `key-${counterRef.current++}`
-        keyMapRef.current.set(item, key)
-      }
-      return { ...(item as object), _key: key } as Keyed<T>
-    } else {
-      key = getKey?.(item, index) ?? `key-${counterRef.current++}`
-      return { value: item, _key: key } as Keyed<T>
+      return { ...item, _key: key ?? getObjectKey(item) } as Keyed<T>
     }
+    return { value: item, _key: key ?? `key-${index}` } as Keyed<T>
   })
 }

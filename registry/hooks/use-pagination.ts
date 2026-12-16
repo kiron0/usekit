@@ -38,11 +38,14 @@ export function usePagination({
 
   const [currentPage, setCurrentPage] = React.useState(safeInitialPage)
 
-  React.useEffect(() => {
-    if (resetOnTotalItemsChange) {
-      setCurrentPage(1)
-    }
-  }, [safeTotalItems, resetOnTotalItemsChange])
+  const [previousTotal, setPreviousTotal] = React.useState(safeTotalItems)
+  if (previousTotal !== safeTotalItems) {
+    setPreviousTotal(safeTotalItems)
+    if (resetOnTotalItemsChange) setCurrentPage(1)
+    else if (currentPage > totalPages) setCurrentPage(totalPages)
+  } else if (currentPage > totalPages) {
+    setCurrentPage(totalPages)
+  }
 
   const nextPage = React.useCallback(() => {
     setCurrentPage((prev) => Math.min(prev + 1, totalPages))

@@ -34,6 +34,7 @@ describe("useFetch", () => {
 
     expect(result.current.data).toEqual({ id: 1, name: "alpha" })
     expect(result.current.error).toBeUndefined()
+    expect(fetchMock.mock.calls[0][1]).not.toHaveProperty("cache")
     expect(fetchMock).toHaveBeenCalledTimes(1)
 
     rerender({ url: "/api/other" })
@@ -49,6 +50,24 @@ describe("useFetch", () => {
 
     expect(result.current.data).toEqual({ id: 1, name: "alpha" })
     expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it("fetches once when options are passed inline", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: vi.fn().mockResolvedValue({ ok: true }),
+    })
+    vi.stubGlobal("fetch", fetchMock)
+
+    const { result, rerender } = renderHook(() =>
+      useFetch("/api/inline", { headers: { accept: "application/json" } })
+    )
+
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    rerender()
+    rerender()
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
   it("surfaces response errors", async () => {

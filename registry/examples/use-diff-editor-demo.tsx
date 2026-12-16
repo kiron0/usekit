@@ -302,7 +302,7 @@ export default function UseDiffEditorDemo() {
                 <div className="grid max-h-48 gap-2 overflow-auto rounded-md border bg-muted/40 p-2 md:grid-cols-2">
                   {["Left", "Right"].map((side) => (
                     <div key={side} className="space-y-1 font-mono text-xs">
-                      <div className="mb-1 text-[0.7rem] font-semibold uppercase tracking-wide text-muted-foreground">
+                      <div className="mb-1 text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase">
                         {side}
                       </div>
                       {textDiffs.map((line, index) => {

@@ -45,7 +45,7 @@ export function useConsentGate(
     return baseline
   }, [featureList, initialState])
 
-  const [consents, setConsents] = React.useState<ConsentState>(() => {
+  const [choices, setConsents] = React.useState<ConsentState>(() => {
     if (typeof window === "undefined") {
       return getBaselineState()
     }
@@ -68,18 +68,10 @@ export function useConsentGate(
     return getBaselineState()
   })
 
-  React.useEffect(() => {
-    setConsents((prev) => {
-      const next = {
-        ...getBaselineState(),
-        ...prev,
-      }
-      const hasDiff = featureList.some(
-        (feature) => next[feature] !== prev[feature]
-      )
-      return hasDiff ? next : prev
-    })
-  }, [featureList, getBaselineState])
+  const consents = React.useMemo(
+    () => ({ ...getBaselineState(), ...choices }),
+    [getBaselineState, choices]
+  )
 
   React.useEffect(() => {
     if (!persist || typeof window === "undefined") return

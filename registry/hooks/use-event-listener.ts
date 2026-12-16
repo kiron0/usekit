@@ -61,6 +61,11 @@ function useEventListener<
     savedHandler.current = handler
   }, [handler])
 
+  const capture = typeof options === "boolean" ? options : options?.capture
+  const passive = typeof options === "boolean" ? undefined : options?.passive
+  const once = typeof options === "boolean" ? undefined : options?.once
+  const signal = typeof options === "boolean" ? undefined : options?.signal
+
   React.useEffect(() => {
     const targetElement: T | Window = element?.current ?? window
 
@@ -72,12 +77,13 @@ function useEventListener<
       savedHandler.current(event)
     }
 
-    targetElement.addEventListener(eventName, listener, options)
+    const listenerOptions = { capture, passive, once, signal }
+    targetElement.addEventListener(eventName, listener, listenerOptions)
 
     return () => {
-      targetElement.removeEventListener(eventName, listener, options)
+      targetElement.removeEventListener(eventName, listener, listenerOptions)
     }
-  }, [eventName, element, options])
+  }, [eventName, element, capture, passive, once, signal])
 }
 
 export { useEventListener }

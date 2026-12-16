@@ -235,7 +235,7 @@ export default function UsePayloadDiffGuardDemo() {
 
           <div className="space-y-3 rounded-xl border bg-card/60 p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
                 Deep diff
               </p>
               <span className="text-xs text-muted-foreground">

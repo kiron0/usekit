@@ -34,18 +34,18 @@ export default function UseFocusTrapDemo() {
           <div className="fixed inset-0 z-[48] bg-black/40 backdrop-blur-sm md:z-[998]" />
           <div
             ref={modalRef}
-            className="fixed left-1/2 top-1/2 z-[49] grid w-[95%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-background p-6 shadow-md md:z-[999] md:w-full"
+            className="fixed top-1/2 left-1/2 z-[49] grid w-[95%] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-background p-6 shadow-md md:z-[999] md:w-full"
           >
             <div className="relative flex h-full flex-col gap-6">
               <button
                 onClick={closeModal}
                 aria-label="Close"
-                className="absolute right-0 top-0"
+                className="absolute top-0 right-0"
               >
                 <X className="h-4 w-4" />
               </button>
               <div className="space-y-2">
-                <h2 className="text-xl font-bold">Focus Trap Modal</h2>
+                <h2 className="text-base font-semibold">Focus Trap Modal</h2>
                 <p className="text-sm text-muted-foreground">
                   Try tabbing around! Focus stays inside this modal.
                 </p>

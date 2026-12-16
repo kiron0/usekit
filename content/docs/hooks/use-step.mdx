@@ -1,6 +1,6 @@
 ---
 title: useStep
-description: A hook to manage step values with useStep.
+description: Move through numbered steps with next, previous, and reset.
 ---
 
 <ComponentPreview name="use-step-demo" />
@@ -86,24 +86,26 @@ export function Component() {
 
 ### Parameters
 
-| Name      | Type     | Description                    | Default Value | Optional |
-| --------- | -------- | ------------------------------ | ------------- | -------- |
-| `initial` | `number` | The initial value of the step. | `0`           | Yes      |
+| Name      | Type     | Description                                 | Default Value | Optional |
+| --------- | -------- | ------------------------------------------- | ------------- | -------- |
+| `maxStep` | `number` | The maximum step value. Steps start at `1`. | —             | No       |
 
 ### Return Values
 
-| Name          | Type     | Description                            |
-| ------------- | -------- | -------------------------------------- |
-| `currentStep` | `number` | The current step value.                |
-| `helpers`     | `object` | An object containing helper functions. |
+| Name          | Type      | Description                            |
+| ------------- | --------- | -------------------------------------- |
+| `currentStep` | `number`  | The current step value.                |
+| `helpers`     | `Actions` | An object containing helper functions. |
 
-**Helper Functions**
+### Types
 
-| Name              | Type       | Description                                                          |
-| ----------------- | ---------- | -------------------------------------------------------------------- |
-| `canGoToPrevStep` | `boolean`  | Returns `true` if the previous step is available, otherwise `false`. |
-| `canGoToNextStep` | `boolean`  | Returns `true` if the next step is available, otherwise `false`.     |
-| `goToNextStep`    | `function` | Moves to the next step.                                              |
-| `goToPrevStep`    | `function` | Moves to the previous step.                                          |
-| `reset`           | `function` | Resets the step value to the initial value.                          |
-| `setStep`         | `function` | Sets the step value to the specified value.                          |
+#### `Actions`
+
+| Name              | Type                                           | Description                                                          |
+| ----------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
+| `canGoToPrevStep` | `boolean`                                      | Returns `true` if the previous step is available, otherwise `false`. |
+| `canGoToNextStep` | `boolean`                                      | Returns `true` if the next step is available, otherwise `false`.     |
+| `goToNextStep`    | `() => void`                                   | Moves to the next step.                                              |
+| `goToPrevStep`    | `() => void`                                   | Moves to the previous step.                                          |
+| `reset`           | `() => void`                                   | Resets the step value to the initial value.                          |
+| `setStep`         | `React.Dispatch<React.SetStateAction<number>>` | Sets the step value to the specified value.                          |

@@ -11,9 +11,9 @@ export default function UseAutosizeTextareaDemo() {
 
   useAutosizeTextArea({
     ref: textAreaRef,
-    maxHeight: 200, // Max height of 200px
-    borderWidth: 1, // Account for 1px border
-    dependencies: [value], // Re-run effect when value changes
+    maxHeight: 200,
+    borderWidth: 1,
+    dependencies: [value],
   })
 
   return (

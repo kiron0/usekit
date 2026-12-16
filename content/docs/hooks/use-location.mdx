@@ -72,7 +72,30 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
+
+| Name       | Type      | Description                                                                             |
+| ---------- | --------- | --------------------------------------------------------------------------------------- |
+| `trigger`  | `string`  | What caused the last update: `"load"`, `"pushstate"`, `"replacestate"` or `"popstate"`. |
+| `state`    | `unknown` | The current `history.state`.                                                            |
+| `length`   | `number`  | The number of entries in the session history.                                           |
+| `hash`     | `string`  | The URL fragment, including the leading `#`.                                            |
+| `host`     | `string`  | The host and port of the URL.                                                           |
+| `hostname` | `string`  | The hostname of the URL.                                                                |
+| `href`     | `string`  | The full URL.                                                                           |
+| `origin`   | `string`  | The origin of the URL.                                                                  |
+| `pathname` | `string`  | The path of the URL.                                                                    |
+| `port`     | `string`  | The port of the URL.                                                                    |
+| `protocol` | `string`  | The protocol of the URL, including the trailing colon.                                  |
+| `search`   | `string`  | The query string, including the leading `?`.                                            |
+
+## Notes
+
+### Example values by trigger
 
 | Property   | Initial Load (`trigger: "load"`) | After `pushState` (`/new-path`)       | After Back (`popstate`)       | Server-Side Rendering (No Client) |
 | ---------- | -------------------------------- | ------------------------------------- | ----------------------------- | --------------------------------- |

@@ -54,61 +54,58 @@ export function Counter() {
 
 ## API Reference
 
-### Store: `createTinyReduxStore(initialState)`
-
-Creates a tiny global store with the classic Redux-style API:
-
-```ts
-type TinyReduxStore<TState> = {
-  get: () => TState
-  set: (updater: TState | ((prev: TState) => TState)) => void
-  subscribe: (listener: () => void) => () => void
-}
-```
+### `createTinyReduxStore`
 
 #### Parameters
 
-| Name           | Type     | Description                  |
-| -------------- | -------- | ---------------------------- |
-| `initialState` | `TState` | Initial state for the store. |
+| Name           | Type     | Description                  | Default Value | Optional |
+| -------------- | -------- | ---------------------------- | ------------- | -------- |
+| `initialState` | `TState` | Initial state for the store. | —             | No       |
 
-#### Return value
+#### Return Values
 
-| Name    | Type                     | Description                               |
-| ------- | ------------------------ | ----------------------------------------- |
-| `store` | `TinyReduxStore<TState>` | Store exposing `{ get, set, subscribe }`. |
+| Name        | Type                                                      | Description                                                |
+| ----------- | --------------------------------------------------------- | ---------------------------------------------------------- |
+| `get`       | `() => TState`                                            | Returns the current state.                                 |
+| `set`       | `(updater: TState \| ((prev: TState) => TState)) => void` | Replaces the state with a value or an updater result.      |
+| `subscribe` | `(listener: () => void) => () => void`                    | Subscribes to changes and returns an unsubscribe function. |
 
-### Hook: `useTinyRedux(store, options?)`
+### `useTinyRedux`
 
 #### Parameters
 
-| Name       | Type                          | Description                                                                   | Optional |
-| ---------- | ----------------------------- | ----------------------------------------------------------------------------- | -------- |
-| `store`    | `TinyReduxStore<TState>`      | Store created via `createTinyReduxStore`.                                     | No       |
-| `options`  | `UseTinyReduxOptions<TState>` | Configuration for derived state.                                              | Yes      |
-| `selector` | `(state: TState) => unknown`  | Optional selector to subscribe to a derived slice instead of the whole state. | Yes      |
+| Name      | Type                                     | Description                               | Default Value | Optional |
+| --------- | ---------------------------------------- | ----------------------------------------- | ------------- | -------- |
+| `store`   | `TinyReduxStore<TState>`                 | Store created via `createTinyReduxStore`. | —             | No       |
+| `options` | `UseTinyReduxOptions<TState, TSelected>` | Configuration for derived state.          | `{}`          | Yes      |
 
-#### Return value
+#### Options
 
-`useTinyRedux` returns an object that keeps your component in sync with the store:
+| Name       | Type                           | Description                                                                   | Default Value | Optional |
+| ---------- | ------------------------------ | ----------------------------------------------------------------------------- | ------------- | -------- |
+| `selector` | `(state: TState) => TSelected` | Optional selector to subscribe to a derived slice instead of the whole state. | —             | Yes      |
+
+#### Return Values
 
 | Name        | Type                                                      | Description                                            |
 | ----------- | --------------------------------------------------------- | ------------------------------------------------------ |
-| `state`     | `unknown` \| `TState`                                     | Current store value (or selector output, if provided). |
+| `state`     | `TSelected`                                               | Current store value (or selector output, if provided). |
 | `get`       | `() => TState`                                            | Direct reference to `store.get`.                       |
 | `set`       | `(updater: TState \| ((prev: TState) => TState)) => void` | Direct reference to `store.set`.                       |
 | `subscribe` | `(listener: () => void) => () => void`                    | Direct reference to `store.subscribe`.                 |
 
 ### Types
 
-```ts
-interface UseTinyReduxOptions<TState> {
-  selector?: (state: TState) => unknown
-}
-```
+#### `UseTinyReduxOptions<TState, TSelected>`
+
+| Name        | Type                           | Description                                                     |
+| ----------- | ------------------------------ | --------------------------------------------------------------- |
+| `selector?` | `(state: TState) => TSelected` | Optional selector to subscribe to a derived slice of the state. |
 
 ## Notes
 
+- `createTinyReduxStore` creates a tiny global store with the classic Redux-style API.
+- `useTinyRedux` returns an object that keeps your component in sync with the store.
 - The store is intentionally tiny: no reducers, actions, or middleware—just `{ get, set, subscribe }`.
 - `useTinyRedux` is built on `useSyncExternalStore`, making it safe for concurrent React and avoiding tearing.
 - You can create multiple stores for different concerns (e.g., `counterStore`, `themeStore`) without any providers.

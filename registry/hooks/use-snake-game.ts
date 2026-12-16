@@ -36,7 +36,9 @@ export function useSnakeGame(level: Difficulty = Difficulty.NORMAL) {
   const speed = LEVEL_SPEED[level]
 
   const directionRef = React.useRef(direction)
-  directionRef.current = direction
+  React.useLayoutEffect(() => {
+    directionRef.current = direction
+  }, [direction])
 
   const moveSnake = React.useCallback(() => {
     if (isGameOver || !isRunning) return

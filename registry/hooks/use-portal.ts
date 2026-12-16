@@ -2,23 +2,15 @@ import * as React from "react"
 import * as ReactDOM from "react-dom"
 
 export function usePortal() {
-  const [container, setContainer] = React.useState<HTMLElement | null>(null)
+  const [container] = React.useState(() =>
+    typeof document === "undefined" ? null : document.createElement("div")
+  )
 
   React.useEffect(() => {
-    const portalRoot = (() => {
-      const el = document.createElement("div")
-      document.body.appendChild(el)
-      return el
-    })()
-
-    setContainer(portalRoot)
-
-    return () => {
-      if (portalRoot.parentNode) {
-        portalRoot.parentNode.removeChild(portalRoot)
-      }
-    }
-  }, [])
+    if (!container) return
+    document.body.appendChild(container)
+    return () => container.remove()
+  }, [container])
 
   const Portal = React.useCallback(
     ({ children }: { children: React.ReactNode }) =>

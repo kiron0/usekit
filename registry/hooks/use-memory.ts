@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 export interface MemoryInfo {
   readonly jsHeapSizeLimit: number
   readonly totalJSHeapSize: number
@@ -22,8 +24,11 @@ export function useMemory({
   memory: MemoryInfo | undefined
 } {
   const [memory, setMemory] = React.useState<MemoryInfo>()
-  const isSupported =
-    typeof performance !== "undefined" && "memory" in performance
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => "memory" in performance,
+    () => false
+  )
 
   const updateMemory = React.useCallback(() => {
     if (isSupported) {
@@ -34,10 +39,13 @@ export function useMemory({
   React.useEffect(() => {
     if (!isSupported) return
 
-    if (immediate) updateMemory()
+    const immediateId = immediate ? setTimeout(updateMemory, 0) : undefined
     const intervalId = setInterval(updateMemory, interval)
 
-    return () => clearInterval(intervalId)
+    return () => {
+      clearTimeout(immediateId)
+      clearInterval(intervalId)
+    }
   }, [isSupported, interval, immediate, updateMemory])
 
   return { isSupported, memory }

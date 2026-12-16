@@ -65,7 +65,7 @@ export function useFormAutosave<T>(
     () => `${DEFAULT_STORAGE_KEY}:${name}`,
     [name]
   )
-  const sessionIdRef = React.useRef<string>(
+  const [sessionId] = React.useState(() =>
     typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
       : Math.random().toString(36).slice(2)
@@ -93,10 +93,12 @@ export function useFormAutosave<T>(
   React.useEffect(() => {
     const draft = readDraft()
     if (draft) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydrate the saved draft when the external storage key changes.
+      setHydratedValues(draft.values)
       setSavedAt(draft.savedAt)
       savedAtRef.current = draft.savedAt
       setHasDraft(true)
-      if (draft.sessionId !== sessionIdRef.current) {
+      if (draft.sessionId !== sessionId) {
         setConflict({
           values: draft.values,
           savedAt: draft.savedAt,
@@ -105,7 +107,7 @@ export function useFormAutosave<T>(
       }
       lastSerializedRef.current = JSON.stringify(draft.values)
     }
-  }, [readDraft])
+  }, [readDraft, sessionId])
 
   const persistDraft = React.useCallback(
     (payloadValues: T, serialized?: string) => {
@@ -123,18 +125,19 @@ export function useFormAutosave<T>(
       const record: StoredDraft<T> = {
         values: payloadValues,
         savedAt: Date.now(),
-        sessionId: sessionIdRef.current,
+        sessionId,
       }
 
       storage.setItem(storageKey, JSON.stringify(record))
       lastSerializedRef.current = nextSerialized
+      setHydratedValues((previous) => previous ?? record.values)
       setSavedAt(record.savedAt)
       savedAtRef.current = record.savedAt
       setHasDraft(true)
       setConflict(null)
       setIsSaving(false)
     },
-    [storage, storageKey]
+    [storage, storageKey, sessionId]
   )
 
   const flush = React.useCallback(() => {
@@ -199,7 +202,7 @@ export function useFormAutosave<T>(
 
       setHasDraft(true)
       if (
-        draft.sessionId !== sessionIdRef.current &&
+        draft.sessionId !== sessionId &&
         (!savedAtRef.current || draft.savedAt > savedAtRef.current)
       ) {
         setConflict({
@@ -212,7 +215,7 @@ export function useFormAutosave<T>(
 
     window.addEventListener("storage", handleStorage)
     return () => window.removeEventListener("storage", handleStorage)
-  }, [storageKey, storage, readDraft])
+  }, [storageKey, storage, readDraft, sessionId])
 
   const restore = React.useCallback((): T | null => {
     const draft = readDraft()
@@ -239,15 +242,6 @@ export function useFormAutosave<T>(
     lastSerializedRef.current = null
     setHydratedValues(null)
   }, [storage, storageKey])
-
-  React.useEffect(() => {
-    if (hydratedValues === null && hasDraft) {
-      const draft = readDraft()
-      if (draft) {
-        setHydratedValues(draft.values)
-      }
-    }
-  }, [hasDraft, hydratedValues, readDraft])
 
   return {
     savedAt,

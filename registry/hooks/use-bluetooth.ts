@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 interface Props {
   filters?: BluetoothLEScanFilter[]
   optionalServices?: BluetoothServiceUUID[]
@@ -27,7 +29,11 @@ export function useBluetooth({
   const [isConnected, setIsConnected] = React.useState(false)
   const [error, setError] = React.useState<Error | null>(null)
 
-  const isSupported = !!navigator?.bluetooth
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => !!navigator?.bluetooth,
+    () => false
+  )
 
   const reset = React.useCallback(() => {
     setIsConnected(false)
@@ -35,19 +41,8 @@ export function useBluetooth({
     setServer(undefined)
   }, [])
 
-  const connect = React.useCallback(async () => {
-    if (!device?.gatt) return
-    try {
-      const newServer = await device.gatt.connect()
-      setServer(newServer)
-      setIsConnected(newServer.connected)
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error("Connection failed"))
-    }
-  }, [device])
-
   const requestDevice = React.useCallback(async () => {
-    if (!isSupported) return
+    if (!isSupported || !navigator?.bluetooth) return
     try {
       const newDevice = await navigator.bluetooth.requestDevice({
         acceptAllDevices: filters?.length ? false : acceptAllDevices,
@@ -56,6 +51,11 @@ export function useBluetooth({
       })
       setDevice(newDevice)
       setError(null)
+      if (newDevice.gatt) {
+        const next = await newDevice.gatt.connect()
+        setServer(next)
+        setIsConnected(next.connected)
+      }
     } catch (err) {
       setError(err instanceof Error ? err : new Error("Device request failed"))
     }
@@ -63,14 +63,13 @@ export function useBluetooth({
 
   React.useEffect(() => {
     if (!device) return
-    connect()
     const handleDisconnect = () => reset()
     device.addEventListener("gattserverdisconnected", handleDisconnect)
     return () => {
       device.removeEventListener("gattserverdisconnected", handleDisconnect)
       device.gatt?.disconnect()
     }
-  }, [device, connect, reset])
+  }, [device, reset])
 
   return {
     isSupported,

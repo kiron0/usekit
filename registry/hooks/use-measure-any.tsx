@@ -14,15 +14,18 @@ const convertPxTo = (px: number, unit: "cm" | "rem" | "inches") => {
 
 const MOBILE_BREAKPOINT = 768
 
+function subscribe(onChange: () => void) {
+  const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+
 interface MeasureOptions {
   borderRadius?: number
   borderWidth?: number
   actionPosition?: "top-left" | "top-right" | "bottom-left" | "bottom-right"
   measurementPosition?:
-    | "top-left"
-    | "top-right"
-    | "bottom-left"
-    | "bottom-right"
+    "top-left" | "top-right" | "bottom-left" | "bottom-right"
   startMeasure?: boolean
   ref?: React.RefObject<HTMLDivElement | null>
 }
@@ -49,7 +52,11 @@ export function useMeasureAny({
   startMeasure = false,
   ref,
 }: MeasureOptions) {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+  const isMobile = React.useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth < MOBILE_BREAKPOINT,
+    () => false
+  )
 
   const [startPoint, setStartPoint] = React.useState<Point>(null)
   const [endPoint, setEndPoint] = React.useState<Point>(null)
@@ -277,18 +284,6 @@ export function useMeasureAny({
     }
   }, [handleMouseDown, handleMouseMove, handleMouseUp])
 
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-      const onChange = () => {
-        setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-      }
-      mql.addEventListener("change", onChange)
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-      return () => mql.removeEventListener("change", onChange)
-    }
-  }, [])
-
   const measurements = React.useMemo(() => {
     if (!startPoint || !endPoint) return null
 
@@ -437,10 +432,10 @@ export function useMeasureAny({
     )
   }
 
-  if (isMobile || (ref?.current && !startMeasure)) {
+  if (isMobile || (ref && !startMeasure)) {
     return {
       isMobile,
-      measurements: {},
+      measurements: null,
       MeasureComponent: () => null,
       reset: () => {},
     }

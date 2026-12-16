@@ -1,6 +1,6 @@
 ---
 title: useScrollToTop
-description: Scroll the window or a specific element to the top with the useScrollToTop hook, providing options for smooth scrolling and custom behavior.
+description: Scroll the window or an element back to the top, smoothly by default.
 ---
 
 ## Installation
@@ -70,13 +70,17 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type                  | Description                                                                    | Default Value | Optional |
-| ---------- | --------------------- | ------------------------------------------------------------------------------ | ------------- | -------- |
-| `target`   | `Window` or `Element` | The element to scroll to the top. Defaults to `window`.                        | `window`      | Yes      |
-| `behavior` | `ScrollBehavior`      | The scrolling behavior, either `"auto"` or `"smooth"`. Defaults to `"smooth"`. | `"smooth"`    | Yes      |
+| Name      | Type      | Description           | Default Value | Optional |
+| --------- | --------- | --------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration object. | —             | No       |
+
+### Options
+
+| Name       | Type                            | Description                                             | Default Value | Optional |
+| ---------- | ------------------------------- | ------------------------------------------------------- | ------------- | -------- |
+| `target`   | `HTMLElement \| Window \| null` | The element to scroll to the top. Defaults to `window`. | `window`      | Yes      |
+| `behavior` | `ScrollBehavior`                | The scrolling behavior, either `"auto"` or `"smooth"`.  | `"auto"`      | Yes      |
 
 ### Return Values
 
-| Name          | Type         | Description                                       |
-| ------------- | ------------ | ------------------------------------------------- |
-| `scrollToTop` | `() => void` | Function to scroll the target element to the top. |
+This hook does not return a value.

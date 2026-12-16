@@ -7,7 +7,7 @@ export default function UseDeviceDetectDemo() {
 
   return (
     <div className="w-full rounded-md bg-secondary p-4 text-secondary-foreground">
-      <h2 className="mb-2 text-center text-lg font-semibold underline underline-offset-4">
+      <h2 className="mb-2 text-center text-base font-semibold underline underline-offset-4">
         Device Detection
       </h2>
       <p>

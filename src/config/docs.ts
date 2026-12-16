@@ -25,6 +25,10 @@ export const docsConfig: DocsConfig = {
       title: "CLI",
       href: "/docs/cli",
     },
+    {
+      title: "Changelog",
+      href: "/docs/changelog",
+    },
   ],
   sidebarNav: [
     {

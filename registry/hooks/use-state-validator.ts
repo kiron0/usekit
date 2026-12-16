@@ -10,8 +10,7 @@ type Validator<T> = (
   | undefined
   | Promise<boolean | string | null | undefined>
 type SchemaValidator<T> =
-  | ZodTypeAny
-  | ((value: T) => boolean | string | null | undefined)
+  ZodTypeAny | ((value: T) => boolean | string | null | undefined)
 
 interface Options<T> {
   initialValue?: T | (() => T)

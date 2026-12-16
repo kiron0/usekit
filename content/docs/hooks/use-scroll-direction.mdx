@@ -1,6 +1,6 @@
 ---
 title: useScrollDirection
-description: Detect the direction of scrolling (up or down) with the useScrollDirection hook, allowing for dynamic UI adjustments based on scroll behavior.
+description: Know whether the user is scrolling up or down.
 ---
 
 ## Installation
@@ -68,14 +68,20 @@ export function Component() {
 
 ### Parameters
 
-| Name               | Type          | Description                                                                  | Default Value | Optional |
-| ------------------ | ------------- | ---------------------------------------------------------------------------- | ------------- | -------- |
-| `initialDirection` | `up \| down`  | Initial scroll direction, either "up" or "down".                             | `"up"`        | Yes      |
-| `threshold`        | `number`      | Minimum scroll distance to trigger a direction change.                       | `50`          | Yes      |
-| `target`           | `HTMLElement` | Element to observe for scroll events. If not provided, defaults to `window`. | `undefined`   | Yes      |
+| Name      | Type      | Description           | Default Value | Optional |
+| --------- | --------- | --------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration object. | `{}`          | Yes      |
+
+### Options
+
+| Name               | Type                            | Description                                                                  | Default Value | Optional |
+| ------------------ | ------------------------------- | ---------------------------------------------------------------------------- | ------------- | -------- |
+| `initialDirection` | `"up" \| "down"`                | Initial scroll direction, either "up" or "down".                             | `"up"`        | Yes      |
+| `threshold`        | `number`                        | Minimum scroll distance to trigger a direction change.                       | `0`           | Yes      |
+| `target`           | `HTMLElement \| Window \| null` | Element to observe for scroll events. If not provided, defaults to `window`. | `window`      | Yes      |
 
 ### Return Values
 
-| Name        | Type         | Description                                      |
-| ----------- | ------------ | ------------------------------------------------ |
-| `direction` | `up \| down` | Current scroll direction, either "up" or "down". |
+| Name        | Type             | Description                                      |
+| ----------- | ---------------- | ------------------------------------------------ |
+| `direction` | `"up" \| "down"` | Current scroll direction, either "up" or "down". |

@@ -1,6 +1,6 @@
 ---
 title: useContinuousRetry
-description: Automates retries of a callback function until it succeeds with useContinuousRetry.
+description: Retry a callback on an interval until it succeeds.
 ---
 
 ## Installation
@@ -69,14 +69,20 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type                                        | Description                                             | Default Value | Optional |
-| ---------- | ------------------------------------------- | ------------------------------------------------------- | ------------- | -------- |
-| `callback` | `() => boolean` or `() => Promise<boolean>` | Function to execute until it returns/resolves to `true` | -             | No       |
-| `interval` | `number`                                    | Delay between retry attempts in milliseconds            | `100`         | Yes      |
-| `options`  | `{ maxRetries: number }`                    | Configuration with maximum retry attempts               | `undefined`   | Yes      |
+| Name       | Type                                | Description                                              | Default Value | Optional |
+| ---------- | ----------------------------------- | -------------------------------------------------------- | ------------- | -------- |
+| `callback` | `() => boolean \| Promise<boolean>` | Function to execute until it returns/resolves to `true`. | —             | No       |
+| `interval` | `number`                            | Delay between retry attempts in milliseconds.            | `100`         | Yes      |
+| `options`  | `{ maxRetries?: number }`           | Configuration with maximum retry attempts.               | —             | Yes      |
+
+### Options
+
+| Name         | Type     | Description                       | Default Value | Optional |
+| ------------ | -------- | --------------------------------- | ------------- | -------- |
+| `maxRetries` | `number` | Maximum number of retry attempts. | —             | Yes      |
 
 ### Return Values
 
 | Name          | Type      | Description                                                           |
 | ------------- | --------- | --------------------------------------------------------------------- |
-| `hasResolved` | `boolean` | `true` if the callback succeeded, `false` if still retrying or failed |
+| `isConnected` | `boolean` | `true` if the callback succeeded, `false` if still retrying or failed |

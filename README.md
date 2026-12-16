@@ -19,9 +19,9 @@ useKit
 ## 🚀 Why useKit?
 
 - **Reusable Solutions**: Carefully crafted hooks for common development needs
-- **Zero Dependencies**: Copy-paste without worrying about package bloat
+- **Individual hooks** come with their own list of required packages and related hooks.
 - **Production-Ready**: TypeScript supported and thoroughly tested patterns
-- **Instant Integration**: No installations needed – just copy and go
+- **Installation options** include copying the source or using the CLI.
 - **Community-Driven**: Built for developers, by developers
 
 ---

@@ -53,18 +53,24 @@ export function SyncOwner() {
 
 ## API Reference
 
-### `useWebLock(name, options?)`
+### Parameters
 
-#### Parameters
+| Name      | Type                | Description                                                    | Default Value | Optional |
+| --------- | ------------------- | -------------------------------------------------------------- | ------------- | -------- |
+| `name`    | `string`            | Lock name shared by every tab competing for the same resource. | —             | No       |
+| `options` | `UseWebLockOptions` | Lock acquisition behavior and lifecycle callbacks.             | `{}`          | Yes      |
 
-| Name      | Type                | Description                                                    | Optional |
-| --------- | ------------------- | -------------------------------------------------------------- | -------- |
-| `name`    | `string`            | Lock name shared by every tab competing for the same resource. | No       |
-| `options` | `UseWebLockOptions` | Lock acquisition behavior and lifecycle callbacks.             | Yes      |
+### Options
 
-#### Return value
+| Name          | Type                                                              | Description                                                           | Default Value | Optional |
+| ------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------- | ------------- | -------- |
+| `mode`        | `"exclusive" \| "shared"`                                         | Lock mode to request.                                                 | `"exclusive"` | Yes      |
+| `ifAvailable` | `boolean`                                                         | Return immediately when the lock is not available instead of waiting. | —             | Yes      |
+| `steal`       | `boolean`                                                         | Request the lock aggressively when supported by the browser.          | —             | Yes      |
+| `onAcquire`   | `(lock: { name: string; mode: "exclusive" \| "shared" }) => void` | Runs when the lock is granted.                                        | —             | Yes      |
+| `onRelease`   | `() => void`                                                      | Runs when the lock is released.                                       | —             | Yes      |
 
-The hook returns an object `{ isSupported, isLocked, error, acquire, release }`:
+### Return Values
 
 | Name          | Type                     | Description                                                        |
 | ------------- | ------------------------ | ------------------------------------------------------------------ |
@@ -73,24 +79,6 @@ The hook returns an object `{ isSupported, isLocked, error, acquire, release }`:
 | `error`       | `Error \| null`          | Last lock acquisition error.                                       |
 | `acquire`     | `() => Promise<boolean>` | Attempts to acquire the lock and resolves to `true` when acquired. |
 | `release`     | `() => void`             | Releases the currently held lock.                                  |
-
-### Options
-
-```ts
-interface UseWebLockOptions {
-  mode?: "exclusive" | "shared"
-  ifAvailable?: boolean
-  steal?: boolean
-  onAcquire?: (lock: { name: string; mode: "exclusive" | "shared" }) => void
-  onRelease?: () => void
-}
-```
-
-- `mode`: Lock mode to request. Defaults to `"exclusive"`.
-- `ifAvailable`: Return immediately when the lock is not available instead of waiting.
-- `steal`: Request the lock aggressively when supported by the browser.
-- `onAcquire`: Runs when the lock is granted.
-- `onRelease`: Runs when the lock is released.
 
 ## Notes
 

@@ -1,6 +1,6 @@
 ---
 title: useMousePosition
-description: Use the useCopyToClipboard hook to copy text to the clipboard and track whether the copy action was successful, with an optional delay to reset the copied state.
+description: Track mouse coordinates on the page and relative to a specific element.
 ---
 
 <ComponentPreview name="use-mouse-position-demo" />
@@ -78,15 +78,21 @@ export default function App() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name          | Type           | Description                                                             |
-| ------------- | -------------- | ----------------------------------------------------------------------- |
-| `state`       | `Position`     | Tracks mouse position relative to the viewport and an optional element. |
-| `ref`         | `React.Ref<T>` | A ref to attach to a DOM element for relative position tracking.        |
-| `isSupported` | `boolean`      | Indicates if the current device supports mouse position tracking.       |
+| Name          | Type                         | Description                                                             |
+| ------------- | ---------------------------- | ----------------------------------------------------------------------- |
+| `state`       | `Position`                   | Tracks mouse position relative to the viewport and an optional element. |
+| `ref`         | `React.RefObject<T \| null>` | A ref to attach to a DOM element for relative position tracking.        |
+| `isSupported` | `boolean`                    | Indicates if the current device supports mouse position tracking.       |
 
-The `state` object (of type `Position`) has the following properties:
+### Types
+
+#### `Position`
 
 | Name               | Type     | Description                                               |
 | ------------------ | -------- | --------------------------------------------------------- |

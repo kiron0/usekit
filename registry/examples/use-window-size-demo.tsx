@@ -12,14 +12,14 @@ export default function UseWindowSizeDemo() {
           className="rounded-xl border border-primary"
           style={{ width: innerWidth / 4, height: innerHeight / 4 }}
         />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform truncate text-balance text-xs md:text-base">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform truncate text-xs text-balance md:text-base">
           <p>Inner W: {innerWidth}px</p>
           <p>Inner H: {innerHeight}px</p>
           <p>Outer W: {outerWidth}px</p>
           <p>Outer H: {outerHeight}px</p>
         </div>
       </div>
-      <p className="text-balance text-center text-muted-foreground">
+      <p className="text-center text-balance text-muted-foreground">
         Resize the window to see the width and height update in real-time!
       </p>
     </div>

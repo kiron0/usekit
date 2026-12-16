@@ -1,5 +1,7 @@
 import * as React from "react"
 
+const subscribeNoop = () => () => {}
+
 type Pattern = number | number[]
 
 interface Options {
@@ -17,7 +19,11 @@ export function useVibration(
   defaultPattern: Pattern = 100,
   options: Options = {}
 ): Return {
-  const isSupported = React.useMemo(() => "vibrate" in navigator, [])
+  const isSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    () => "vibrate" in navigator,
+    () => false
+  )
 
   const [isVibrating, setIsVibrating] = React.useState(false)
 

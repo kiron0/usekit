@@ -9,7 +9,11 @@ export function useContinuousRetry(
   interval: number = 100,
   options?: Options
 ): boolean {
-  const [hasResolved, setHasResolved] = React.useState(false)
+  const [success, setSuccess] = React.useState<{
+    callback: typeof callback
+    interval: number
+    maxRetries?: number
+  } | null>(null)
   const callbackRef = React.useRef(callback)
   const intervalRef = React.useRef(interval)
   const optionsRef = React.useRef(options)
@@ -26,17 +30,18 @@ export function useContinuousRetry(
   React.useEffect(() => {
     isMountedRef.current = true
     retryCountRef.current = 0
-    setHasResolved(false)
+    let cancelled = false
 
     const execute = async () => {
-      if (!isMountedRef.current) return
+      if (cancelled || !isMountedRef.current) return
 
       try {
         const result = callbackRef.current()
         const resolved = result instanceof Promise ? await result : result
 
         if (resolved) {
-          if (isMountedRef.current) setHasResolved(true)
+          if (!cancelled)
+            setSuccess({ callback, interval, maxRetries: options?.maxRetries })
         } else {
           scheduleRetry()
         }
@@ -47,7 +52,7 @@ export function useContinuousRetry(
     }
 
     const scheduleRetry = () => {
-      if (!isMountedRef.current) return
+      if (cancelled || !isMountedRef.current) return
 
       const maxRetries = optionsRef.current?.maxRetries
       if (maxRetries !== undefined && retryCountRef.current >= maxRetries) {
@@ -61,10 +66,15 @@ export function useContinuousRetry(
     timeoutIdRef.current = window.setTimeout(execute, intervalRef.current)
 
     return () => {
+      cancelled = true
       isMountedRef.current = false
       window.clearTimeout(timeoutIdRef.current)
     }
   }, [callback, interval, options?.maxRetries])
 
-  return hasResolved
+  return (
+    success?.callback === callback &&
+    success.interval === interval &&
+    success.maxRetries === options?.maxRetries
+  )
 }

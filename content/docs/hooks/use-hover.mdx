@@ -1,6 +1,6 @@
 ---
 title: useHover
-description: Track whether an element is being hovered over with useHover.
+description: Know whether the pointer is over an element.
 ---
 
 <ComponentPreview name="use-hover-demo" />
@@ -63,9 +63,13 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Index | Type      | Description                                                                |
-| ----- | --------- | -------------------------------------------------------------------------- |
-| `0`   | `ref`     | A ref object that can be attached to the element intended to be hovered.   |
-| `1`   | `boolean` | A boolean value indicating whether the element is currently being hovered. |
+| Name       | Type                              | Description                                                                |
+| ---------- | --------------------------------- | -------------------------------------------------------------------------- |
+| `hoverRef` | `(node: Element \| null) => void` | A ref callback that can be attached to the element intended to be hovered. |
+| `hovering` | `boolean`                         | A boolean value indicating whether the element is currently being hovered. |

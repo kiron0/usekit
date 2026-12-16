@@ -24,19 +24,14 @@ export function useClock(options?: Options): string {
     return new Intl.DateTimeFormat(locale, formatOptions).format(new Date())
   }, [locale, formatOptions])
 
-  const [time, setTime] = React.useState<string>(getFormattedTime)
+  const subscribe = React.useCallback(
+    (onTick: () => void) => {
+      if (!enabled) return () => {}
+      const timer = setInterval(onTick, interval)
+      return () => clearInterval(timer)
+    },
+    [interval, enabled]
+  )
 
-  React.useEffect(() => {
-    if (!enabled) return
-
-    setTime(getFormattedTime())
-
-    const timer = setInterval(() => {
-      setTime(getFormattedTime())
-    }, interval)
-
-    return () => clearInterval(timer)
-  }, [getFormattedTime, interval, enabled])
-
-  return time
+  return React.useSyncExternalStore(subscribe, getFormattedTime, () => "")
 }

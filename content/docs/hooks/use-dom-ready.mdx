@@ -1,6 +1,6 @@
 ---
 title: useDomReady
-description: Detect when the DOM is fully loaded and ready for manipulation with the useDomReady hook, providing a way to execute code after the DOM is ready.
+description: Run code once the DOM has fully loaded.
 ---
 
 ## Installation
@@ -71,10 +71,8 @@ export function Component() {
 
 | Name       | Type         | Description                                | Default Value | Optional |
 | ---------- | ------------ | ------------------------------------------ | ------------- | -------- |
-| `callback` | `() => void` | Function to execute when the DOM is ready. | -             | No       |
+| `callback` | `() => void` | Function to execute when the DOM is ready. | —             | No       |
 
 ### Return Values
 
-| Name         | Type      | Description                                          |
-| ------------ | --------- | ---------------------------------------------------- |
-| `isDomReady` | `boolean` | Indicates whether the DOM is ready for manipulation. |
+This hook does not return a value.

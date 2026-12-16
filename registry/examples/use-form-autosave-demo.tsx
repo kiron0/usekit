@@ -101,6 +101,7 @@ export default function UseFormAutosaveDemo() {
 
   React.useEffect(() => {
     if (hydratedValues) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- The draft is loaded from storage after hydration.
       setValues(hydratedValues)
     }
   }, [hydratedValues])

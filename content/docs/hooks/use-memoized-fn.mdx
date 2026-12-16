@@ -1,6 +1,6 @@
 ---
 title: useMemoizedFn
-description: Memoize functions to prevent unnecessary re-computations with the useMemoizedFn hook, providing a way to optimize performance in React components.
+description: Keep a stable function reference across renders.
 ---
 
 ## Installation
@@ -61,12 +61,12 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type       | Description                  | Default Value | Optional |
-| ---------- | ---------- | ---------------------------- | ------------- | -------- |
-| `function` | `Function` | The function to be memoized. | -             | No       |
+| Name | Type                                | Description                  | Default Value | Optional |
+| ---- | ----------------------------------- | ---------------------------- | ------------- | -------- |
+| `fn` | `T extends (...args: any[]) => any` | The function to be memoized. | —             | No       |
 
 ### Return Values
 
-| Name         | Type       | Description                                  |
-| ------------ | ---------- | -------------------------------------------- |
-| `memoizedFn` | `Function` | A memoized version of the provided function. |
+| Name         | Type                                        | Description                                  |
+| ------------ | ------------------------------------------- | -------------------------------------------- |
+| `memoizedFn` | `(...args: Parameters<T>) => ReturnType<T>` | A memoized version of the provided function. |

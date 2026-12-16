@@ -1,6 +1,6 @@
 ---
 title: useRerender
-description: Force a component to rerender with useRerender, providing a method to trigger the rerender.
+description: Force a component to render again on demand.
 ---
 
 ## Installation
@@ -56,8 +56,12 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Type         | Description                                                               |
-| ------------ | ------------------------------------------------------------------------- |
-| `() => void` | A memoized function that, when called, forces the component to re-render. |
+| Name       | Type         | Description                                                               |
+| ---------- | ------------ | ------------------------------------------------------------------------- |
+| `rerender` | `() => void` | A memoized function that, when called, forces the component to re-render. |

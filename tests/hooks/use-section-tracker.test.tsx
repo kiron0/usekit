@@ -4,8 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { useSectionTracker } from "../../registry/hooks/use-section-tracker"
 
 let observerCallback:
-  | ((entries: IntersectionObserverEntry[]) => void)
-  | undefined
+  ((entries: IntersectionObserverEntry[]) => void) | undefined
 const observe = vi.fn()
 const disconnect = vi.fn()
 
@@ -57,12 +56,12 @@ describe("useSectionTracker", () => {
           target: first,
           intersectionRatio: 0.7,
           boundingClientRect: { top: 300 },
-        } as IntersectionObserverEntry,
+        } as unknown as IntersectionObserverEntry,
         {
           target: second,
           intersectionRatio: 0.8,
           boundingClientRect: { top: 120 },
-        } as IntersectionObserverEntry,
+        } as unknown as IntersectionObserverEntry,
       ])
     })
 

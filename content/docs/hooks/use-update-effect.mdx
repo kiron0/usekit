@@ -1,6 +1,6 @@
 ---
 title: useUpdateEffect
-description: Run effects only when the component updates, not on the initial render, with the useUpdateEffect hook, providing a way to execute code after updates without affecting the initial render.
+description: Run an effect on updates only, skipping the first render.
 ---
 
 ## Installation
@@ -61,7 +61,11 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type                   | Description                                          | Default Value | Optional |
-| ---------- | ---------------------- | ---------------------------------------------------- | ------------- | -------- |
-| `callback` | `() => void`           | Function to run on component updates.                | -             | No       |
-| `deps`     | `React.DependencyList` | Dependencies for the effect, similar to `useEffect`. | `[]`          | Yes      |
+| Name           | Type         | Description                                          | Default Value | Optional |
+| -------------- | ------------ | ---------------------------------------------------- | ------------- | -------- |
+| `callback`     | `() => void` | Function to run on component updates.                | —             | No       |
+| `dependencies` | `any[]`      | Dependencies for the effect, similar to `useEffect`. | —             | No       |
+
+### Return Values
+
+This hook does not return a value.

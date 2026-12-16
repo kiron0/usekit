@@ -6,8 +6,7 @@ import useInView from "../../registry/hooks/use-in-view"
 const observe = vi.fn()
 const unobserve = vi.fn()
 let intersectionCallback:
-  | ((entries: Array<{ isIntersecting: boolean }>) => void)
-  | undefined
+  ((entries: Array<{ isIntersecting: boolean }>) => void) | undefined
 
 class MockIntersectionObserver {
   constructor(callback: (entries: Array<{ isIntersecting: boolean }>) => void) {

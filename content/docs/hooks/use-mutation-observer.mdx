@@ -1,6 +1,6 @@
 ---
 title: useMutationObserver
-description: Observe mutations on a DOM element with the useMutationObserver hook.
+description: Watch an element for DOM changes and react to them.
 ---
 
 ## Installation
@@ -72,8 +72,24 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type                                          | Description                                                                 | Default Value                                                               | Optional |
-| ---------- | --------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------- |
-| `ref`      | `React.MutableRefObject<HTMLElement \| null>` | A ref to the DOM element to observe.                                        | -                                                                           | No       |
-| `callback` | `MutationCallback`                            | A callback function that will be called when mutations are observed.        | -                                                                           | No       |
-| `options`  | `MutationObserverInit`                        | Options for the `MutationObserver` (e.g., `attributes`, `childList`, etc.). | `{ attributes: true, characterData: true, childList: true, subtree: true }` | Yes      |
+| Name       | Type                                   | Description                                                                            | Default Value                                                               | Optional |
+| ---------- | -------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------- |
+| `ref`      | `React.RefObject<HTMLElement \| null>` | A ref to the DOM element to observe.                                                   | —                                                                           | No       |
+| `callback` | `MutationCallback`                     | A callback function that will be called when mutations are observed.                   | —                                                                           | No       |
+| `options`  | `MutationObserverInit`                 | Omit this argument to use the defaults below. A supplied object replaces the defaults. | `{ attributes: true, characterData: true, childList: true, subtree: true }` | Yes      |
+
+### Options
+
+| Name                    | Type       | Description                                | Default Value | Optional |
+| ----------------------- | ---------- | ------------------------------------------ | ------------- | -------- |
+| `attributes`            | `boolean`  | Watch for attribute changes.               | `true`        | Yes      |
+| `characterData`         | `boolean`  | Watch for changes to text nodes.           | `true`        | Yes      |
+| `childList`             | `boolean`  | Watch for added or removed child nodes.    | `true`        | Yes      |
+| `subtree`               | `boolean`  | Observe descendants of the target as well. | `true`        | Yes      |
+| `attributeFilter`       | `string[]` | Limit attribute changes to these names.    | —             | Yes      |
+| `attributeOldValue`     | `boolean`  | Record the previous attribute value.       | —             | Yes      |
+| `characterDataOldValue` | `boolean`  | Record the previous text value.            | —             | Yes      |
+
+### Return Values
+
+This hook does not return a value.

@@ -75,22 +75,21 @@ export function DocsLayout({ children }: { children: React.ReactNode }) {
 
 ## API Reference
 
-### `useSectionTracker(sections, options?)`
+### Parameters
 
-Given a list of section refs, returns the `id` of the section that is currently considered “active” in the viewport.
+| Name       | Type                       | Description                                                                                  | Default Value | Optional |
+| ---------- | -------------------------- | -------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `sections` | `TrackedSectionConfig[]`   | Array of section descriptors (`{ id, ref }`). Each `ref` should point to a scrollable block. | —             | No       |
+| `options`  | `UseSectionTrackerOptions` | Configuration object for intersection behavior.                                              | `{}`          | Yes      |
 
-#### Parameters
+### Options
 
-| Name         | Type                       | Description                                                                                  | Optional | Default              |
-| ------------ | -------------------------- | -------------------------------------------------------------------------------------------- | -------- | -------------------- |
-| `sections`   | `TrackedSectionConfig[]`   | Array of section descriptors (`{ id, ref }`). Each `ref` should point to a scrollable block. | No       | —                    |
-| `options`    | `UseSectionTrackerOptions` | Configuration object for intersection behavior.                                              | Yes      | `{}`                 |
-| `rootMargin` | `string`                   | Margin around the viewport used for IntersectionObserver (e.g. `"0px 0px -40% 0px"`).        | Yes      | `"0px 0px -40% 0px"` |
-| `threshold`  | `number`                   | Minimum intersection ratio (0–1) before a section is considered for activation.              | Yes      | `0`                  |
+| Name         | Type     | Description                                                                           | Default Value        | Optional |
+| ------------ | -------- | ------------------------------------------------------------------------------------- | -------------------- | -------- |
+| `rootMargin` | `string` | Margin around the viewport used for IntersectionObserver (e.g. `"0px 0px -40% 0px"`). | `"0px 0px -40% 0px"` | Yes      |
+| `threshold`  | `number` | Minimum intersection ratio (0–1) before a section is considered for activation.       | `0`                  | Yes      |
 
-#### Return value
-
-The hook returns an object `{ activeSection }`:
+### Return Values
 
 | Name            | Type             | Description                                                            |
 | --------------- | ---------------- | ---------------------------------------------------------------------- |
@@ -98,21 +97,25 @@ The hook returns an object `{ activeSection }`:
 
 ### Types
 
-```ts
-export interface TrackedSectionConfig {
-  id: string
-  ref: React.RefObject<HTMLElement | null>
-}
+#### `TrackedSectionConfig`
 
-export interface UseSectionTrackerOptions {
-  rootMargin?: string
-  threshold?: number
-}
+| Name  | Type                                   | Description                          |
+| ----- | -------------------------------------- | ------------------------------------ |
+| `id`  | `string`                               | Unique identifier of the section.    |
+| `ref` | `React.RefObject<HTMLElement \| null>` | Ref pointing to the section element. |
 
-export interface UseSectionTrackerResult {
-  activeSection: string | null
-}
-```
+#### `UseSectionTrackerOptions`
+
+| Name          | Type     | Description                                                               |
+| ------------- | -------- | ------------------------------------------------------------------------- |
+| `rootMargin?` | `string` | Margin around the viewport used for IntersectionObserver.                 |
+| `threshold?`  | `number` | Minimum intersection ratio before a section is considered for activation. |
+
+#### `UseSectionTrackerResult`
+
+| Name            | Type             | Description                                          |
+| --------------- | ---------------- | ---------------------------------------------------- |
+| `activeSection` | `string \| null` | The `id` of the currently active section, or `null`. |
 
 ## How it works
 
@@ -126,6 +129,7 @@ export interface UseSectionTrackerResult {
 
 ## Notes
 
+- Given a list of section refs, the hook returns the `id` of the section that is currently considered “active” in the viewport.
 - Ideal for docs layouts, marketing pages, and long-form content with a synchronized sidebar.
 - For best results, ensure each tracked element has enough vertical space (e.g., entire content blocks rather than small headings).
 - Pair with smooth scrolling (e.g., `element.scrollIntoView({ behavior: "smooth" })`) in your nav buttons to create a polished experience.

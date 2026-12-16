@@ -1,42 +1,55 @@
 ---
 title: Introduction
-description: A collection of reusable react hooks that you can copy and paste into your apps.
+description: useKit is a collection of React hooks you can try here and edit in your own project.
 ---
 
-**useKit** is your comprehensive resource for battle-tested React hooks that you can directly copy-paste into your projects. This collection aims to simplify your React development process by providing ready-to-use solutions for common programming challenges.
+<DocsChart />
 
-![useKit Banner](/og.png)
+Switch between bars and a line, then pick a color. This sample chart uses [useObjectState](/docs/hooks/use-object-state) to keep both settings together. Changing one leaves the other in place.
 
-## Why useKit?
+## Add your first hook
 
-- **Reusable Solutions**: Carefully crafted hooks for common development needs
-- **Zero Dependencies**: Copy-paste without worrying about package bloat
-- **Production-Ready**: TypeScript supported and thoroughly tested patterns
-- **Instant Integration**: No installations needed - just copy and go
-- **Community-Driven**: Built for developers, by developers
+Run this command from your project root to add the TypeScript source for `useObjectState`.
 
-## Quick Start
+```bash
+npx uselab@latest add use-object-state
+```
 
-1. **Browse the collection** at [useKit](/docs/hooks)
-2. **Copy** the hook that solves your problem
-3. **Paste** into your project's hooks directory
-4. **Customize** as needed for your specific use case
+You can also [copy the source by hand](/docs/hooks/use-object-state#installation). Either way, the file lives in your project. You can change it alongside the components that use it.
 
-```tsx {2, 5}
-// Example usage for a hypothetical useLocalStorage hook
-import { useLocalStorage } from "@/hooks/use-local-storage"
+## Update one setting
 
-function DemoComponent() {
-  const [token, setToken] = useLocalStorage("authToken", "")
+Here’s how the chart remembers your choices. Each button passes only the field it changes to `update`.
 
-  return <input value={token} onChange={(e) => setToken(e.target.value)} />
+```tsx
+"use client"
+
+import { useObjectState } from "@/hooks/use-object-state"
+
+export function ChartSettings() {
+  const [chart, update] = useObjectState({
+    color: "Blue",
+    style: "Bars",
+  })
+
+  return (
+    <div>
+      <p>
+        {chart.color} · {chart.style}
+      </p>
+      <button onClick={() => update({ style: "Line" })}>Line</button>
+      <button onClick={() => update({ color: "Violet" })}>Violet</button>
+    </div>
+  )
 }
 ```
 
-## Features
+Adjust the import path if you saved the hook in a different directory.
 
-- **State Management**: Simplify complex state logic
-- **UI Interactions**: Handle animations, gestures, and UI states
-- **Network Operations**: Manage API calls and data fetching
-- **Browser APIs**: Wrap browser functionality in React-way
-- **Utilities**: Common solutions for daily development challenges
+## Explore the hooks
+
+- [useDebounceCallback](/docs/hooks/use-debounce-callback) waits until someone pauses typing before running a search.
+- [useHistoryState](/docs/hooks/use-history-state) adds undo and redo to an editor.
+- [useCopyToClipboard](/docs/hooks/use-copy-to-clipboard) copies a command or a share link.
+
+[Browse all hooks](/docs/hooks) to find a live example, installation instructions, and source code for each hook.

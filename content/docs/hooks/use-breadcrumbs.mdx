@@ -233,45 +233,25 @@ export function BasePathExample() {
 
 ## API Reference
 
-### `useBreadcrumbs(options)`
+### Parameters
 
-Manage breadcrumb navigation with push/pop/replace operations, auto-generation from URL, and customizable labels.
+| Name      | Type                    | Description                           | Default Value | Optional |
+| --------- | ----------------------- | ------------------------------------- | ------------- | -------- |
+| `options` | `UseBreadcrumbsOptions` | Configuration object described below. | `{}`          | Yes      |
 
-#### Options
+### Options
 
-```ts
-interface UseBreadcrumbsOptions {
-  items?: BreadcrumbItem[]
-  generateLabel?: (segment: string, index: number, segments: string[]) => string
-  autoGenerate?: boolean
-  basePath?: string
-  maxDepth?: number
-}
-```
+| Name            | Type                                                             | Description                                                                          | Default Value          | Optional |
+| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------- | -------- |
+| `items`         | `BreadcrumbItem[]`                                               | Initial breadcrumb items. If not provided, will auto-generate from current pathname. | —                      | Yes      |
+| `generateLabel` | `(segment: string, index: number, segments: string[]) => string` | Custom label generator function for auto-generated breadcrumbs.                      | `defaultGenerateLabel` | Yes      |
+| `autoGenerate`  | `boolean`                                                        | Whether to auto-generate breadcrumbs from the current URL pathname.                  | `true`                 | Yes      |
+| `basePath`      | `string`                                                         | Base path to exclude from auto-generated breadcrumbs (e.g., "/app").                 | —                      | Yes      |
+| `maxDepth`      | `number`                                                         | Maximum depth for auto-generated breadcrumbs.                                        | `10`                   | Yes      |
+| `navigate`      | `(href: string) => void`                                         | Custom navigation function. If not provided, uses window.location.href.              | —                      | Yes      |
+| `getPathname`   | `() => string`                                                   | Custom pathname getter. If not provided, uses window.location.pathname.              | —                      | Yes      |
 
-| Name            | Type                                                             | Description                                                                          | Default                |
-| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------- |
-| `items`         | `BreadcrumbItem[]`                                               | Initial breadcrumb items. If not provided, will auto-generate from current pathname. | –                      |
-| `generateLabel` | `(segment: string, index: number, segments: string[]) => string` | Custom label generator function for auto-generated breadcrumbs.                      | `defaultGenerateLabel` |
-| `autoGenerate`  | `boolean`                                                        | Whether to auto-generate breadcrumbs from the current URL pathname.                  | `true`                 |
-| `basePath`      | `string`                                                         | Base path to exclude from auto-generated breadcrumbs (e.g., "/app").                 | –                      |
-| `maxDepth`      | `number`                                                         | Maximum depth for auto-generated breadcrumbs.                                        | `10`                   |
-| `navigate`      | `(href: string) => void`                                         | Custom navigation function. If not provided, uses window.location.href.              | –                      |
-| `getPathname`   | `() => string`                                                   | Custom pathname getter. If not provided, uses window.location.pathname.              | –                      |
-
-#### Return value
-
-```ts
-interface UseBreadcrumbsReturn {
-  items: BreadcrumbItem[]
-  push: (item: BreadcrumbItem) => void
-  pop: () => void
-  replace: (item: BreadcrumbItem) => void
-  setItems: (items: BreadcrumbItem[]) => void
-  reset: () => void
-  navigate: (href: string) => void
-}
-```
+### Return Values
 
 | Name       | Type                                | Description                                                                |
 | ---------- | ----------------------------------- | -------------------------------------------------------------------------- |
@@ -283,14 +263,9 @@ interface UseBreadcrumbsReturn {
 | `reset`    | `() => void`                        | Reset breadcrumbs to initial state or auto-generate from current pathname. |
 | `navigate` | `(href: string) => void`            | Navigate to a breadcrumb item's href using Next.js router.                 |
 
-### `BreadcrumbItem`
+### Types
 
-```ts
-interface BreadcrumbItem {
-  label: string
-  href: string
-}
-```
+#### `BreadcrumbItem`
 
 | Name    | Type     | Description                       |
 | ------- | -------- | --------------------------------- |
@@ -298,6 +273,8 @@ interface BreadcrumbItem {
 | `href`  | `string` | URL path for navigation.          |
 
 ## Notes
+
+Manage breadcrumb navigation with push/pop/replace operations, auto-generation from URL, and customizable labels.
 
 - The hook automatically updates breadcrumbs when the pathname changes if `autoGenerate` is `true`.
 - The default label generator converts kebab-case segments to Title Case (e.g., "user-profile" → "User Profile").

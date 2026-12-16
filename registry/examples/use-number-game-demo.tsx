@@ -59,9 +59,6 @@ export default function UseNumberGameDemo() {
     DEFAULT_VALUE.revealTarget
   )
   const [toggleHistory, setToggleHistory] = React.useState(false)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const guessSchema = createGuessSchema(value[0], value[1])
 
@@ -102,17 +99,12 @@ export default function UseNumberGameDemo() {
     form.reset()
   }
 
-  React.useEffect(() => {
-    if (hasWon) {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 3000)
-    }
-  }, [hasWon])
+  useConfetti(hasWon, 200)
 
   return (
     <div className="flex w-full flex-col items-center justify-center gap-6">
       <div className="space-y-2 text-center">
-        <h1 className="text-2xl font-bold">Number Guessing Game</h1>
+        <h1 className="text-base font-semibold">Number Guessing Game</h1>
         <p className="text-base font-medium">{!gameOver && message}</p>
       </div>
 
@@ -131,7 +123,7 @@ export default function UseNumberGameDemo() {
             {hasWon && "🎉 You Win!"}
             {hasLost && "😢 You Lost!"}
           </p>
-          <p className="text-lg font-semibold">
+          <p className="text-sm font-medium">
             {hasWon ? "🎊 Congratulations!" : "💀 Better luck next time!"}
           </p>
           <Button onClick={handleReset} variant="secondary">
@@ -206,7 +198,7 @@ export default function UseNumberGameDemo() {
               />
               <label
                 htmlFor="reveal-target"
-                className="cursor-pointer select-none text-sm font-medium"
+                className="cursor-pointer text-sm font-medium select-none"
               >
                 Reveal Target
               </label>

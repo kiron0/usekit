@@ -1,6 +1,6 @@
 ---
 title: useInterval
-description: Execute a callback function at specified intervals with useInterval, supporting dynamic delays and cleanup on unmount.
+description: Call a function on a repeating delay that can change, cleaned up on unmount.
 links:
   setInterval API: https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
 ---
@@ -91,7 +91,11 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type               | Description                                                                                           | Default Value | Optional |
-| ---------- | ------------------ | ----------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `callback` | `() => void`       | The function to be invoked at each interval.                                                          | -             | No       |
-| `delay`    | `null` \| `number` | The time, in milliseconds, between each invocation of the callback. Use `null` to clear the interval. | -             | No       |
+| Name       | Type             | Description                                                                                           | Default Value | Optional |
+| ---------- | ---------------- | ----------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `callback` | `() => void`     | The function to be invoked at each interval.                                                          | —             | No       |
+| `delay`    | `number \| null` | The time, in milliseconds, between each invocation of the callback. Use `null` to clear the interval. | —             | No       |
+
+### Return Values
+
+This hook does not return a value.

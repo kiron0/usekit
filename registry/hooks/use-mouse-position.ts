@@ -13,14 +13,12 @@ export interface Position {
 
 interface Return<T extends HTMLElement> {
   state: Position
-  ref: React.Ref<T>
+  ref: React.RefObject<T | null>
   isSupported: boolean
 }
 
 export function useMousePosition<T extends HTMLElement>(): Return<T> {
   const isMobile = useIsMobile()
-
-  const [isSupported, setIsSupported] = React.useState(true)
 
   const [state, setState] = React.useState<Position>({
     x: 0,
@@ -30,10 +28,7 @@ export function useMousePosition<T extends HTMLElement>(): Return<T> {
   const ref = React.useRef<T>(null)
 
   React.useEffect(() => {
-    if (isMobile) {
-      setIsSupported(false)
-      return
-    }
+    if (isMobile) return
 
     const handleMouseMove = (event: MouseEvent) => {
       const newState: Position = {
@@ -65,5 +60,5 @@ export function useMousePosition<T extends HTMLElement>(): Return<T> {
     return () => document.removeEventListener("mousemove", handleMouseMove)
   }, [isMobile])
 
-  return { state, ref, isSupported }
+  return { state, ref, isSupported: !isMobile }
 }

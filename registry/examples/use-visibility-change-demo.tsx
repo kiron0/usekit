@@ -10,14 +10,16 @@ export default function VisibilityTracker() {
   const [tabAwayCount, setTabAwayCount] = React.useState(0)
 
   React.useEffect(() => {
-    if (!documentVisible) {
-      setTabAwayCount((prev) => prev + 1)
+    function countHidden() {
+      if (document.hidden) setTabAwayCount((prev) => prev + 1)
     }
-  }, [documentVisible])
+    document.addEventListener("visibilitychange", countHidden)
+    return () => document.removeEventListener("visibilitychange", countHidden)
+  }, [])
 
   return (
     <div className="flex flex-col items-center justify-center gap-2">
-      <h1 className="pb-4 text-5xl font-semibold">{tabAwayCount}</h1>
+      <p className="pb-4 text-2xl font-semibold tabular-nums">{tabAwayCount}</p>
       <p>Number of times tabbed away</p>
       <div className="flex gap-2">
         Document is currently:{" "}
@@ -25,7 +27,7 @@ export default function VisibilityTracker() {
           {documentVisible ? "Visible" : "Hidden"}
         </Badge>
       </div>
-      <p className="text-balance text-center text-muted-foreground">
+      <p className="text-center text-balance text-muted-foreground">
         Change tab to see the count increase
       </p>
     </div>

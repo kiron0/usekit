@@ -24,44 +24,47 @@ export function useTaskQueue(options: UseTaskQueueOptions) {
   const runningRef = React.useRef<Set<symbol>>(new Set())
   const isProcessingRef = React.useRef(false)
 
-  const processQueue = React.useCallback(() => {
-    if (isProcessingRef.current) return
-    isProcessingRef.current = true
+  const processQueue = React.useCallback(
+    function processQueue() {
+      if (isProcessingRef.current) return
+      isProcessingRef.current = true
 
-    queueRef.current.sort((a, b) => b.priority - a.priority)
+      queueRef.current.sort((a, b) => b.priority - a.priority)
 
-    while (
-      runningRef.current.size < concurrency &&
-      queueRef.current.length > 0
-    ) {
-      const queuedTask = queueRef.current.shift()
-      if (!queuedTask) break
+      while (
+        runningRef.current.size < concurrency &&
+        queueRef.current.length > 0
+      ) {
+        const queuedTask = queueRef.current.shift()
+        if (!queuedTask) break
 
-      const { task, resolve, reject, id } = queuedTask
-      runningRef.current.add(id)
+        const { task, resolve, reject, id } = queuedTask
+        runningRef.current.add(id)
 
-      Promise.resolve()
-        .then(() => task())
-        .then((result) => {
-          runningRef.current.delete(id)
-          resolve(result)
-          setTimeout(() => {
-            isProcessingRef.current = false
-            processQueue()
-          }, 0)
-        })
-        .catch((error) => {
-          runningRef.current.delete(id)
-          reject(error)
-          setTimeout(() => {
-            isProcessingRef.current = false
-            processQueue()
-          }, 0)
-        })
-    }
+        Promise.resolve()
+          .then(() => task())
+          .then((result) => {
+            runningRef.current.delete(id)
+            resolve(result)
+            setTimeout(() => {
+              isProcessingRef.current = false
+              processQueue()
+            }, 0)
+          })
+          .catch((error) => {
+            runningRef.current.delete(id)
+            reject(error)
+            setTimeout(() => {
+              isProcessingRef.current = false
+              processQueue()
+            }, 0)
+          })
+      }
 
-    isProcessingRef.current = false
-  }, [concurrency])
+      isProcessingRef.current = false
+    },
+    [concurrency]
+  )
 
   const enqueue = React.useCallback(
     <T>(task: Task<T>, options: EnqueueOptions = {}): Promise<T> => {

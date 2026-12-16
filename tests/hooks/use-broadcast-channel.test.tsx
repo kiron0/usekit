@@ -48,8 +48,7 @@ describe("useBroadcastChannel", () => {
     if (originalBroadcastChannel) {
       globalThis.BroadcastChannel = originalBroadcastChannel
     } else {
-      delete (globalThis as typeof globalThis & { BroadcastChannel?: unknown })
-        .BroadcastChannel
+      Reflect.deleteProperty(globalThis, "BroadcastChannel")
     }
   })
 
@@ -113,8 +112,7 @@ describe("useBroadcastChannel", () => {
   })
 
   it("reports unsupported browsers", () => {
-    delete (globalThis as typeof globalThis & { BroadcastChannel?: unknown })
-      .BroadcastChannel
+    Reflect.deleteProperty(globalThis, "BroadcastChannel")
 
     const { result } = renderHook(() =>
       useBroadcastChannel<string>("missing-api")

@@ -2,59 +2,31 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useTheme } from "next-themes"
 
 import { docsConfig } from "@/config/docs"
-import { siteConfig } from "@/config/site"
-import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/components/ui/button"
 
 export function MainNav() {
-  const { theme } = useTheme()
   const pathname = usePathname()
-  const navItems = docsConfig.mainNav.filter(
-    (item) => item.href && item.href !== "/"
-  )
-
   return (
-    <div className="mr-4 hidden md:flex">
-      <Link href="/" className="mr-4 flex items-center gap-2 lg:mr-6">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo.png"
-          alt="Logo"
-          className={cn(
-            "w-7",
-            theme?.includes("dark") ? "invert" : "dark:invert"
-          )}
-        />
-        <span className="hidden font-bold lg:inline-block">
-          {siteConfig.name}
-        </span>
-      </Link>
-      <nav className="flex items-center gap-4 text-sm xl:gap-6">
-        {navItems.map((item) => {
-          const href = item.href as string
-          const isActive =
-            href === "/docs"
-              ? pathname === "/docs"
-              : pathname === href || pathname.startsWith(`${href}/`)
-
-          return (
+    <nav aria-label="Main" className="hidden items-center lg:flex">
+      {docsConfig.mainNav.map(
+        ({ href, title }) =>
+          href && (
             <Link
               key={href}
               href={href}
-              className={cn(
-                "transition-colors",
-                isActive
-                  ? "text-foreground"
-                  : "text-foreground/80 hover:text-foreground"
-              )}
+              aria-current={pathname === href ? "page" : undefined}
+              className={buttonVariants({
+                variant: "ghost",
+                size: "sm",
+                className: "px-2.5",
+              })}
             >
-              {item.title}
+              {title}
             </Link>
           )
-        })}
-      </nav>
-    </div>
+      )}
+    </nav>
   )
 }

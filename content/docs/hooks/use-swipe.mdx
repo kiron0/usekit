@@ -1,6 +1,6 @@
 ---
 title: useSwipe
-description: Detect swipe gestures on touch devices with useSwipe, providing options for direction and threshold.
+description: Detect swipe gestures on touch devices, with direction and distance threshold.
 ---
 
 <ComponentPreview name="use-swipe-demo" />
@@ -65,16 +65,22 @@ export function Component() {
 
 ### Parameters
 
-| Name        | Type                          | Description                           | Default Value | Optional |
-| ----------- | ----------------------------- | ------------------------------------- | ------------- | -------- |
-| `onSwipe`   | `(direction: string) => void` | Callback function triggered on swipe. | -             | No       |
-| `threshold` | `number`                      | Minimum distance to trigger a swipe.  | `50`          | Yes      |
+| Name      | Type      | Description           | Default Value | Optional |
+| --------- | --------- | --------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration object. | —             | No       |
+
+### Options
+
+| Name        | Type                                                       | Description                           | Default Value | Optional |
+| ----------- | ---------------------------------------------------------- | ------------------------------------- | ------------- | -------- |
+| `onSwipe`   | `(direction: "left" \| "right" \| "up" \| "down") => void` | Callback function triggered on swipe. | —             | No       |
+| `threshold` | `number`                                                   | Minimum distance to trigger a swipe.  | `50`          | Yes      |
 
 ### Return Values
 
-| Name           | Type         | Description                |
-| -------------- | ------------ | -------------------------- |
-| `onTouchStart` | `() => void` | Touch start event handler. |
-| `onTouchMove`  | `() => void` | Touch move event handler.  |
-| `onTouchEnd`   | `() => void` | Touch end event handler.   |
-| `onMouseDown`  | `() => void` | Mouse down event handler.  |
+| Name           | Type                            | Description                |
+| -------------- | ------------------------------- | -------------------------- |
+| `onTouchStart` | `(e: React.TouchEvent) => void` | Touch start event handler. |
+| `onTouchMove`  | `(e: React.TouchEvent) => void` | Touch move event handler.  |
+| `onTouchEnd`   | `() => void`                    | Touch end event handler.   |
+| `onMouseDown`  | `(e: React.MouseEvent) => void` | Mouse down event handler.  |

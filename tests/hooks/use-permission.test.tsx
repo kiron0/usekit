@@ -41,7 +41,7 @@ describe("usePermission", () => {
         value: originalPermissions,
       })
     } else {
-      delete (navigator as Navigator & { permissions?: unknown }).permissions
+      Reflect.deleteProperty(navigator, "permissions")
     }
   })
 
@@ -68,7 +68,7 @@ describe("usePermission", () => {
   })
 
   it("reports unsupported browsers", async () => {
-    delete (navigator as Navigator & { permissions?: unknown }).permissions
+    Reflect.deleteProperty(navigator, "permissions")
 
     const { result } = renderHook(() => usePermission("geolocation"))
 

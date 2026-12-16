@@ -1,183 +1,152 @@
 "use client"
 
-import * as React from "react"
-import Link, { LinkProps } from "next/link"
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
-import { useRouter } from "nextjs-toploader/app"
+import { useEffect, useState } from "react"
+import Link, { useLinkStatus } from "next/link"
+import { usePathname } from "next/navigation"
+import { LoaderCircle } from "lucide-react"
 
+import type { NavItem } from "@/types/nav"
 import { docsConfig } from "@/config/docs"
 import { cn } from "@/lib/utils"
-import { useMetaColor } from "@/hooks/use-meta-color"
 import { Button } from "@/components/ui/button"
 import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer"
-import { Separator } from "@/components/ui/separator"
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+
+const [sections, ...categories] = docsConfig.sidebarNav
+const hookGroups = categories.map(({ title, items }) => ({
+  title,
+  items: [...items].sort((a, b) => a.title.localeCompare(b.title)),
+}))
 
 export function MobileNav() {
-  const [open, setOpen] = React.useState(false)
-  const { setMetaColor, metaColor } = useMetaColor()
-  const firstFocusableRef = React.useRef<HTMLAnchorElement>(null)
+  const pathname = usePathname()
+  return <MobileMenu key={pathname} />
+}
 
-  const onOpenChange = React.useCallback(
-    (open: boolean) => {
-      setOpen(open)
-      setMetaColor(open ? "#09090b" : metaColor)
-    },
-    [setMetaColor, metaColor]
-  )
-  const handleOpenAutoFocus = React.useCallback((event: Event) => {
-    event.preventDefault()
-    firstFocusableRef.current?.focus()
-  }, [])
+function MobileMenu() {
+  const [open, setOpen] = useState(false)
 
-  let assignedInitialFocus = false
-  const reserveInitialFocusRef = () => {
-    if (assignedInitialFocus) {
-      return undefined
+  useEffect(() => {
+    if (!open) return
+
+    const desktop = window.matchMedia("(min-width: 64rem)")
+    function closeOnDesktop() {
+      if (desktop.matches) setOpen(false)
     }
-    assignedInitialFocus = true
-    return firstFocusableRef
+
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
+  }, [open])
+
+  function close() {
+    setOpen(false)
   }
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerTrigger asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          className="-ml-2 mr-2 size-8 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
+          aria-label="Toggle Menu"
+          className="relative h-8 touch-manipulation justify-start gap-2.5 p-0! text-lg leading-none after:absolute after:-inset-2 hover:bg-transparent active:bg-transparent lg:hidden dark:hover:bg-transparent"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            className="!size-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3.75 9h16.5m-16.5 6.75h16.5"
+          <span aria-hidden="true" className="relative size-4">
+            <span
+              className={cn(
+                "absolute left-0 h-0.5 w-4 bg-foreground transition-[top,rotate] duration-100",
+                open ? "top-[0.4rem] -rotate-45" : "top-1"
+              )}
             />
-          </svg>
-          <span className="sr-only">Toggle Menu</span>
+            <span
+              className={cn(
+                "absolute left-0 h-0.5 w-4 bg-foreground transition-[top,rotate] duration-100",
+                open ? "top-[0.4rem] rotate-45" : "top-2.5"
+              )}
+            />
+          </span>
+          Menu
         </Button>
-      </DrawerTrigger>
-      <DrawerContent
-        className="max-h-[60svh] p-0"
-        onOpenAutoFocus={handleOpenAutoFocus}
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label="Mobile menu"
+        side="bottom"
+        align="start"
+        sideOffset={12}
+        alignOffset={-16}
+        className="no-scrollbar h-(--radix-popper-available-height) w-(--radix-popper-available-width) animate-none! overflow-y-auto overscroll-contain rounded-none border-none bg-background p-0 text-foreground shadow-none lg:hidden"
       >
-        <VisuallyHidden>
-          <DrawerTitle>Mobile navigation</DrawerTitle>
-          <DrawerDescription>
-            Browse docs, hooks, and resources
-          </DrawerDescription>
-        </VisuallyHidden>
-        <div className="overflow-auto p-6">
-          <div className="flex flex-col gap-y-3">
-            {docsConfig.mainNav.map(
-              (item) =>
-                item.href && (
-                  <MobileLink
-                    key={item.href}
-                    href={item.href}
-                    onOpenChange={setOpen}
-                    ref={reserveInitialFocusRef()}
-                  >
-                    {item.title}
-                  </MobileLink>
-                )
-            )}
-          </div>
-          <Separator className="my-4" />
-          <div className="flex flex-col gap-5 space-y-2">
-            {docsConfig.sidebarNav.map((item, index) => (
-              <div key={index} className="flex flex-col space-y-3">
-                <h4 className="font-medium">{item.title}</h4>
-                {item?.items?.length &&
-                  item.items
-                    .map((item) => ({ ...item }))
-                    .sort((a, b) => {
-                      const aStartsWithUse = a.title
-                        .toLowerCase()
-                        .startsWith("use")
-                      const bStartsWithUse = b.title
-                        .toLowerCase()
-                        .startsWith("use")
-
-                      if (aStartsWithUse && bStartsWithUse) {
-                        return a.title.localeCompare(b.title)
-                      }
-
-                      if (aStartsWithUse) return -1
-                      if (bStartsWithUse) return 1
-                      return 0
-                    })
-                    .map((item) => (
-                      <React.Fragment key={item.href}>
-                        {!item.disabled &&
-                          (item.href ? (
-                            <MobileLink
-                              href={item.href}
-                              onOpenChange={setOpen}
-                              className="text-muted-foreground"
-                              ref={reserveInitialFocusRef()}
-                            >
-                              {item.title}
-                              {item.label && (
-                                <span
-                                  className={cn(
-                                    "ml-2 rounded-md bg-primary px-1.5 py-0.5 text-xs leading-none text-primary-foreground no-underline group-hover:no-underline",
-                                    item.label.toLowerCase() === "soon" &&
-                                      "bg-[#adfa1d] text-[#000000]"
-                                  )}
-                                >
-                                  {item.label}
-                                </span>
-                              )}
-                            </MobileLink>
-                          ) : (
-                            item.title
-                          ))}
-                      </React.Fragment>
-                    ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </DrawerContent>
-    </Drawer>
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-8 p-6">
+          <MenuGroup title="Menu" items={docsConfig.mainNav} close={close} />
+          <MenuGroup title="Sections" items={sections.items} close={close} />
+          {hookGroups.map((group) => (
+            <MenuGroup key={group.title} {...group} close={close} />
+          ))}
+        </nav>
+      </PopoverContent>
+    </Popover>
   )
 }
 
-interface MobileLinkProps extends LinkProps {
-  onOpenChange?: (open: boolean) => void
-  children: React.ReactNode
-  className?: string
+function MenuGroup({
+  title,
+  items,
+  close,
+}: {
+  title: string
+  items: NavItem[]
+  close: () => void
+}) {
+  const pathname = usePathname()
+
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+      <div className="flex flex-col">
+        {items.map(({ title, href, label, disabled, external }) => {
+          if (!href || disabled) return null
+          return (
+            <Link
+              key={href}
+              href={href}
+              prefetch={false}
+              aria-current={href === pathname ? "page" : undefined}
+              onClick={external || href === pathname ? close : undefined}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+              className="relative flex items-center gap-2 py-1.5 text-base leading-6 font-medium wrap-anywhere"
+            >
+              {title}
+              {label && (
+                <span
+                  className="size-2 shrink-0 rounded-full bg-blue-500"
+                  title={label}
+                >
+                  <span className="sr-only">{label}</span>
+                </span>
+              )}
+              <NavigationStatus />
+            </Link>
+          )
+        })}
+      </div>
+    </section>
+  )
 }
 
-const MobileLink = React.forwardRef<HTMLAnchorElement, MobileLinkProps>(
-  ({ href, onOpenChange, className, children, ...props }, ref) => {
-    const router = useRouter()
-    return (
-      <Link
-        ref={ref}
-        href={href}
-        onClick={() => {
-          router.push(href.toString())
-          onOpenChange?.(false)
-        }}
-        className={cn("text-base", className)}
-        {...props}
-      >
-        {children}
-      </Link>
-    )
-  }
-)
-MobileLink.displayName = "MobileLink"
+function NavigationStatus() {
+  const { pending } = useLinkStatus()
+  if (!pending) return null
+
+  return (
+    <span
+      role="status"
+      className="absolute -right-4 animate-in animation-delay-150 fill-mode-backwards fade-in"
+    >
+      <LoaderCircle className="size-4 motion-safe:animate-spin" />
+      <span className="sr-only">Loading page</span>
+    </span>
+  )
+}
