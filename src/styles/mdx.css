@@ -70,4 +70,35 @@
     @apply mr-2 inline-flex size-6 items-center justify-center rounded-full bg-muted font-mono text-sm font-medium md:absolute md:-mt-1 md:-ml-[50px] md:size-9 md:border-4 md:border-background;
     content: counter(step);
   }
+
+  @media (width < 48rem) {
+    .mdx-table {
+      @apply block text-[length:0.875em];
+
+      thead {
+        @apply sr-only;
+      }
+
+      tbody {
+        @apply flex flex-col gap-3;
+      }
+
+      tbody tr {
+        @apply flex flex-col gap-3 rounded-xl border bg-card p-4;
+      }
+
+      td {
+        @apply block max-w-none! p-0! text-start!;
+      }
+
+      td:first-child {
+        @apply font-medium;
+      }
+
+      td:not(:first-child)[data-label]::before {
+        @apply mb-0.5 block text-[length:0.8125em] text-muted-foreground;
+        content: attr(data-label);
+      }
+    }
+  }
 }

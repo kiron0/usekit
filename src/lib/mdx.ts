@@ -1,6 +1,6 @@
 import * as runtime from "react/jsx-runtime"
 import { evaluate } from "@mdx-js/mdx"
-import type { Root } from "hast"
+import type { Element, ElementContent, Root } from "hast"
 import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
@@ -64,12 +64,48 @@ function restoreSource() {
   }
 }
 
+function textOf(node: ElementContent): string {
+  if (node.type === "text") return node.value
+  if (node.type === "element") return node.children.map(textOf).join("")
+  return ""
+}
+
+function labelTableCells() {
+  return (tree: Root) => {
+    visit(tree, "element", (table: Element) => {
+      if (table.tagName !== "table") return
+      const labels: string[] = []
+      visit(table, "element", (cell: Element) => {
+        if (cell.tagName === "th") labels.push(textOf(cell).trim())
+      })
+      if (!labels.length) return
+      visit(table, "element", (row: Element) => {
+        if (row.tagName !== "tr") return
+        row.children
+          .filter(
+            (cell): cell is Element =>
+              cell.type === "element" && cell.tagName === "td"
+          )
+          .forEach((cell, index) => {
+            if (labels[index]) cell.properties["data-label"] = labels[index]
+          })
+      })
+    })
+  }
+}
+
 // Only evaluate the repository's own MDX files during server rendering.
 export async function compileDoc(source: string) {
   const { default: Content } = await evaluate(source, {
     ...runtime,
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug, rehypeComponent, highlightCode, restoreSource],
+    rehypePlugins: [
+      rehypeSlug,
+      rehypeComponent,
+      labelTableCells,
+      highlightCode,
+      restoreSource,
+    ],
   })
   return Content
 }

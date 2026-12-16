@@ -174,9 +174,12 @@ const components = {
     <hr className="my-4 md:my-8" {...props} />
   ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 w-full overflow-auto">
+    <div className="my-6 w-full md:overflow-auto">
       <table
-        className={cn("relative w-full leading-[1.5] tabular-nums", className)}
+        className={cn(
+          "mdx-table relative w-full leading-[1.5] tabular-nums",
+          className
+        )}
         {...props}
       />
     </div>
