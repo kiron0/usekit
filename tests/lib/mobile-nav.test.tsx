@@ -1,3 +1,4 @@
+import { usePathname } from "next/navigation"
 import { act, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, expect, it, vi } from "vitest"
 
@@ -5,21 +6,39 @@ import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/docs/hooks/use-counter",
+  usePathname: vi.fn(),
 }))
 
 afterEach(() => vi.unstubAllGlobals())
 
 function setupMenu() {
+  vi.mocked(usePathname).mockReturnValue("/docs/hooks/use-counter")
   const desktop = Object.assign(new EventTarget(), { matches: false })
   vi.stubGlobal("matchMedia", () => desktop)
-  render(<MobileNav />)
+  const { rerender } = render(<MobileNav />)
   const trigger = screen.getByRole("button", { name: "Toggle Menu" })
   fireEvent.click(trigger)
-  return { trigger, desktop }
+  return { trigger, desktop, rerender }
 }
 
-it("opens a popover with UseKit navigation and closes when a hook is selected", () => {
+it("keeps the menu visible until the destination route renders", () => {
+  const { rerender } = setupMenu()
+  const menu = screen.getByRole("dialog", { name: "Mobile menu" })
+  const link = within(menu).getByText("useToggle")
+  link.addEventListener("click", (e) => e.preventDefault(), { once: true })
+  fireEvent.click(link)
+  expect(menu.getAttribute("data-state")).toBe("open")
+
+  vi.mocked(usePathname).mockReturnValue("/docs/hooks/use-toggle")
+  rerender(<MobileNav />)
+  expect(screen.queryByRole("dialog")).toBeNull()
+
+  vi.mocked(usePathname).mockReturnValue("/docs/hooks/use-counter")
+  rerender(<MobileNav />)
+  expect(screen.queryByRole("dialog")).toBeNull()
+})
+
+it("opens a popover with UseKit navigation and closes on the current hook", () => {
   const { trigger } = setupMenu()
   expect(trigger.getAttribute("aria-expanded")).toBe("true")
   const menu = within(screen.getByRole("dialog", { name: "Mobile menu" }))

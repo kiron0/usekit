@@ -6,6 +6,14 @@ import { Button } from "@/components/ui/button"
 import { useQueryState } from "registry/hooks/use-query-state"
 
 export default function UseQueryStateDemo() {
+  return (
+    <React.Suspense fallback={<p role="status">Loading query parameters…</p>}>
+      <QueryStateExample />
+    </React.Suspense>
+  )
+}
+
+function QueryStateExample() {
   const [currentSearch, setCurrentSearch] = React.useState(
     typeof window !== "undefined" ? window.location.search : ""
   )

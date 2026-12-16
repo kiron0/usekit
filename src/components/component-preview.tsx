@@ -5,7 +5,6 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { CodeBlockWrapper } from "@/components/code-block-wrapper"
 import { CopyButton } from "@/components/copy-button"
-import { Icons } from "@/components/icons"
 
 import { Index } from "../../__registry__"
 import { ComponentPreviewFull } from "./component-preview-full"
@@ -65,7 +64,7 @@ export function ComponentPreview({
         <RerenderComponent onClick={() => setKey((prev) => prev + 1)} />
         {showFullScreen && (
           <ComponentPreviewFull name={name} open={open} setOpen={setOpen}>
-            <PreviewComponent Preview={Preview} />
+            {Preview}
           </ComponentPreviewFull>
         )}
       </div>
@@ -80,7 +79,7 @@ export function ComponentPreview({
           }
         )}
       >
-        <PreviewComponent Preview={Preview} />
+        {Preview}
       </div>
       {!hideCode && (
         <CodeBlockWrapper className="border-t bg-code">
@@ -88,20 +87,5 @@ export function ComponentPreview({
         </CodeBlockWrapper>
       )}
     </div>
-  )
-}
-
-function PreviewComponent({ Preview }: { Preview: React.ReactNode }) {
-  return (
-    <React.Suspense
-      fallback={
-        <div className="flex w-full items-center justify-center text-sm text-muted-foreground">
-          <Icons.spinner className="mr-2 size-4 animate-spin" />
-          Loading...
-        </div>
-      }
-    >
-      {Preview}
-    </React.Suspense>
   )
 }

@@ -1,8 +1,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
+import Link, { useLinkStatus } from "next/link"
 import { usePathname } from "next/navigation"
+import { LoaderCircle } from "lucide-react"
 
 import type { NavItem } from "@/types/nav"
 import { docsConfig } from "@/config/docs"
@@ -21,6 +22,11 @@ const hookGroups = categories.map(({ title, items }) => ({
 }))
 
 export function MobileNav() {
+  const pathname = usePathname()
+  return <MobileMenu key={pathname} />
+}
+
+function MobileMenu() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -68,14 +74,11 @@ export function MobileNav() {
         aria-label="Mobile menu"
         side="bottom"
         align="start"
-        sideOffset={14}
+        sideOffset={12}
         alignOffset={-16}
-        className="no-scrollbar h-(--radix-popper-available-height) w-(--radix-popper-available-width) origin-(--radix-popover-content-transform-origin) overflow-y-auto overscroll-contain rounded-none border-none bg-background/90 p-0 text-foreground shadow-none backdrop-blur duration-100 data-[state=open]:animate-none! lg:hidden"
+        className="no-scrollbar h-(--radix-popper-available-height) w-(--radix-popper-available-width) animate-none! overflow-y-auto overscroll-contain rounded-none border-none bg-background p-0 text-foreground shadow-none lg:hidden"
       >
-        <nav
-          aria-label="Mobile navigation"
-          className="flex flex-col gap-8 p-6"
-        >
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-8 p-6">
           <MenuGroup title="Menu" items={docsConfig.mainNav} close={close} />
           <MenuGroup title="Sections" items={sections.items} close={close} />
           {hookGroups.map((group) => (
@@ -110,10 +113,10 @@ function MenuGroup({
               href={href}
               prefetch={false}
               aria-current={href === pathname ? "page" : undefined}
-              onClick={close}
+              onClick={external || href === pathname ? close : undefined}
               target={external ? "_blank" : undefined}
               rel={external ? "noreferrer" : undefined}
-              className="flex items-center gap-2 py-1.5 text-base leading-6 font-medium wrap-anywhere"
+              className="relative flex items-center gap-2 py-1.5 text-base leading-6 font-medium wrap-anywhere"
             >
               {title}
               {label && (
@@ -124,10 +127,26 @@ function MenuGroup({
                   <span className="sr-only">{label}</span>
                 </span>
               )}
+              <NavigationStatus />
             </Link>
           )
         })}
       </div>
     </section>
+  )
+}
+
+function NavigationStatus() {
+  const { pending } = useLinkStatus()
+  if (!pending) return null
+
+  return (
+    <span
+      role="status"
+      className="absolute -right-4 animate-in animation-delay-150 fill-mode-backwards fade-in"
+    >
+      <LoaderCircle className="size-4 motion-safe:animate-spin" />
+      <span className="sr-only">Loading page</span>
+    </span>
   )
 }
