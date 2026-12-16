@@ -19,6 +19,7 @@
     "format": "prettier --write --cache .",
     "pull": "git pull origin dev",
     "push": "git add . && git commit -m 'update' && git push",
+    "check": "bun run format && bun run lint && bun run build && bun run test",
     "clear": "rm -rf .next node_modules .cache",
     "lines": "npx locio@latest --include-ext tsx,ts"
   },
