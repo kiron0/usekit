@@ -46,7 +46,7 @@ const components = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
       className={cn(
-        "mt-[1.25em] scroll-m-24 font-heading text-[length:1.75em] leading-[1.3] font-semibold first:mt-0",
+        "mt-[1.25em] scroll-m-24 font-heading text-[length:1.6em] leading-[1.3] font-semibold first:mt-0",
         className
       )}
       {...props}
@@ -242,7 +242,7 @@ const components = {
   Callout,
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
     <h3
-      className={cn("scroll-m-24 text-base font-medium", className)}
+      className={cn("scroll-m-24 text-[length:1em] font-medium", className)}
       {...props}
     />
   ),
@@ -277,7 +277,7 @@ const components = {
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "h-[calc(100%-1px)] rounded-none border-b-2 border-transparent bg-transparent px-0 pb-3 text-base text-muted-foreground hover:text-primary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none",
+        "h-[calc(100%-1px)] rounded-none border-b-2 border-transparent bg-transparent px-0 pb-3 text-[length:1em] text-muted-foreground hover:text-primary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none",
         className
       )}
       {...props}
@@ -320,7 +320,7 @@ const components = {
 export async function Mdx({ source }: { source: string }) {
   const Content = await compileDoc(source)
   return (
-    <div className="mdx min-w-0 flex-1 pb-16 text-[length:1.125em] leading-[1.75] wrap-break-word sm:pb-0 md:text-[length:1em]">
+    <div className="mdx min-w-0 flex-1 pb-16 text-[length:1em] leading-[1.75] wrap-break-word sm:pb-0">
       <Content components={components} />
     </div>
   )

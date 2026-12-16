@@ -55,7 +55,7 @@ export default function UseClipboardGuardDemo() {
   return (
     <div className="flex flex-col space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Clipboard Guard</h2>
+        <h2 className="text-base font-semibold">Clipboard Guard</h2>
       </div>
 
       <div className="space-y-4">

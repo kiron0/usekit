@@ -17,7 +17,7 @@ export default function UsePageLeaveDemo() {
         className="mx-auto w-full space-y-2 rounded-xl border-2 p-6 text-center duration-300 hover:cursor-pointer hover:border-dashed hover:border-primary md:w-96"
       >
         <p>(Mouse out of the box)</p>
-        <h1 className="py-4 text-2xl font-semibold">
+        <h1 className="py-4 text-base font-semibold">
           {distractions}{" "}
           {distractions === 0 ? "time" : distractions > 1 ? "times" : "time"}
         </h1>

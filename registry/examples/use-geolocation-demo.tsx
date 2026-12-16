@@ -34,7 +34,7 @@ export default function UseGeolocationDemo() {
         </>
       ) : (
         <div className="space-y-4">
-          <h2 className="text-xl font-semibold">Geolocation Data</h2>
+          <h2 className="text-base font-semibold">Geolocation Data</h2>
           <div>
             <p>Latitude: {latitude!.toFixed(6)}</p>
             <p>Longitude: {longitude!.toFixed(6)}</p>

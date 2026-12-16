@@ -76,7 +76,7 @@ export default function UseQueryStateDemo() {
   return (
     <div className="w-full space-y-8">
       <section className="rounded-lg border p-4">
-        <h2 className="mb-4 text-xl font-bold">1. Basic Usage</h2>
+        <h2 className="mb-4 text-base font-semibold">1. Basic Usage</h2>
         <div className="space-y-2">
           <p>Current search: {basicValues.search || "None"}</p>
           <p>Current page: {basicValues.page}</p>
@@ -108,7 +108,7 @@ export default function UseQueryStateDemo() {
       </section>
 
       <section className="rounded-lg border p-4">
-        <h2 className="mb-4 text-xl font-bold">2. With Validation</h2>
+        <h2 className="mb-4 text-base font-semibold">2. With Validation</h2>
         <div className="space-y-2">
           <p>Current limit: {validatedValues.limit}</p>
           {validationErrors.limit && (
@@ -133,7 +133,7 @@ export default function UseQueryStateDemo() {
       </section>
 
       <section className="rounded-lg border p-4">
-        <h2 className="mb-4 text-xl font-bold">3. With Suspense</h2>
+        <h2 className="mb-4 text-base font-semibold">3. With Suspense</h2>
         <div className="space-y-2">
           <p>Current view: {suspenseValues.view || "default"}</p>
           <p>Loading state: {isPending ? "Pending..." : "Ready"}</p>
@@ -155,7 +155,7 @@ export default function UseQueryStateDemo() {
       </section>
 
       <section className="rounded-lg border p-4">
-        <h2 className="mb-4 text-xl font-bold">4. Batch Updates</h2>
+        <h2 className="mb-4 text-base font-semibold">4. Batch Updates</h2>
         <div className="space-y-2">
           <Button onClick={applyFilters}>Apply Complex Filters</Button>
           <p className="text-sm text-muted-foreground">
@@ -166,7 +166,7 @@ export default function UseQueryStateDemo() {
 
       {typeof window !== "undefined" && currentSearch && (
         <section className="rounded-lg border p-4">
-          <h2 className="mb-4 text-xl font-bold">Current URL State</h2>
+          <h2 className="mb-4 text-base font-semibold">Current URL State</h2>
           <pre className="overflow-x-auto rounded-lg border p-4 text-sm">
             {currentSearch}
           </pre>

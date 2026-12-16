@@ -40,7 +40,7 @@ export default function UseOptimisticQueueDemo() {
   return (
     <div className="flex flex-col space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Optimistic Todo Queue</h2>
+        <h2 className="text-base font-semibold">Optimistic Todo Queue</h2>
         <div className="text-sm text-muted-foreground">
           {size} pending action{size !== 1 ? "s" : ""}
         </div>

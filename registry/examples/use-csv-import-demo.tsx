@@ -43,7 +43,7 @@ export default function UseCsvImportDemo() {
   return (
     <div className="flex w-full flex-col space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">CSV Import</h2>
+        <h2 className="text-base font-semibold">CSV Import</h2>
       </div>
 
       <div className="space-y-4">

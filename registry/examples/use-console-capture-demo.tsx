@@ -304,7 +304,7 @@ export default function UseConsoleCaptureDemo() {
             </div>
             <div className="rounded-lg border p-3">
               <div className="text-xs text-muted-foreground">Status</div>
-              <div className="text-lg font-semibold">
+              <div className="text-base font-semibold">
                 {isEnabled ? (
                   <span className="text-green-500">Active</span>
                 ) : (

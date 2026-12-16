@@ -22,7 +22,7 @@ export default function UseIntervalWhenDemo() {
         id="toggle-interval"
         title="Click to toggle the timer"
         onClick={() => setWhen(!when)}
-        className="absolute top-0 right-0 left-0 z-10 h-full w-full rounded-full bg-transparent text-4xl font-semibold"
+        className="absolute top-0 right-0 left-0 z-10 h-full w-full rounded-full bg-transparent text-2xl font-semibold"
       >
         {count.toLocaleString("en-US", {
           maximumFractionDigits: 2,

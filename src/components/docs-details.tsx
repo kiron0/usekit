@@ -21,16 +21,16 @@ export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
     <div className="flex min-w-0 items-start pb-8">
       <article
         data-catalog={isCatalog || undefined}
-        className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[1.05rem] sm:text-[15px] md:px-0 lg:py-12 xl:data-catalog:max-w-[62rem] xl:data-catalog:px-6 2xl:data-catalog:max-w-[82rem]"
+        className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[15px] md:px-0 lg:py-12 xl:data-catalog:max-w-[62rem] xl:data-catalog:px-6 2xl:data-catalog:max-w-[82rem]"
       >
         <header className="flex flex-col gap-2">
           <div className="flex items-start justify-between gap-2">
-            <h1 className="min-w-0 scroll-m-24 text-3xl font-semibold tracking-tight wrap-anywhere">
+            <h1 className="min-w-0 scroll-m-24 text-2xl font-semibold tracking-tight wrap-anywhere">
               {doc.title}
             </h1>
             <DocsPager doc={doc} variant="secondary" />
           </div>
-          <p className="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
+          <p className="text-muted-foreground sm:text-balance md:max-w-[80%]">
             {doc.description}
           </p>
           {doc.links && (

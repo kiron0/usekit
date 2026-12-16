@@ -52,7 +52,7 @@ export default function UseSpeakupDemo() {
   return (
     <div className="flex w-full flex-col items-center justify-center gap-8">
       <div className="w-full rounded-lg border p-4">
-        <h2 className="mb-4 text-lg font-semibold md:text-xl">Voice to Text</h2>
+        <h2 className="mb-4 text-base font-semibold">Voice to Text</h2>
         {isVoiceToTextSupported ? (
           <>
             <div className="mb-4 flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export default function UseSpeakupDemo() {
       </div>
 
       <div className="w-full rounded-lg border p-4">
-        <h2 className="mb-4 text-lg font-semibold md:text-xl">Text to Voice</h2>
+        <h2 className="mb-4 text-base font-semibold">Text to Voice</h2>
         {isTextToVoiceSupported ? (
           <>
             <Textarea

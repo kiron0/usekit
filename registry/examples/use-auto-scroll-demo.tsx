@@ -76,7 +76,7 @@ export default function UseAutoScrollDemo() {
 
   return (
     <div className="mx-auto w-full rounded-xl border p-4">
-      <h2 className="mb-4 text-center text-2xl font-semibold">
+      <h2 className="mb-4 text-center text-base font-semibold">
         Chat Interface
       </h2>
       <MessageList messages={messages} />

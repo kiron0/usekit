@@ -43,7 +43,7 @@ export default function UseRockPaperScissorsDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <div className="space-y-1 text-center">
-        <h2 className="text-2xl font-bold">Rock Paper Scissors</h2>
+        <h2 className="text-base font-semibold">Rock Paper Scissors</h2>
         <p className="text-sm text-muted-foreground">
           Choose your weapon. First to win 3 rounds!
         </p>
@@ -65,13 +65,13 @@ export default function UseRockPaperScissorsDemo() {
       {showResult && (
         <Card className="w-full text-center">
           <CardContent className="space-y-3 p-6">
-            <div className="text-lg">
+            <div className="text-sm">
               You: <span>{icons[playerChoice ?? "rock"]}</span>
             </div>
-            <div className="text-lg">
+            <div className="text-sm">
               Computer: <span>{icons[computerChoice ?? "rock"]}</span>
             </div>
-            <div className={`text-xl font-semibold ${resultColor}`}>
+            <div className={`text-base font-semibold ${resultColor}`}>
               {result === "win"
                 ? "You Win!"
                 : result === "lose"

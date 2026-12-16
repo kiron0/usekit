@@ -19,7 +19,7 @@ export default function VisibilityTracker() {
 
   return (
     <div className="flex flex-col items-center justify-center gap-2">
-      <h1 className="pb-4 text-5xl font-semibold">{tabAwayCount}</h1>
+      <p className="pb-4 text-2xl font-semibold tabular-nums">{tabAwayCount}</p>
       <p>Number of times tabbed away</p>
       <div className="flex gap-2">
         Document is currently:{" "}

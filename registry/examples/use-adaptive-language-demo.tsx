@@ -103,7 +103,7 @@ export default function UseAdaptiveLanguageDemo() {
         </div>
 
         <div className="space-y-2 rounded-md border bg-muted/30 p-4">
-          <h3 className="text-lg font-semibold">{translations.greeting}!</h3>
+          <h3 className="text-base font-semibold">{translations.greeting}!</h3>
           <p className="text-muted-foreground">{translations.welcome}</p>
           <p className="text-sm text-muted-foreground">
             {translations.description}

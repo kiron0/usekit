@@ -55,7 +55,7 @@ export function ComponentPreview({
   return (
     <div
       className={cn(
-        "group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border text-base",
+        "group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border text-[15px]",
         className
       )}
       {...props}

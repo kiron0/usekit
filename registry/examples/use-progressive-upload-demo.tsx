@@ -173,7 +173,7 @@ export default function UseProgressiveUploadDemo() {
           />
 
           {!file ? (
-            <div className="flex flex-col items-center justify-center gap-4 p-12 text-center">
+            <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
               <div
                 className={cn(
                   "rounded-full bg-muted p-4 transition-transform",
@@ -188,7 +188,7 @@ export default function UseProgressiveUploadDemo() {
                 />
               </div>
               <div className="space-y-2">
-                <p className="text-lg font-medium">
+                <p className="text-sm font-medium">
                   {isOverDropZone ? "Drop file here" : "Drag & drop a file"}
                 </p>
                 <p className="text-sm text-muted-foreground">

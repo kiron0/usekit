@@ -15,7 +15,7 @@ export default function UseIsFirstRenderDemo() {
 
   return (
     <div className="space-y-2 text-center">
-      <h2 className="text-xl font-semibold">Is First Render?</h2>
+      <h2 className="text-base font-semibold">Is First Render?</h2>
       <p>
         {isFirstRender
           ? "Yes, This is the first render."

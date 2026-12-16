@@ -53,13 +53,13 @@ export default function UseIdleCallbackDemo() {
               <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Runs
               </p>
-              <p className="mt-2 text-lg font-semibold">{runs}</p>
+              <p className="mt-2 text-base font-semibold">{runs}</p>
             </div>
             <div className="rounded-lg border p-4">
               <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Last budget
               </p>
-              <p className="mt-2 text-lg font-semibold">
+              <p className="mt-2 text-base font-semibold">
                 {budget === null ? "Not run yet" : `${budget}ms`}
               </p>
             </div>
@@ -67,7 +67,7 @@ export default function UseIdleCallbackDemo() {
               <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Timeout path
               </p>
-              <p className="mt-2 text-lg font-semibold">
+              <p className="mt-2 text-base font-semibold">
                 {didTimeout ? "Timed out" : "Idle budget"}
               </p>
             </div>

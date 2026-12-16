@@ -9,7 +9,7 @@ export default function UseClockDemo() {
     <div className="text-center">
       {time ? (
         <div className="space-y-2">
-          <p className="text-4xl font-semibold">{time}</p>
+          <p className="text-2xl font-semibold tabular-nums">{time}</p>
           <p className="text-muted-foreground">Current Time</p>
         </div>
       ) : (

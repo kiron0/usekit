@@ -19,7 +19,7 @@ export default function UseLocationDemo() {
   return (
     <div className="w-full">
       <header className="mb-8 text-center">
-        <h2 className="mb-2 text-2xl tracking-tighter">
+        <h2 className="mb-2 text-base font-semibold">
           📍 useLocation Hook Preview
         </h2>
         <p className="text-gray-neutral">

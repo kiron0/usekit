@@ -104,7 +104,7 @@ export default function UseNumberGameDemo() {
   return (
     <div className="flex w-full flex-col items-center justify-center gap-6">
       <div className="space-y-2 text-center">
-        <h1 className="text-2xl font-bold">Number Guessing Game</h1>
+        <h1 className="text-base font-semibold">Number Guessing Game</h1>
         <p className="text-base font-medium">{!gameOver && message}</p>
       </div>
 
@@ -123,7 +123,7 @@ export default function UseNumberGameDemo() {
             {hasWon && "🎉 You Win!"}
             {hasLost && "😢 You Lost!"}
           </p>
-          <p className="text-lg font-semibold">
+          <p className="text-sm font-medium">
             {hasWon ? "🎊 Congratulations!" : "💀 Better luck next time!"}
           </p>
           <Button onClick={handleReset} variant="secondary">

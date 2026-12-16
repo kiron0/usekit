@@ -26,7 +26,7 @@ export function DocsChart() {
       <div className="bg-muted/40 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-size-[14px_14px] p-4 sm:p-9">
         <div className="mx-auto max-w-sm rounded-2xl border bg-card p-5 text-card-foreground shadow-sm">
           <p className="font-medium">Weekly downloads</p>
-          <p className="mt-1 text-3xl font-semibold tracking-tight">
+          <p className="mt-1 text-2xl font-semibold tracking-tight">
             {downloads.reduce((sum, n) => sum + n, 0).toLocaleString("en-US")}
           </p>
           <svg

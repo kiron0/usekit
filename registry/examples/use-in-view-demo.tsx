@@ -29,7 +29,7 @@ export default function UseViewInDemo() {
                 : "border-rose-500/20 bg-red-300/20 text-rose-600 dark:text-rose-300"
             )}
           >
-            <h2 className="mb-2 text-lg font-semibold tracking-tight">
+            <h2 className="mb-2 text-base font-semibold tracking-tight">
               Element {index + 1} {inView ? "is" : "is not"} in view
             </h2>
             <p>
@@ -47,8 +47,8 @@ export default function UseViewInDemo() {
 
 function ScreenDiv({ value }: { value: string }) {
   return (
-    <div className="flex h-screen items-center justify-center rounded-2xl bg-secondary/50 p-20 tracking-tighter">
-      <p className="text-xl">Scroll {value} to see the elements change</p>
+    <div className="flex h-screen items-center justify-center rounded-2xl bg-secondary/50 p-8 tracking-tighter">
+      <p className="text-sm">Scroll {value} to see the elements change</p>
     </div>
   )
 }

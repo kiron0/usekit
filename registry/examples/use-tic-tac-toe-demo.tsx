@@ -34,7 +34,7 @@ export default function UseTicTacToeDemo() {
   return (
     <div className="mx-auto w-full px-4 py-8 md:py-10">
       <div className="space-y-6">
-        <h1 className="text-center text-3xl font-extrabold tracking-tight">
+        <h1 className="text-center text-base font-semibold tracking-tight">
           Tic Tac Toe
         </h1>
 
@@ -97,7 +97,7 @@ export default function UseTicTacToeDemo() {
               onClick={() => makeMove(idx)}
               disabled={!!cell || gameOver || !namesLocked}
               variant="outline"
-              className="h-20 w-full text-3xl font-bold sm:h-28"
+              className="h-20 w-full text-2xl font-bold sm:h-28"
             >
               {cell}
             </Button>

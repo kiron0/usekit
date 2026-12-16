@@ -11,7 +11,7 @@ export default function UseMemoryDemo() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-lg font-semibold">Memory Usage</h1>
+      <h1 className="text-base font-semibold">Memory Usage</h1>
       {memory ? (
         <ul className="text-sm">
           <li>

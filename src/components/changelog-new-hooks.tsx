@@ -30,7 +30,7 @@ export function ChangelogNewHooks() {
 
   return (
     <div className="mt-2 w-full space-y-6">
-      <h2 className="text-lg font-semibold md:text-xl">
+      <h2 className="text-[length:1.25em] font-semibold">
         New Hooks ({newHooks.length})
       </h2>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -7,7 +7,7 @@ export default function UseTimeOfDayDemo() {
 
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-4">
-      <p className="text-lg">
+      <p className="text-sm">
         Current Time of Day:{" "}
         <span className="rounded-md bg-primary px-1.5 py-0.5 font-bold text-primary-foreground capitalize">
           {timeOfDay}

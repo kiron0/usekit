@@ -74,15 +74,13 @@ export function MobileNav() {
       >
         <nav
           aria-label="Mobile navigation"
-          className="flex flex-col gap-12 p-6"
+          className="flex flex-col gap-8 p-6"
         >
           <MenuGroup title="Menu" items={docsConfig.mainNav} close={close} />
           <MenuGroup title="Sections" items={sections.items} close={close} />
-          <div className="flex flex-col gap-8">
-            {hookGroups.map((group) => (
-              <MenuGroup key={group.title} {...group} close={close} />
-            ))}
-          </div>
+          {hookGroups.map((group) => (
+            <MenuGroup key={group.title} {...group} close={close} />
+          ))}
         </nav>
       </PopoverContent>
     </Popover>
@@ -101,9 +99,9 @@ function MenuGroup({
   const pathname = usePathname()
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-2">
       <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col">
         {items.map(({ title, href, label, disabled, external }) => {
           if (!href || disabled) return null
           return (
@@ -115,7 +113,7 @@ function MenuGroup({
               onClick={close}
               target={external ? "_blank" : undefined}
               rel={external ? "noreferrer" : undefined}
-              className="flex items-center gap-2 text-2xl font-medium wrap-anywhere"
+              className="flex items-center gap-2 py-1.5 text-base leading-6 font-medium wrap-anywhere"
             >
               {title}
               {label && (

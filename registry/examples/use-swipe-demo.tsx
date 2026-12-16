@@ -16,7 +16,7 @@ export default function UseSwipeDemo() {
   return (
     <div
       {...handlers}
-      className="mx-auto flex h-96 w-full cursor-grab items-center justify-center rounded-xl border text-lg select-none"
+      className="mx-auto flex h-64 w-full cursor-grab items-center justify-center rounded-xl border text-sm select-none"
     >
       Swipe or Drag me 👆
     </div>

@@ -39,7 +39,7 @@ export default function UseTableExportCSVDemo() {
   return (
     <div className="flex w-full flex-col space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Table Export CSV</h2>
+        <h2 className="text-base font-semibold">Table Export CSV</h2>
         <Button onClick={handleExport}>Export to CSV</Button>
       </div>
 

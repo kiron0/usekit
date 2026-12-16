@@ -45,7 +45,7 @@ export default function UseFocusTrapDemo() {
                 <X className="h-4 w-4" />
               </button>
               <div className="space-y-2">
-                <h2 className="text-xl font-bold">Focus Trap Modal</h2>
+                <h2 className="text-base font-semibold">Focus Trap Modal</h2>
                 <p className="text-sm text-muted-foreground">
                   Try tabbing around! Focus stays inside this modal.
                 </p>

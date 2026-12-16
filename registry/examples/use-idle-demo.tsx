@@ -46,10 +46,10 @@ export default function UseIdleDemo() {
           )}
         />
       </div>
-      <h2 className="text-xl font-semibold">
+      <h2 className="text-base font-semibold">
         User Status: {isIdle ? "⏸️ Idle" : "▶️ Active"}
       </h2>
-      <p className="text-lg">Timer: {timer / 1000}s</p>
+      <p className="text-sm">Timer: {timer / 1000}s</p>
       <p className="text-muted-foreground">
         Move your mouse or press any key to reset the idle timer
       </p>

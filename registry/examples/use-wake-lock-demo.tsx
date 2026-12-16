@@ -45,7 +45,7 @@ export default function UseWakeLockDemo() {
               <p className="text-xs tracking-wide text-muted-foreground uppercase">
                 Status
               </p>
-              <p className="mt-2 text-lg font-semibold">
+              <p className="mt-2 text-base font-semibold">
                 {isActive ? "Screen awake" : "Released"}
               </p>
             </div>

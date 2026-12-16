@@ -31,21 +31,21 @@ export default function UseTimeoutDemo() {
       <p>You have 1s to defuse (click) the bomb or it will explode</p>
       {hasExploded ? (
         <figure className="flex flex-col items-center gap-1">
-          <span role="img" aria-label="Explosion Emoji" className="text-5xl">
+          <span role="img" aria-label="Explosion Emoji" className="text-2xl">
             💥
           </span>
           <figcaption>You lose</figcaption>
         </figure>
       ) : hasDefused ? (
         <figure className="flex flex-col items-center gap-1">
-          <span role="img" aria-label="Explosion Emoji" className="text-5xl">
+          <span role="img" aria-label="Explosion Emoji" className="text-2xl">
             🎉
           </span>
           <figcaption>You Win</figcaption>
         </figure>
       ) : (
         <button
-          className="text-5xl"
+          className="text-2xl"
           onClick={() => setHasDefused((hasDefused) => !hasDefused)}
         >
           <span role="img" aria-label="Dynamite Emoji">
