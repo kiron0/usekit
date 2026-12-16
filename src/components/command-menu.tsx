@@ -186,7 +186,7 @@ export function CommandMenu() {
           variant="ghost"
           aria-label="Search documentation"
           aria-keyshortcuts="Meta+k Control+k /"
-          className="size-8 p-0! md:h-8 md:w-48 md:justify-start md:rounded-lg md:bg-muted md:px-2.5! md:text-[13px] md:font-normal md:text-muted-foreground md:hover:bg-muted/75 md:hover:text-foreground lg:w-40 xl:w-64 dark:md:bg-card"
+          className="size-8 p-0! md:h-8 md:w-48 md:justify-start md:rounded-lg md:bg-muted md:px-2.5! md:text-[13px] md:font-normal md:text-foreground/70 md:hover:bg-muted/75 md:hover:text-foreground lg:w-40 xl:w-64 dark:md:bg-card"
         >
           <Search />
           <span className="hidden xl:inline">Search documentation</span>
