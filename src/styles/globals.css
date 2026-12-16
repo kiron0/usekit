@@ -1,14 +1,11 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
-@import "./themes.css";
 
 @source "../";
 @source "../../content";
 @source "../../registry";
-@plugin "@tailwindcss/typography";
 
-/* next-themes stores color presets as dark-blue, dark-green, etc. */
-@custom-variant dark (&:where(.dark, .dark *, html[class^="dark-"], html[class^="dark-"] *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -101,8 +98,7 @@
     }
   }
 
-  .dark,
-  html[class^="dark-"] {
+  .dark {
     color-scheme: dark;
     --background: #0a0a0a;
     --foreground: #fafafa;
@@ -156,6 +152,66 @@
   }
   input[type="number"] {
     appearance: textfield;
+  }
+}
+
+/* Vertical scroll-fade, sized to match shadcn's Tailwind utility. */
+@property --fade-top {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-top {
+  from {
+    --fade-top: 0px;
+  }
+  to {
+    --fade-top: var(--fade-size);
+  }
+}
+
+@keyframes fade-bottom {
+  from {
+    --fade-bottom: var(--fade-size);
+  }
+  to {
+    --fade-bottom: 0px;
+  }
+}
+
+@utility scroll-fade {
+  --fade-size: min(12%, 2.5rem);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--fade-top),
+    black calc(100% - var(--fade-bottom)),
+    transparent
+  );
+  mask-repeat: no-repeat;
+
+  @supports (animation-timeline: scroll()) {
+    animation:
+      fade-top 1ms ease-in-out both,
+      fade-bottom 1ms ease-in-out both;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range:
+      0 6rem,
+      calc(100% - 6rem) 100%;
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    --fade-top: var(--fade-size);
+    --fade-bottom: var(--fade-size);
+    /* Keep the first and last links outside the static mask. */
+    padding-block: 2.5rem;
   }
 }
 

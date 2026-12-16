@@ -51,10 +51,6 @@
   @apply rounded-md border-border bg-background/50 px-1 py-px;
 }
 
-.dark [data-rehype-pretty-code-figure] [data-highlighted-chars] {
-  @apply bg-background/50;
-}
-
 [data-rehype-pretty-code-title] {
   @apply mt-2 px-4 pt-6 text-sm font-medium text-foreground;
 }

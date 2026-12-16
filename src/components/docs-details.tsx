@@ -49,9 +49,13 @@ export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
         {children}
         <DocsPager doc={doc} />
       </article>
-      <aside className="sticky top-(--header-height) no-scrollbar hidden max-h-[calc(100svh-var(--header-height))] w-72 shrink-0 space-y-8 overflow-y-auto overscroll-contain px-12 py-12 text-[0.8rem] xl:block">
-        {doc.toc && <DashboardTableOfContents toc={toc} />}
-        {doc.slug.startsWith("/docs/hooks/") && <Contribute slug={doc.slug} />}
+      <aside className="sticky top-[calc(var(--header-height)+1px)] z-30 hidden h-[90svh] w-72 shrink-0 flex-col gap-4 overflow-hidden overscroll-none pt-4 pb-8 xl:flex">
+        <div className="no-scrollbar flex min-h-0 scroll-fade flex-col gap-8 overflow-y-auto px-12 text-[0.8rem]">
+          {doc.toc && <DashboardTableOfContents toc={toc} />}
+          {doc.slug.startsWith("/docs/hooks/") && (
+            <Contribute slug={doc.slug} />
+          )}
+        </div>
       </aside>
       <ScrollToTop />
     </div>

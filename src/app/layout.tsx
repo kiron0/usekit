@@ -71,6 +71,17 @@ export default function RootLayout({ children }: RootLayoutProps) {
           fontMono.variable
         )}
       >
+        {/* Preserve the brightness of saved color presets before next-themes runs. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const preset = localStorage.getItem("theme")
+              if (preset && !["system", "light", "dark"].includes(preset)) {
+                localStorage.setItem("theme", preset.startsWith("dark-") ? "dark" : "light")
+              }
+            } catch {}`,
+          }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>

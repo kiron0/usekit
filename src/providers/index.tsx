@@ -3,7 +3,6 @@
 import { env } from "@/env"
 import { Analytics } from "@vercel/analytics/next"
 
-import { THEMES } from "@/config/colors"
 import { Toaster } from "@/components/ui/toaster"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
@@ -17,7 +16,6 @@ export default function Providers({ children }: ProvidersProps) {
   return (
     <>
       <ThemeProvider
-        themes={THEMES}
         attribute="class"
         defaultTheme="system"
         enableSystem

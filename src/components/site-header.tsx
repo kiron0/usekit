@@ -6,7 +6,7 @@ import { CommandMenu } from "@/components/command-menu"
 import { Icons } from "@/components/icons"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
-import { ThemeCustomizer, ThemeToggle } from "@/components/theme-customizer"
+import { ModeSwitcher } from "@/components/mode-switcher"
 
 export function SiteHeader() {
   return (
@@ -27,8 +27,8 @@ export function SiteHeader() {
             <Icons.gitHub className="size-4" />
           </Link>
           <span className="h-4 w-px bg-border" />
-          <ThemeToggle />
-          <ThemeCustomizer />
+          <ModeSwitcher />
+          <span className="hidden h-4 w-px bg-border sm:block" />
           <Link
             href="/docs/installation"
             className={buttonVariants({
