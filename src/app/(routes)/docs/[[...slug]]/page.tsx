@@ -14,6 +14,36 @@ type DocPageProps = PageProps<"/docs/[[...slug]]">
 
 export const dynamicParams = false
 
+function getReturns(body: string) {
+  const section =
+    /^#{3,4} Return(?:s| values?)\s*\n([\s\S]*?)(?=^#{1,4} |$(?![\s\S]))/im.exec(
+      body
+    )
+  const rows = section?.[1]
+    .split("\n")
+    .filter((line) => line.startsWith("|") && !/^\|[\s|:-]+\|$/.test(line))
+    .map((line) =>
+      line
+        .split("|")
+        .slice(1, 3)
+        .map((cell) => cell.trim().replace(/`/g, "").replace(/\\/g, ""))
+    )
+  if (!rows?.length) return undefined
+  const kind = rows[0][0].toLowerCase()
+  const data = rows.filter(([first]) => first.toLowerCase() !== kind)
+  if (!data.length) return undefined
+  if (kind === "index") return `[${data.map(([, type]) => type).join(", ")}]`
+  if (kind !== "name" && kind !== "property") return data[0][0]
+  const names = [
+    ...new Set(
+      data
+        .map(([name]) => name.replace(/\(.*\)$/, ""))
+        .filter((name) => /^[A-Za-z_$][\w$]*$/.test(name))
+    ),
+  ]
+  return names.length ? `{ ${names.join(", ")} }` : undefined
+}
+
 function getDoc(slug: string[] = []) {
   const key = slug.join("/")
   const entry = getDocs().find(({ doc }) => doc.slugAsParams === key)
@@ -66,11 +96,12 @@ export default async function DocPage({ params }: DocPageProps) {
 
   const summaries = getDocs()
     .filter(({ doc }) => doc.slugAsParams.startsWith("hooks/"))
-    .map(({ doc: { _id, title, description, slugAsParams } }) => ({
+    .map(({ doc: { _id, title, description, slugAsParams }, body }) => ({
       _id,
       title,
       description,
       slugAsParams,
+      returns: getReturns(body),
     }))
     .sort((a, b) => a.title.localeCompare(b.title))
   return <HookCatalog value={summaries}>{details}</HookCatalog>

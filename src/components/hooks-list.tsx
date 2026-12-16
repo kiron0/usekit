@@ -3,89 +3,15 @@
 import * as React from "react"
 import Link from "next/link"
 import { env } from "@/env"
-import { LayoutGrid, Search, SearchX, Sparkles, X } from "lucide-react"
+import { LayoutGrid, Search, X } from "lucide-react"
 
 import { docsConfig } from "@/config/docs"
 import { hookCategories } from "@/config/hook-categories"
-import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { CopyButton } from "@/components/copy-button"
+import { HookCard } from "@/components/hook-card"
 import { HookCatalog } from "@/components/hook-catalog"
-
-interface HookCardProps {
-  title: string
-  description?: string
-  label?: string
-  href: string
-}
-
-export function HookCard({ title, description, label, href }: HookCardProps) {
-  const slug = href.split("/").pop()
-  return (
-    <div className="group relative flex h-full flex-col gap-1.5 rounded-2xl bg-muted/40 p-4 ring-1 ring-foreground/5 transition-colors hover:bg-muted dark:ring-foreground/10">
-      <div className="flex min-w-0 items-center gap-2 pr-8">
-        <Link
-          href={href}
-          prefetch={false}
-          className="min-w-0 truncate font-mono text-sm font-medium outline-none after:absolute after:inset-0 after:rounded-2xl after:ring-ring/50 focus-visible:after:ring-[3px]"
-        >
-          {title}
-        </Link>
-        {label && (
-          <Badge variant="secondary" className="shrink-0 px-1.5 font-medium">
-            {label}
-          </Badge>
-        )}
-      </div>
-      {description && (
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-          {description}
-        </p>
-      )}
-      <CopyButton
-        value={`npx uselab@latest add ${slug}`}
-        aria-label={`Copy install command for ${title}`}
-        title="Copy install command"
-        className="absolute top-2.5 right-2.5 rounded-full text-muted-foreground transition-opacity hover:text-foreground focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
-      />
-    </div>
-  )
-}
-
-function Panel({
-  icon: Icon,
-  title,
-  count,
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"section"> & {
-  icon: React.ComponentType<{ className?: string }>
-  count: number
-}) {
-  return (
-    <section
-      className={cn(
-        "flex scroll-mt-48 flex-col gap-4 rounded-[min(var(--radius-4xl),24px)] bg-card p-5 text-card-foreground shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10",
-        className
-      )}
-      {...props}
-    >
-      <header className="flex items-center gap-3">
-        <span className="grid size-9 place-items-center rounded-full bg-muted">
-          <Icon className="size-4" />
-        </span>
-        <h2 className="text-base font-medium tracking-tight">{title}</h2>
-        <span className="ml-auto text-xs text-muted-foreground tabular-nums">
-          {count} {count === 1 ? "hook" : "hooks"}
-        </span>
-      </header>
-      {children}
-    </section>
-  )
-}
 
 const labels = new Map(
   docsConfig.sidebarNav.flatMap((section) =>
@@ -98,29 +24,72 @@ const categories = new Map<string, string>(
   )
 )
 const all = "All hooks"
+const categoryNames = [...hookCategories.map(({ name }) => name), "Other"]
+const urlChange = "hooks-catalog-url"
 
 function normalize(text: string) {
   return text.toLowerCase().replace(/[-_]+/g, "")
 }
 
+function slugify(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+}
+
+function subscribeToUrl(onChange: () => void) {
+  window.addEventListener("popstate", onChange)
+  window.addEventListener(urlChange, onChange)
+  return () => {
+    window.removeEventListener("popstate", onChange)
+    window.removeEventListener(urlChange, onChange)
+  }
+}
+
+function updateUrl({ q, category }: { q?: string; category?: string }) {
+  const url = new URL(window.location.href)
+  if (q !== undefined) {
+    if (q) url.searchParams.set("q", q)
+    else url.searchParams.delete("q")
+  }
+  if (category !== undefined) {
+    if (category !== all) url.searchParams.set("category", slugify(category))
+    else url.searchParams.delete("category")
+  }
+  if (url.href === window.location.href) return
+  window.history.replaceState(window.history.state, "", url)
+  window.dispatchEvent(new Event(urlChange))
+}
+
 export function HooksList() {
   const catalog = React.useContext(HookCatalog)
-  const [query, setQuery] = React.useState("")
-  const [category, setCategory] = React.useState(all)
+  const search = React.useSyncExternalStore(
+    subscribeToUrl,
+    () => window.location.search,
+    () => ""
+  )
+  const params = new URLSearchParams(search)
+  const query = params.get("q") ?? ""
+  const category =
+    categoryNames.find((name) => slugify(name) === params.get("category")) ??
+    all
   const start = React.useRef<HTMLDivElement>(null)
   const input = React.useRef<HTMLInputElement>(null)
+  const toolbar = React.useRef<HTMLDivElement>(null)
+
   const terms = query.trim().toLowerCase().split(/\s+/).map(normalize)
-  const matches = catalog.filter(({ title, description, slugAsParams }) => {
-    const text = normalize(
-      [
-        title,
-        description,
-        labels.get(`/docs/${slugAsParams}`),
-        categories.get(slugAsParams),
-      ].join(" ")
-    )
-    return terms.every((term) => text.includes(term))
-  })
+  const matches = catalog.filter(
+    ({ title, description, slugAsParams, returns }) => {
+      const text = normalize(
+        [
+          title,
+          description,
+          returns,
+          labels.get(`/docs/${slugAsParams}`),
+          categories.get(slugAsParams),
+        ].join(" ")
+      )
+      return terms.every((term) => text.includes(term))
+    }
+  )
   const groups = [...hookCategories, { name: "Other", icon: LayoutGrid }]
     .map(({ name, icon }) => ({
       name,
@@ -148,106 +117,102 @@ export function HooksList() {
   }
 
   function changeCategory(name: string) {
-    setCategory(name)
+    updateUrl({ category: name })
     returnToResults()
   }
 
   function changeQuery(value: string) {
-    setQuery(value)
+    updateUrl({ q: value })
     returnToResults()
   }
 
   function reset() {
-    setQuery("")
-    changeCategory(all)
+    updateUrl({ q: "", category: all })
+    returnToResults()
     input.current?.focus()
   }
 
-  function cards(items: typeof catalog) {
-    return (
-      <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map(({ title, description, slugAsParams }) => {
-          const href = `/docs/${slugAsParams}`
-          return (
-            <li key={href}>
-              <HookCard
-                href={href}
-                title={title}
-                description={description}
-                label={labels.get(href)}
-              />
-            </li>
-          )
-        })}
-      </ul>
-    )
+  function moveFocus(event: React.KeyboardEvent<HTMLDivElement>) {
+    const buttons = [
+      ...(toolbar.current?.querySelectorAll<HTMLButtonElement>("button") ?? []),
+    ]
+    const index = buttons.indexOf(event.target as HTMLButtonElement)
+    if (index < 0) return
+    const next = {
+      ArrowRight: index + 1,
+      ArrowLeft: index - 1,
+      Home: 0,
+      End: buttons.length - 1,
+    }[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    buttons[(next + buttons.length) % buttons.length]?.focus()
   }
 
   return (
-    <div
-      ref={start}
-      className="flex scroll-mt-(--header-height) flex-col gap-6"
-    >
-      <div className="sticky top-(--header-height) z-10 -mx-4 flex flex-col gap-3 border-b bg-background/95 px-4 pt-2 pb-3 backdrop-blur supports-backdrop-filter:bg-background/80 md:-mx-1 md:px-1">
-        <div className="flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              ref={input}
-              value={query}
-              onChange={(event) => changeQuery(event.target.value)}
-              placeholder="Search by name or task"
-              aria-label="Search hooks"
-              className="h-11 rounded-full pr-12 pl-10 shadow-none [&::-webkit-search-cancel-button]:hidden"
-              type="search"
-            />
-            {query && (
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-full"
-                aria-label="Clear search"
-                onClick={() => {
-                  changeQuery("")
-                  input.current?.focus()
-                }}
-              >
-                <X />
-              </Button>
-            )}
-          </div>
-          {env.NEXT_PUBLIC_NODE_ENV === "development" && (
-            <CopyButton
-              variant="outline"
-              value={JSON.stringify(
-                results.map(({ title, description }) => ({
-                  title,
-                  description,
-                })),
-                null,
-                2
-              )}
-              className="size-11 rounded-full"
-              aria-label="Copy hook titles and descriptions"
-              title="Copy hook titles and descriptions"
-            />
+    <div ref={start} className="flex scroll-mt-(--header-height) flex-col">
+      <div className="sticky top-(--header-height) z-20 -mx-4 flex h-15 items-center gap-2 border-b bg-background px-4 md:mx-0 md:px-0">
+        <div className="relative min-w-0 flex-1">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            ref={input}
+            value={query}
+            onChange={(event) => changeQuery(event.target.value)}
+            placeholder="Search by name or task"
+            aria-label="Search hooks"
+            className="h-10 pr-10 pl-9 shadow-none [&::-webkit-search-cancel-button]:hidden"
+            type="search"
+          />
+          {query && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="absolute top-1/2 right-1 -translate-y-1/2"
+              aria-label="Clear search"
+              onClick={() => {
+                changeQuery("")
+                input.current?.focus()
+              }}
+            >
+              <X />
+            </Button>
           )}
         </div>
+        {env.NEXT_PUBLIC_NODE_ENV === "development" && (
+          <CopyButton
+            variant="outline"
+            value={JSON.stringify(
+              results.map(({ title, description }) => ({
+                title,
+                description,
+              })),
+              null,
+              2
+            )}
+            className="z-auto size-10"
+            aria-label="Copy hook titles and descriptions"
+            title="Copy hook titles and descriptions"
+          />
+        )}
+      </div>
+      <div className="flex flex-col gap-3 pt-4">
         <div
-          role="group"
+          ref={toolbar}
+          role="toolbar"
           aria-label="Hook categories"
-          className="-mx-4 no-scrollbar flex gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-2rem),transparent)] px-4 md:-mx-1 md:px-1"
+          onKeyDown={moveFocus}
+          className="-mx-4 no-scrollbar flex gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-2rem),transparent)] px-4 md:mx-0 md:flex-wrap md:[mask-image:none] md:px-0"
         >
-          {options.map(({ name, icon: Icon, items }) => (
+          {options.map(({ name, items }) => (
             <Button
               key={name}
               size="sm"
-              variant={category === name ? "default" : "outline"}
+              variant={category === name ? "default" : "ghost"}
               aria-pressed={category === name}
+              tabIndex={category === name ? 0 : -1}
               onClick={() => changeCategory(name)}
-              className="rounded-full shadow-none"
+              className="h-7 rounded-full px-3 font-normal aria-pressed:font-medium aria-[pressed=false]:text-muted-foreground aria-[pressed=false]:hover:text-foreground"
             >
-              <Icon />
               {name}
               <span className="text-xs tabular-nums opacity-60">
                 {items.length}
@@ -255,76 +220,112 @@ export function HooksList() {
             </Button>
           ))}
         </div>
-        <div className="flex h-7 items-center justify-between gap-2">
-          <p
-            role="status"
-            className="text-sm text-muted-foreground tabular-nums"
-          >
-            {results.length} {results.length === 1 ? "hook" : "hooks"}
-            {category !== all && <> in {category}</>}
-            {query.trim() && <> for &ldquo;{query.trim()}&rdquo;</>}
-          </p>
-          {filtered && (
+        {filtered && (
+          <div className="flex items-center justify-between gap-2">
+            <p
+              role="status"
+              className="text-sm text-muted-foreground tabular-nums"
+            >
+              {results.length} {results.length === 1 ? "hook" : "hooks"}
+              {category !== all && <> in {category}</>}
+              {query.trim() && <> for &ldquo;{query.trim()}&rdquo;</>}
+            </p>
             <Button
-              variant="ghost"
+              variant="link"
               size="sm"
-              className="rounded-full text-muted-foreground"
+              className="h-auto px-0 text-muted-foreground"
               onClick={reset}
             >
               Reset
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-      {recent.length > 0 && (
-        <Panel
-          icon={Sparkles}
-          title="Recently added"
-          count={recent.length}
-          id="recently-added"
-        >
-          {cards(recent)}
-        </Panel>
-      )}
-      {visible.map(({ name, icon, items }) => (
-        <Panel
-          key={name}
-          icon={icon}
-          title={name}
-          count={items.length}
-          id={name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-        >
-          {cards(items)}
-        </Panel>
-      ))}
-      {!results.length && (
-        <div className="flex flex-col items-center gap-3 rounded-[min(var(--radius-4xl),24px)] bg-card px-6 py-14 text-center shadow-sm ring-1 ring-foreground/5 dark:ring-foreground/10">
-          <span className="grid size-11 place-items-center rounded-full bg-muted">
-            <SearchX className="size-5 text-muted-foreground" />
-          </span>
-          <h2 className="text-base font-medium">
-            No hooks match
-            {query.trim() && <> &ldquo;{query.trim()}&rdquo;</>}
-            {category !== all && <> in {category}</>}
-          </h2>
-          <p className="max-w-sm text-sm text-muted-foreground">
-            Try a task word like &ldquo;scroll&rdquo;, &ldquo;storage&rdquo; or
-            &ldquo;timer&rdquo;.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="rounded-full"
-            onClick={() => {
-              if (matches.length) changeCategory(all)
-              else reset()
-              input.current?.focus()
-            }}
+      <div className="flex flex-col gap-10 pt-6">
+        {recent.length > 0 && (
+          <section
+            id="recently-added"
+            aria-labelledby="recently-added-heading"
+            className="flex flex-wrap items-center gap-2"
           >
-            {matches.length ? "Search all categories" : "Clear search"}
-          </Button>
-        </div>
-      )}
+            <h2
+              id="recently-added-heading"
+              className="mr-1 text-sm font-medium"
+            >
+              New
+            </h2>
+            {recent.map(({ title, slugAsParams }) => (
+              <Link
+                key={slugAsParams}
+                href={`/docs/${slugAsParams}`}
+                prefetch={false}
+                className="rounded-full border px-2.5 py-0.5 font-mono text-xs transition-colors outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                {title}
+              </Link>
+            ))}
+          </section>
+        )}
+        {visible.map(({ name, items }) => (
+          <section
+            key={name}
+            id={slugify(name)}
+            aria-labelledby={`${slugify(name)}-heading`}
+            className="scroll-mt-48"
+          >
+            <div className="mb-4 flex items-baseline justify-between gap-4 border-b pb-2">
+              <h2
+                id={`${slugify(name)}-heading`}
+                className="text-sm font-semibold tracking-tight"
+              >
+                {name}
+              </h2>
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {items.length}
+              </span>
+            </div>
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {items.map(({ title, description, slugAsParams, returns }) => {
+                const href = `/docs/${slugAsParams}`
+                return (
+                  <li key={href} className="min-w-0">
+                    <HookCard
+                      href={href}
+                      title={title}
+                      description={description}
+                      label={labels.get(href)}
+                      returns={returns}
+                    />
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
+        {!results.length && (
+          <div className="flex flex-col items-center gap-2 py-16 text-center">
+            <h2 className="text-base font-medium">No matching hooks</h2>
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Nothing for &ldquo;{query.trim()}&rdquo;
+              {category !== all && <> in {category}</>}. Try a task word like
+              &ldquo;scroll&rdquo;, &ldquo;storage&rdquo; or
+              &ldquo;timer&rdquo;.
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-2"
+              onClick={() => {
+                if (matches.length) changeCategory(all)
+                else reset()
+                input.current?.focus()
+              }}
+            >
+              {matches.length ? "Search all categories" : "Reset filters"}
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

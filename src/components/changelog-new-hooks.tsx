@@ -3,9 +3,8 @@
 import * as React from "react"
 
 import { docsConfig } from "@/config/docs"
+import { HookCard } from "@/components/hook-card"
 import { HookCatalog } from "@/components/hook-catalog"
-
-import { HookCard } from "./hooks-list"
 
 export function ChangelogNewHooks() {
   const catalog = React.useContext(HookCatalog)

@@ -21,7 +21,7 @@ export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
     <div className="flex min-w-0 items-start pb-8">
       <article
         data-catalog={isCatalog || undefined}
-        className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[1.05rem] sm:text-[15px] md:px-0 lg:py-12 xl:data-catalog:max-w-[62rem] xl:data-catalog:px-6"
+        className="mx-auto flex w-full max-w-160 min-w-0 flex-col gap-6 px-4 py-6 text-[1.05rem] sm:text-[15px] md:px-0 lg:py-12 xl:data-catalog:max-w-[62rem] xl:data-catalog:px-6 2xl:data-catalog:max-w-[82rem]"
       >
         <header className="flex flex-col gap-2">
           <div className="flex items-start justify-between gap-2">

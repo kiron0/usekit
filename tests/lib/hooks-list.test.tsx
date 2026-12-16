@@ -34,9 +34,8 @@ it("combines category and text filters, including recovery across categories", (
   fireEvent.change(search, { target: { value: "zzzzzz" } })
   expect(screen.getByText("No matching hooks")).toBeTruthy()
   fireEvent.click(screen.getByRole("button", { name: "Clear search" }))
-  fireEvent.change(screen.getByLabelText("Category"), {
-    target: { value: "Games" },
-  })
+  fireEvent.click(screen.getByRole("button", { name: /Games/ }))
+  expect(window.location.search).toBe("?category=games")
   expect(screen.getByText("useSnakeGame")).toBeTruthy()
   expect(screen.queryByText("useCounter")).toBeNull()
 })
