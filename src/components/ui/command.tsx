@@ -41,6 +41,9 @@ function fitToViewport(panel: HTMLDivElement | null) {
   return () => viewport.removeEventListener("resize", resize)
 }
 
+const dialogFade =
+  "motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out fade-in-0 fade-out-0 data-[state=open]:duration-200 data-[state=open]:ease-out data-[state=closed]:duration-150 data-[state=closed]:ease-in"
+
 function CommandDialog({
   trigger,
   shouldFilter,
@@ -52,10 +55,18 @@ function CommandDialog({
     <Dialog.Root {...props}>
       <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/25 backdrop-blur-[3px] dark:bg-black/60" />
+        <Dialog.Overlay
+          className={cn(
+            "fixed inset-0 z-50 bg-black/25 backdrop-blur-[3px] dark:bg-black/60",
+            dialogFade
+          )}
+        />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/5 outline-none sm:top-[min(16dvh,8rem)]"
+          className={cn(
+            "fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/5 outline-none sm:top-[min(16dvh,8rem)]",
+            dialogFade
+          )}
         >
           <Dialog.Title className="sr-only">{label}</Dialog.Title>
           <Command
