@@ -1,136 +1,64 @@
-import fs from "fs"
-import path from "path"
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { u } from "unist-builder"
 import { visit } from "unist-util-visit"
 
-import { UnistNode, UnistTree } from "@/types/unist"
+import type { UnistTree } from "@/types/unist"
 
-import { Index } from "../../__registry__"
+import { registryItems } from "../../registry"
+
+const files = new Map(registryItems.map((item) => [item.name, item.files]))
 
 export function rehypeComponent() {
-  return async (tree: UnistTree) => {
-    visit(tree, (node: UnistNode) => {
-      // src prop overrides both name and fileName.
-      const { value: srcPath } =
-        (getNodeAttributeByName(node, "src") as {
-          name: string
-          value?: string
-          type?: string
-        }) || {}
+  return (tree: UnistTree) => {
+    visit(tree, (node) => {
+      if (node.name !== "ComponentSource" && node.name !== "ComponentPreview")
+        return
+      const attribute = (key: string) =>
+        node.attributes?.find((attr) => attr.name === key)?.value
+      const name = String(attribute("name"))
+      const fileName = attribute("fileName")
+      const candidates = files.get(name)
+      const src =
+        attribute("src") ??
+        (fileName
+          ? candidates?.find((file) => path.parse(file.path).name === fileName)
+              ?.path
+          : candidates?.[0]?.path)
+      if (typeof src !== "string")
+        throw new Error(`Missing registry source for ${name}`)
 
-      if (node.name === "ComponentSource") {
-        const name = getNodeAttributeByName(node, "name")?.value as string
-        const fileName = getNodeAttributeByName(node, "fileName")?.value as
-          | string
-          | undefined
-
-        if (!name && !srcPath) {
-          return null
-        }
-
-        try {
-          let src: string
-
-          if (srcPath) {
-            src = path.join(process.cwd(), srcPath)
-          } else {
-            const component = Index[name]
-            src = fileName
-              ? component.files.find((file: unknown) => {
-                  if (typeof file === "string") {
-                    return (
-                      file.endsWith(`${fileName}.tsx`) ||
-                      file.endsWith(`${fileName}.ts`)
-                    )
-                  }
-                  return false
-                }) || component.files[0]?.path
-              : component.files[0]?.path
-          }
-
-          // Read the source file.
-          const filePath = src
-          let source = fs.readFileSync(filePath, "utf8")
-
-          source = source.replaceAll("registry/hooks/", "@/hooks/")
-          source = source.replaceAll("export default", "export")
-
-          // Add code as children so that rehype can take over at build time.
-          node.children?.push(
-            u("element", {
-              tagName: "pre",
-              properties: {
-                __src__: src,
-              },
-              children: [
-                u("element", {
-                  tagName: "code",
-                  properties: {
-                    className: ["language-tsx"],
-                  },
-                  children: [
-                    {
-                      type: "text",
-                      value: source,
-                    },
-                  ],
-                }),
-              ],
-            })
-          )
-        } catch (error) {
-          console.error(error)
-        }
+      if (!src.startsWith("registry/") || src.split("/").includes("..")) {
+        throw new Error(`Invalid registry path: ${src}`)
       }
+      const source = readFileSync(
+        path.join(process.cwd(), "registry", src.slice("registry/".length)),
+        "utf8"
+      )
+        .replaceAll("registry/hooks/", "@/hooks/")
+        .replaceAll("export default", "export")
+
       if (node.name === "ComponentPreview") {
-        const name = getNodeAttributeByName(node, "name")?.value as string
-
-        if (!name) {
-          return null
-        }
-
-        try {
-          const component = Index[name]
-          const src = component.files[0]?.path
-
-          // Read the source file.
-          const filePath = src
-          let source = fs.readFileSync(filePath, "utf8")
-
-          source = source.replaceAll("registry/hooks/", "@/hooks/")
-          source = source.replaceAll("export default", "export")
-
-          // Add code as children so that rehype can take over at build time.
-          node.children?.push(
-            u("element", {
-              tagName: "pre",
-              properties: {
-                __src__: src,
-              },
-              children: [
-                u("element", {
-                  tagName: "code",
-                  properties: {
-                    className: ["language-tsx"],
-                  },
-                  children: [
-                    {
-                      type: "text",
-                      value: source,
-                    },
-                  ],
-                }),
-              ],
-            })
-          )
-        } catch (error) {
-          console.error(error)
-        }
+        node.attributes?.push({
+          type: "mdxJsxAttribute",
+          name: "codeString",
+          value: source,
+        })
       }
+
+      node.children?.push(
+        u("element", {
+          tagName: "pre",
+          properties: {},
+          children: [
+            u("element", {
+              tagName: "code",
+              properties: { className: ["language-tsx"] },
+              children: [u("text", source)],
+            }),
+          ],
+        })
+      )
     })
   }
-}
-
-function getNodeAttributeByName(node: UnistNode, name: string) {
-  return node.attributes?.find((attribute) => attribute.name === name)
 }

@@ -68,7 +68,9 @@ describe("useSpeakup", () => {
     Object.defineProperty(navigator, "mediaDevices", {
       configurable: true,
       value: {
-        getUserMedia: vi.fn().mockResolvedValue({getTracks: () => [{stop: stopTrack}]}),
+        getUserMedia: vi
+          .fn()
+          .mockResolvedValue({ getTracks: () => [{ stop: stopTrack }] }),
       },
     })
 

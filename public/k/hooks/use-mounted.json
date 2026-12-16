@@ -10,11 +10,11 @@
       "variants": {
         "ts": {
           "path": "registry/hooks/use-mounted.ts",
-          "content": "import * as React from \"react\"\n\nexport function useMounted() {\n  const [mounted, setMounted] = React.useState(false)\n\n  React.useEffect(() => {\n    setMounted(true)\n  }, [])\n\n  return mounted\n}\n"
+          "content": "import * as React from \"react\"\n\nconst subscribe = () => () => {}\n\nexport function useMounted() {\n  return React.useSyncExternalStore(\n    subscribe,\n    () => true,\n    () => false\n  )\n}\n"
         },
         "js": {
           "path": "registry/hooks/use-mounted.js",
-          "content": "import * as React from \"react\"\n\nexport function useMounted() {\n  const [mounted, setMounted] = React.useState(false)\n\n  React.useEffect(() => {\n    setMounted(true)\n  }, [])\n\n  return mounted\n}\n"
+          "content": "import * as React from \"react\"\nconst subscribe = () => () => {}\nexport function useMounted() {\n  return React.useSyncExternalStore(\n    subscribe,\n    () => true,\n    () => false\n  )\n}\n"
         }
       }
     }

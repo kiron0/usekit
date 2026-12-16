@@ -9,27 +9,18 @@ export default function UseHoverDemo() {
   const [ref, hovering] = useHover()
   const [backgroundColor, setBackgroundColor] = React.useState("")
 
-  React.useEffect(() => {
-    if (hovering) {
-      setBackgroundColor(
-        `#${Math.floor(Math.random() * 16777215).toString(16)}`
-      )
-    } else {
-      setBackgroundColor("")
-    }
-  }, [hovering])
-
   return (
     <div
       ref={ref}
+      onMouseEnter={() =>
+        setBackgroundColor(`hsl(${Math.floor(Math.random() * 360)} 65% 80%)`)
+      }
       className={cn(
         "flex size-48 items-center justify-center rounded-xl border transition-all",
-        hovering
-          ? `cursor-crosshair border-[${backgroundColor}]`
-          : "border-primary"
+        hovering ? "cursor-crosshair border-transparent" : "border-primary"
       )}
       style={{
-        backgroundColor,
+        backgroundColor: hovering ? backgroundColor : undefined,
       }}
     >
       Hovering? {hovering ? "Yes" : "No"}

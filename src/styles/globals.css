@@ -85,16 +85,6 @@
 }
 
 @layer utilities {
-  .step {
-    counter-increment: step;
-  }
-
-  .step:before {
-    @apply mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full border-4 border-background bg-muted text-center -indent-px font-mono text-base font-medium md:absolute md:h-9 md:w-9;
-    @apply md:ml-[-50px] md:mt-[-4px];
-    content: counter(step);
-  }
-
   .chunk-container {
     @apply shadow-none;
   }
@@ -119,7 +109,7 @@
   }
 
   .container-wrapper {
-    @apply mx-auto w-full max-w-[1400px] border-dashed border-border/70 dark:border-border min-[1400px]:border-x min-[1800px]:max-w-screen-2xl;
+    @apply mx-auto w-full max-w-[1400px] border-dashed border-border/70 min-[1400px]:border-x min-[1800px]:max-w-screen-2xl dark:border-border;
   }
 
   .container {
@@ -155,7 +145,7 @@
 }
 
 #nprogress .spinner-icon {
-  @apply !border-l-primary !border-t-primary;
+  @apply !border-t-primary !border-l-primary;
 }
 
 #nprogress .peg {

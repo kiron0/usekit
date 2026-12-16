@@ -5,8 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { useInfiniteScroll } from "../../registry/hooks/use-infinite-scroll"
 
 let intersectionCallback:
-  | ((entries: IntersectionObserverEntry[]) => void)
-  | undefined
+  ((entries: IntersectionObserverEntry[]) => void) | undefined
 const observe = vi.fn()
 const disconnect = vi.fn()
 
@@ -65,7 +64,10 @@ describe("useInfiniteScroll", () => {
 
     act(() => {
       intersectionCallback?.([
-        { isIntersecting: true, target: trigger } as unknown as IntersectionObserverEntry,
+        {
+          isIntersecting: true,
+          target: trigger,
+        } as unknown as IntersectionObserverEntry,
       ])
     })
 
@@ -80,7 +82,10 @@ describe("useInfiniteScroll", () => {
     )
     act(() => {
       intersectionCallback?.([
-        { isIntersecting: true, target: trigger } as unknown as IntersectionObserverEntry,
+        {
+          isIntersecting: true,
+          target: trigger,
+        } as unknown as IntersectionObserverEntry,
       ])
     })
 

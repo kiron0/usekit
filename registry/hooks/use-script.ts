@@ -7,14 +7,26 @@ interface Options {
   customAttributes?: Record<string, string>
 }
 
+function readStatus(src: string): ScriptStatus {
+  if (typeof document === "undefined") return "loading"
+  const script = Array.from(document.scripts).find(
+    (item) => item.getAttribute("src") === src
+  )
+  const status = script?.getAttribute("data-status")
+  if (status === "ready" || status === "error" || status === "loading")
+    return status
+  return script ? "unknown" : "loading"
+}
+
 export function useScript(src: string, options?: Options): ScriptStatus {
-  const [status, setStatus] = React.useState<ScriptStatus>(() => {
-    if (typeof document === "undefined") {
-      return "loading"
-    }
-    const existingScript = document.querySelector(`script[src="${src}"]`)
-    return existingScript ? "unknown" : "loading"
-  })
+  const [status, setStatus] = React.useState<ScriptStatus>(() =>
+    readStatus(src)
+  )
+  const [previousSrc, setPreviousSrc] = React.useState(src)
+  if (src !== previousSrc) {
+    setPreviousSrc(src)
+    setStatus(readStatus(src))
+  }
 
   const optionsRef = React.useRef(options)
   React.useEffect(() => {
@@ -22,77 +34,37 @@ export function useScript(src: string, options?: Options): ScriptStatus {
   }, [options])
 
   React.useEffect(() => {
-    let script: HTMLScriptElement | null = document.querySelector(
-      `script[src="${src}"]`
+    const existing = Array.from(document.scripts).find(
+      (item) => item.getAttribute("src") === src
     )
-    const domStatus = script?.getAttribute("data-status")
-
-    if (domStatus) {
-      setStatus(domStatus as ScriptStatus)
-      return
+    const script = existing ?? document.createElement("script")
+    const handleLoad = () => {
+      script.dataset.status = "ready"
+      setStatus("ready")
     }
+    const handleError = () => {
+      script.dataset.status = "error"
+      setStatus("error")
+    }
+    script.addEventListener("load", handleLoad)
+    script.addEventListener("error", handleError)
 
-    let removeEventListeners: () => void = () => {}
-
-    if (script) {
-      const handleScriptLoad = () => {
-        script?.setAttribute("data-status", "ready")
-        setStatus("ready")
-        removeEventListeners()
-      }
-
-      const handleScriptError = () => {
-        script?.setAttribute("data-status", "error")
-        setStatus("error")
-        removeEventListeners()
-      }
-
-      removeEventListeners = () => {
-        script?.removeEventListener("load", handleScriptLoad)
-        script?.removeEventListener("error", handleScriptError)
-      }
-
-      script.addEventListener("load", handleScriptLoad)
-      script.addEventListener("error", handleScriptError)
-    } else {
-      script = document.createElement("script")
+    if (!existing) {
       script.src = src
       script.async = true
-      script.setAttribute("data-status", "loading")
-
-      const customAttributes = optionsRef.current?.customAttributes ?? {}
-      for (const [key, value] of Object.entries(customAttributes)) {
+      script.dataset.status = "loading"
+      for (const [key, value] of Object.entries(
+        optionsRef.current?.customAttributes ?? {}
+      )) {
         script.setAttribute(key, value)
       }
-
       document.body.appendChild(script)
-
-      const handleScriptLoad = () => {
-        script?.setAttribute("data-status", "ready")
-        setStatus("ready")
-        removeEventListeners()
-      }
-
-      const handleScriptError = () => {
-        script?.setAttribute("data-status", "error")
-        setStatus("error")
-        removeEventListeners()
-      }
-
-      removeEventListeners = () => {
-        script?.removeEventListener("load", handleScriptLoad)
-        script?.removeEventListener("error", handleScriptError)
-      }
-
-      script.addEventListener("load", handleScriptLoad)
-      script.addEventListener("error", handleScriptError)
     }
 
     return () => {
-      removeEventListeners()
-      if (script && optionsRef.current?.removeOnUnmount) {
-        script.remove()
-      }
+      script.removeEventListener("load", handleLoad)
+      script.removeEventListener("error", handleError)
+      if (!existing && optionsRef.current?.removeOnUnmount) script.remove()
     }
   }, [src])
 

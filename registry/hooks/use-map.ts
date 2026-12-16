@@ -35,11 +35,6 @@ class ReactiveMap<K, V> extends Map<K, V> {
 export function useMap<K, V>(initialState?: Iterable<[K, V]>): Map<K, V> {
   const [, reRender] = React.useReducer((x) => x + 1, 0)
 
-  const mapRef = React.useRef<ReactiveMap<K, V> | null>(null)
-
-  if (!mapRef.current) {
-    mapRef.current = new ReactiveMap(reRender, initialState || [])
-  }
-
-  return mapRef.current
+  const [map] = React.useState(() => new ReactiveMap(reRender, initialState))
+  return map
 }

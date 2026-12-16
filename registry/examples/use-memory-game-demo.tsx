@@ -22,9 +22,6 @@ export default function UseMemoryGameDemo() {
     isGameComplete,
     matches,
   } = useMemoryGame(symbols)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const handleSymbolsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value)
@@ -44,12 +41,7 @@ export default function UseMemoryGameDemo() {
     resetGame()
   }
 
-  React.useEffect(() => {
-    if (isGameComplete) {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 2000)
-    }
-  }, [isGameComplete])
+  useConfetti(isGameComplete, 200)
 
   return (
     <div className="flex w-full flex-col items-center gap-6">

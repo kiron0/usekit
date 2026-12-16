@@ -59,9 +59,6 @@ export default function UseNumberGameDemo() {
     DEFAULT_VALUE.revealTarget
   )
   const [toggleHistory, setToggleHistory] = React.useState(false)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const guessSchema = createGuessSchema(value[0], value[1])
 
@@ -102,12 +99,7 @@ export default function UseNumberGameDemo() {
     form.reset()
   }
 
-  React.useEffect(() => {
-    if (hasWon) {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 3000)
-    }
-  }, [hasWon])
+  useConfetti(hasWon, 200)
 
   return (
     <div className="flex w-full flex-col items-center justify-center gap-6">
@@ -206,7 +198,7 @@ export default function UseNumberGameDemo() {
               />
               <label
                 htmlFor="reveal-target"
-                className="cursor-pointer select-none text-sm font-medium"
+                className="cursor-pointer text-sm font-medium select-none"
               >
                 Reveal Target
               </label>

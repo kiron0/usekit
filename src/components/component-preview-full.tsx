@@ -21,11 +21,9 @@ export function ComponentPreviewFull({
   open,
   setOpen,
 }: ComponentPreviewFullProps) {
-
   const title = name
     .replace(/-/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase())
-
 
   React.useEffect(() => {
     if (!open) {

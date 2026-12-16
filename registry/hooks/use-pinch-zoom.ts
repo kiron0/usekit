@@ -15,7 +15,7 @@ export const usePinchZoom = ({
     (typeof window !== "undefined" && "ontouchstart" in window) ||
     (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0)
 
-  const [isSupported, setIsSupported] = React.useState(isTouchSupported)
+  const isSupported = isTouchSupported
   const initialDistance = React.useRef<number | null>(null)
   const lastScale = React.useRef(1)
   const [scale, setScale] = React.useState(1)
@@ -52,10 +52,6 @@ export const usePinchZoom = ({
     lastScale.current = scale
     initialDistance.current = null
   }, [scale])
-
-  React.useEffect(() => {
-    setIsSupported(isTouchSupported)
-  }, [isTouchSupported])
 
   if (!isTouchSupported) {
     return {

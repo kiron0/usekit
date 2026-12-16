@@ -1,4 +1,6 @@
+import typography from "@tailwindcss/typography"
 import type { Config } from "tailwindcss"
+import animate from "tailwindcss-animate"
 import defaultTheme from "tailwindcss/defaultTheme"
 
 export default {
@@ -101,5 +103,5 @@ export default {
     },
   },
 
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [animate, typography],
 } satisfies Config

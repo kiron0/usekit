@@ -39,6 +39,23 @@ describe("useScript", () => {
     expect(script.getAttribute("data-status")).toBe("ready")
   })
 
+  it("updates subscribers to an existing script and resets on a new URL", () => {
+    const src = "https://example.com/shared.js"
+    const first = renderHook(() => useScript(src))
+    const second = renderHook(({ url }) => useScript(url), {
+      initialProps: { url: src },
+    })
+    act(() => {
+      document
+        .querySelector(`script[src="${src}"]`)
+        ?.dispatchEvent(new Event("load"))
+    })
+    expect(first.result.current).toBe("ready")
+    expect(second.result.current).toBe("ready")
+    second.rerender({ url: "https://example.com/other.js" })
+    expect(second.result.current).toBe("loading")
+  })
+
   it("removes the injected script on unmount when configured", () => {
     const { unmount } = renderHook(() =>
       useScript("https://example.com/remove-me.js", {

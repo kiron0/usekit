@@ -6,8 +6,7 @@ import { useIntersectionObserver } from "../../registry/hooks/use-intersection-o
 const observe = vi.fn()
 const disconnect = vi.fn()
 let observerCallback:
-  | ((entries: IntersectionObserverEntry[]) => void)
-  | undefined
+  ((entries: IntersectionObserverEntry[]) => void) | undefined
 
 class MockIntersectionObserver {
   constructor(callback: (entries: IntersectionObserverEntry[]) => void) {

@@ -10,11 +10,11 @@
       "variants": {
         "ts": {
           "path": "registry/hooks/use-unmount.ts",
-          "content": "import * as React from \"react\"\n\nexport function useUnmount(func: () => void) {\n  const funcRef = React.useRef(func)\n\n  funcRef.current = func\n\n  React.useEffect(\n    () => () => {\n      funcRef.current()\n    },\n    []\n  )\n}\n"
+          "content": "import * as React from \"react\"\n\nexport function useUnmount(func: () => void) {\n  const funcRef = React.useRef(func)\n\n  React.useLayoutEffect(() => {\n    funcRef.current = func\n  }, [func])\n\n  React.useEffect(\n    () => () => {\n      funcRef.current()\n    },\n    []\n  )\n}\n"
         },
         "js": {
           "path": "registry/hooks/use-unmount.js",
-          "content": "import * as React from \"react\"\n\nexport function useUnmount(func) {\n  const funcRef = React.useRef(func)\n\n  funcRef.current = func\n\n  React.useEffect(\n    () => () => {\n      funcRef.current()\n    },\n    []\n  )\n}\n"
+          "content": "import * as React from \"react\"\nexport function useUnmount(func) {\n  const funcRef = React.useRef(func)\n  React.useLayoutEffect(() => {\n    funcRef.current = func\n  }, [func])\n  React.useEffect(\n    () => () => {\n      funcRef.current()\n    },\n    []\n  )\n}\n"
         }
       }
     }

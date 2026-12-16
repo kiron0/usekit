@@ -34,14 +34,15 @@ export const useVoiceToText = ({
 
   const startListening = React.useCallback(() => {
     const browser = window as SpeechWindow
-    const Recognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition
+    const Recognition =
+      browser.SpeechRecognition ?? browser.webkitSpeechRecognition
     if (!Recognition || recognitionRef.current) return
 
     const recognition = new Recognition()
     recognition.lang = lang
     recognition.onresult = ({ results }) => {
       const text = results[0][0].transcript
-      setTranscript((prev) => prev ? `${prev} ${text}` : text)
+      setTranscript((prev) => (prev ? `${prev} ${text}` : text))
     }
     recognition.onerror = ({ error }) => {
       recognitionRef.current = null
@@ -71,11 +72,14 @@ export const useVoiceToText = ({
     setIsListening(false)
   }, [])
 
-  React.useEffect(() => () => {
-    const recognition = recognitionRef.current
-    recognitionRef.current = null
-    recognition?.abort()
-  }, [])
+  React.useEffect(
+    () => () => {
+      const recognition = recognitionRef.current
+      recognitionRef.current = null
+      recognition?.abort()
+    },
+    []
+  )
 
   const reset = React.useCallback(() => setTranscript(""), [])
 
@@ -94,7 +98,8 @@ export const useVoiceToText = ({
       stream.getTracks().forEach((track) => track.stop())
       setStatus({ isSupported: true })
     } catch (error) {
-      const denied = error instanceof DOMException && error.name === "NotAllowedError"
+      const denied =
+        error instanceof DOMException && error.name === "NotAllowedError"
       setStatus({ isSupported: false, error: denied ? "permission" : "device" })
     }
   }, [])
@@ -173,7 +178,9 @@ export const useTextToVoice = ({
   }, [synth])
 
   const createUtterance = React.useCallback(
-    function createUtterance(chunkText: string): SpeechSynthesisUtterance | null {
+    function createUtterance(
+      chunkText: string
+    ): SpeechSynthesisUtterance | null {
       if (!synth) return null
 
       const utterance = new SpeechSynthesisUtterance(chunkText)

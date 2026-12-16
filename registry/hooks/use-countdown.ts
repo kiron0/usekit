@@ -63,6 +63,7 @@ export function useCountdown(
     const calculateRemaining = () => remainingFromClock()
     let live = calculateRemaining()
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the wall clock immediately when the deadline changes, before the next tick.
     setRemaining(live)
 
     if (live <= 0) {

@@ -1,11 +1,11 @@
 import * as React from "react"
 
+const subscribe = () => () => {}
+
 export function useIsClient() {
-  const [isClient, setIsClient] = React.useState(false)
-
-  React.useEffect(() => {
-    setIsClient(true)
-  }, [])
-
-  return isClient
+  return React.useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
 }

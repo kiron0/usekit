@@ -100,7 +100,7 @@ The `DocsNav` component automatically sorts entries that begin with “use”, s
 1. `npm run test` – confirm the new direct hook test passes with the full suite.
 2. `npm run lint` – run ESLint across the repo.
 3. `npm run typecheck` – validate source-level TypeScript types.
-4. `npm run build:registry` – runs `scripts/build-registry.mts` (via `tsx` per `package.json`) and formats the generated files so the registry CLI stays in sync.
+4. `bun run build:registry` – runs `scripts/build-registry.mts` (via `tsx` per `package.json`) and formats the generated files so the registry CLI stays in sync.
 5. `npm run build` – confirm the docs app still builds cleanly.
 6. `npm run dev` – open `http://localhost:3000/docs/hooks/<slug>` and verify:
    - Demo renders via `<ComponentPreview>`.

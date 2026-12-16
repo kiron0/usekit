@@ -8,23 +8,23 @@ interface DeviceInfo {
 }
 
 export function useDeviceDetect(): DeviceInfo {
-  const [deviceInfo, setDeviceInfo] = React.useState<DeviceInfo>({
-    isMobile: false,
-    isTablet: false,
-    isDesktop: false,
-    userAgent: "",
-  })
+  const ua = React.useSyncExternalStore(
+    () => () => {},
+    () => navigator.userAgent,
+    () => ""
+  )
+  if (!ua)
+    return {
+      isMobile: false,
+      isTablet: false,
+      isDesktop: false,
+      userAgent: "",
+    }
+  const isMobile =
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
+  const isTablet =
+    /(ipad|tablet|(android(?!.*mobile))|kindle|playbook|silk)/i.test(ua)
+  const isDesktop = !isMobile && !isTablet
 
-  React.useEffect(() => {
-    const ua = navigator.userAgent
-    const isMobile =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
-    const isTablet =
-      /(ipad|tablet|(android(?!.*mobile))|kindle|playbook|silk)/i.test(ua)
-    const isDesktop = !isMobile && !isTablet
-
-    setDeviceInfo({ isMobile, isTablet, isDesktop, userAgent: ua })
-  }, [])
-
-  return deviceInfo
+  return { isMobile, isTablet, isDesktop, userAgent: ua }
 }

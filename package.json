@@ -15,7 +15,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build:registry": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/build-registry.mts && prettier --write --cache .",
+    "build:registry": "node --import tsx ./scripts/build-registry.mts && prettier --write __registry__/index.tsx public/k",
     "format": "prettier --write --cache .",
     "pull": "git pull origin dev",
     "push": "git add . && git commit -m 'update' && git push",

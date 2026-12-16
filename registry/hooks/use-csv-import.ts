@@ -15,37 +15,26 @@ export function useCsvImport<T extends object>(
   file: File | null,
   options: CsvImportOptions = {}
 ) {
-  const [result, setResult] = React.useState<CsvImportResult<T>>({
-    headers: [],
-    rows: [],
-    errors: new Map(),
-  })
-  const [loading, setLoading] = React.useState(false)
+  const { delimiter = ",", skipEmptyLines = true } = options
+  const [result, setResult] = React.useState<{
+    file: File
+    delimiter: string
+    skipEmptyLines: boolean
+    data: CsvImportResult<T>
+  } | null>(null)
 
   React.useEffect(() => {
-    if (!file) {
-      setResult({ headers: [], rows: [], errors: new Map() })
-      return
-    }
+    if (!file) return
+    let cancelled = false
 
     const parseCSV = async () => {
-      setLoading(true)
       const errors = new Map<number, string>()
       let headers: string[] = []
       const rows: T[] = []
 
       try {
         const text = await file.text()
-        const delimiter = options.delimiter ?? ","
         const lines = text.split(/\r?\n/)
-        const skipEmpty = options.skipEmptyLines ?? true
-
-        if (lines.length === 0) {
-          setResult({ headers: [], rows: [], errors })
-          setLoading(false)
-          return
-        }
-
         headers = lines[0]
           .replace(/^\uFEFF/, "")
           .split(delimiter)
@@ -53,7 +42,7 @@ export function useCsvImport<T extends object>(
 
         for (let i = 1; i < lines.length; i++) {
           const line = lines[i].trim()
-          if (skipEmpty && !line) continue
+          if (skipEmptyLines && !line) continue
 
           try {
             const values = line
@@ -86,12 +75,33 @@ export function useCsvImport<T extends object>(
         )
       }
 
-      setResult({ headers, rows, errors })
-      setLoading(false)
+      if (!cancelled)
+        setResult({
+          file,
+          delimiter,
+          skipEmptyLines,
+          data: { headers, rows, errors },
+        })
     }
 
-    parseCSV()
-  }, [file, options.delimiter, options.skipEmptyLines])
+    void parseCSV()
+    return () => {
+      cancelled = true
+    }
+  }, [file, delimiter, skipEmptyLines])
 
-  return { ...result, loading }
+  if (
+    result &&
+    result.file === file &&
+    result.delimiter === delimiter &&
+    result.skipEmptyLines === skipEmptyLines
+  ) {
+    return { ...result.data, loading: false }
+  }
+  return {
+    headers: [] as string[],
+    rows: [] as T[],
+    errors: new Map<number, string>(),
+    loading: !!file,
+  }
 }

@@ -20,7 +20,6 @@ interface Return<T extends HTMLElement> {
 export function useMousePosition<T extends HTMLElement>(): Return<T> {
   const isMobile = useIsMobile()
 
-
   const [state, setState] = React.useState<Position>({
     x: 0,
     y: 0,

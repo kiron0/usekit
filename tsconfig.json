@@ -21,8 +21,7 @@
     "types": ["node", "react", "react-dom", "web-bluetooth"],
     "paths": {
       "registry/*": ["./registry/*"],
-      "@/*": ["./src/*"],
-      "@/contentlayer/generated": ["./.contentlayer/generated"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [

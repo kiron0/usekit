@@ -19,8 +19,8 @@ import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { ChangingScrambleText } from "@/components/changing-scramble-text"
-import { Icons } from "@/components/icons"
 import { DocGridPattern } from "@/components/doc-grid-pattern"
+import { Icons } from "@/components/icons"
 
 export const metadata: Metadata = {
   title: siteConfig.slogan,
@@ -177,13 +177,13 @@ export default function Home() {
         <div className="container grid gap-10 py-12 sm:py-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-14 lg:py-24">
           <div className="space-y-8">
             <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-border/60 bg-background/85 px-3 py-2 shadow-sm backdrop-blur sm:w-fit sm:rounded-full sm:px-4">
-              <span className="hidden rounded-full bg-foreground px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-background sm:flex">
+              <span className="hidden rounded-full bg-foreground px-3 py-1 text-[10px] font-semibold tracking-[0.24em] text-background uppercase sm:flex">
                 Live registry
               </span>
               <span className="text-sm text-muted-foreground">
                 Spotlighting
               </span>
-              <ChangingScrambleText className="h-5 max-w-full break-all text-sm font-semibold sm:break-normal md:h-5 md:text-sm" />
+              <ChangingScrambleText className="h-5 max-w-full text-sm font-semibold break-all sm:break-normal md:h-5 md:text-sm" />
             </div>
 
             <div className="space-y-5">
@@ -252,13 +252,13 @@ export default function Home() {
           </div>
 
           <div className="relative max-w-full">
-            <div className="absolute -left-8 top-10 hidden h-32 w-32 rounded-full bg-amber-400/20 blur-3xl dark:bg-amber-300/10 sm:block" />
-            <div className="absolute -right-6 bottom-6 hidden h-36 w-36 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-300/10 sm:block" />
+            <div className="absolute top-10 -left-8 hidden h-32 w-32 rounded-full bg-amber-400/20 blur-3xl sm:block dark:bg-amber-300/10" />
+            <div className="absolute -right-6 bottom-6 hidden h-36 w-36 rounded-full bg-sky-400/20 blur-3xl sm:block dark:bg-sky-300/10" />
 
             <div className="relative overflow-hidden rounded-[1.75rem] border border-border/60 bg-background/85 p-5 shadow-2xl shadow-foreground/5 backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-muted-foreground">
+                  <p className="text-xs font-semibold tracking-[0.26em] text-muted-foreground uppercase">
                     Faster path to shipped code
                   </p>
                   <h2 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
@@ -271,11 +271,11 @@ export default function Home() {
               </div>
 
               <div className="mt-6 rounded-[1.5rem] border p-4 text-zinc-50 shadow-sm shadow-foreground/5 sm:p-5">
-                <div className="mb-4 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="mb-4 flex items-center gap-2 text-xs tracking-[0.2em] text-muted-foreground uppercase">
                   <Sparkles className="size-3.5" />
                   Registry install
                 </div>
-                <code className="block overflow-x-auto break-all font-mono text-xs leading-7 text-foreground sm:text-[15px]">
+                <code className="block overflow-x-auto font-mono text-xs leading-7 break-all text-foreground sm:text-[15px]">
                   npx uselab@latest add use-network-status
                 </code>
                 <p className="mt-4 text-sm leading-6 text-foreground">
@@ -337,7 +337,7 @@ export default function Home() {
       <section className="border-grid border-b border-border/60">
         <div className="container py-12 sm:py-14">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-muted-foreground">
+            <p className="text-xs font-semibold tracking-[0.26em] text-muted-foreground uppercase">
               Why teams use it
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
@@ -374,7 +374,7 @@ export default function Home() {
         <div className="container py-12 sm:py-14 lg:py-16">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-muted-foreground">
+              <p className="text-xs font-semibold tracking-[0.26em] text-muted-foreground uppercase">
                 Featured hooks
               </p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
@@ -398,7 +398,7 @@ export default function Home() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                    <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
                       {hook.category}
                     </p>
                     <h3 className="mt-3 text-xl font-semibold tracking-tight">
@@ -432,7 +432,7 @@ export default function Home() {
         <div className="container py-12 sm:py-14 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-muted-foreground">
+              <p className="text-xs font-semibold tracking-[0.26em] text-muted-foreground uppercase">
                 Workflow
               </p>
               <h2 className="text-2xl font-semibold tracking-tight sm:text-4xl">
@@ -459,7 +459,7 @@ export default function Home() {
                         <Icon className="size-5" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+                        <p className="text-xs font-semibold tracking-[0.24em] text-muted-foreground uppercase">
                           Step {index + 1}
                         </p>
                         <h3 className="mt-2 text-xl font-semibold tracking-tight">
@@ -479,7 +479,7 @@ export default function Home() {
           <div className="mt-10 overflow-hidden rounded-[2rem] border border-border/60 bg-background px-5 py-7 text-foreground shadow-2xl shadow-foreground/10 sm:px-8 sm:py-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-foreground/60">
+                <p className="text-xs font-semibold tracking-[0.26em] text-foreground/60 uppercase">
                   Ready when you are
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">

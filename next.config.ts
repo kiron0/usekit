@@ -1,6 +1,7 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["rehype-pretty-code", "shiki"],
   async redirects() {
     return [
       {

@@ -1,9 +1,7 @@
-"use client"
-
 import Link from "next/link"
-import { useMDXComponent } from "next-contentlayer2/hooks"
 
 import type { NpmCommands } from "@/types/unist"
+import { compileDoc } from "@/lib/mdx"
 import { cn } from "@/lib/utils"
 import {
   Accordion,
@@ -24,10 +22,6 @@ import { ComponentSource } from "@/components/component-source"
 import { CopyButton } from "@/components/copy-button"
 import { Development } from "@/components/development"
 import { HooksList } from "@/components/hooks-list"
-
-interface MdxProps {
-  code: string
-}
 
 const components = {
   Accordion,
@@ -135,10 +129,9 @@ const components = {
   }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={cn("select-none rounded-xl border", className)}
+      className={cn("rounded-xl border select-none", className)}
       alt={alt}
       draggable={false}
-      onContextMenu={(e) => e.preventDefault()}
       {...props}
     />
   ),
@@ -218,7 +211,7 @@ const components = {
         {__rawstring__ && (
           <CopyButton
             value={__rawstring__}
-            className="absolute right-4 top-4"
+            className="absolute top-4 right-4"
           />
         )}
       </>
@@ -246,7 +239,7 @@ const components = {
   ),
   Steps: ({ ...props }) => (
     <div
-      className="[&>h3]:step steps mb-12 ml-4 border-l pl-8 [counter-reset:step]"
+      className="steps mb-12 ml-4 border-l pl-8 [counter-reset:step]"
       {...props}
     />
   ),
@@ -271,7 +264,7 @@ const components = {
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none",
+        "relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pt-2 pb-3 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none",
         className
       )}
       {...props}
@@ -306,15 +299,11 @@ const components = {
   ),
 }
 
-const mdxGlobals = {}
-
-export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code, mdxGlobals)
-
+export async function Mdx({ source }: { source: string }) {
+  const Content = await compileDoc(source)
   return (
     <div className="mdx">
-      {/* eslint-disable-next-line react-hooks/static-components -- Contentlayer compiles a memoized component from each MDX document. */}
-      <Component components={components} />
+      <Content components={components} />
     </div>
   )
 }

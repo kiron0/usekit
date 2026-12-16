@@ -11,9 +11,6 @@ import { useTicTacToe } from "registry/hooks/use-tic-tac-toe"
 export default function UseTicTacToeDemo() {
   const [playerNames, setPlayerNames] = React.useState({ X: "", O: "" })
   const [namesLocked, setNamesLocked] = React.useState(false)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const {
     board,
@@ -32,12 +29,7 @@ export default function UseTicTacToeDemo() {
     return `🕹️ ${resolvedNames[currentPlayer]}'s turn`
   }
 
-  React.useEffect(() => {
-    if (gameOver && winner) {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 2000)
-    }
-  }, [gameOver, winner])
+  useConfetti(gameOver && !!winner, 200)
 
   return (
     <div className="mx-auto w-full px-4 py-8 md:py-10">

@@ -7,9 +7,12 @@ import { hooks } from "../../registry/hooks"
 import registryItemSchema from "../../registry/schema"
 
 const rootDir = process.cwd()
-const importedHookModules = import.meta.glob<Record<string, unknown>>("../../registry/hooks/*.ts", {
-  eager: true,
-})
+const importedHookModules = import.meta.glob<Record<string, unknown>>(
+  "../../registry/hooks/*.ts",
+  {
+    eager: true,
+  }
+)
 const hookFiles = fs
   .readdirSync(path.join(rootDir, "registry/hooks"))
   .filter((file) => file.endsWith(".ts") || file.endsWith(".tsx"))
@@ -53,6 +56,28 @@ describe("registry hook catalog", () => {
           path.join(rootDir, "content/docs/hooks", `${item.name}.mdx`)
         )
       ).toBe(true)
+    }
+  })
+
+  it("keeps the downloadable variants in sync with registered hooks", () => {
+    for (const item of hooks) {
+      const download = JSON.parse(
+        fs.readFileSync(
+          path.join(rootDir, "public/k/hooks", `${item.name}.json`),
+          "utf8"
+        )
+      )
+      expect(download.name).toBe(item.name)
+      expect(download.files).toHaveLength(item.files?.length ?? 0)
+      for (const [index, file] of (item.files ?? []).entries()) {
+        const { ts, js } = download.files[index].variants
+        expect(ts.path).toBe(file.path)
+        expect(ts.content, item.name).toBe(
+          fs.readFileSync(path.join(rootDir, file.path), "utf8")
+        )
+        expect(js.path).toBe(file.path.replace(/\.ts(x?)$/, ".js$1"))
+        expect(js.content.trim().length).toBeGreaterThan(0)
+      }
     }
   })
 

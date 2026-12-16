@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link, { LinkProps } from "next/link"
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden"
+import { VisuallyHidden } from "radix-ui"
 
 import { docsConfig } from "@/config/docs"
 import { cn } from "@/lib/utils"
@@ -39,7 +39,7 @@ export function MobileNav() {
       <DrawerTrigger asChild>
         <Button
           variant="ghost"
-          className="-ml-2 mr-2 size-8 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
+          className="mr-2 -ml-2 size-8 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -62,12 +62,12 @@ export function MobileNav() {
         className="max-h-[60svh] p-0"
         onOpenAutoFocus={handleOpenAutoFocus}
       >
-        <VisuallyHidden>
+        <VisuallyHidden.Root>
           <DrawerTitle>Mobile navigation</DrawerTitle>
           <DrawerDescription>
             Browse docs, hooks, and resources
           </DrawerDescription>
-        </VisuallyHidden>
+        </VisuallyHidden.Root>
         <div className="overflow-auto p-6">
           <div className="flex flex-col gap-y-3">
             {docsConfig.mainNav.map(

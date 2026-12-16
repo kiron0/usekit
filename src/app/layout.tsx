@@ -2,61 +2,56 @@ import type { Metadata, Viewport } from "next"
 import Providers from "@/providers"
 
 import { META_THEME_COLORS, siteConfig } from "@/config/site"
-import { getBaseURL } from "@/lib/baseUrl"
 import { fontMono, fontSans } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 
 import "@/styles/globals.css"
 import "@/styles/themes.css"
 
-export async function generateMetadata(): Promise<Metadata> {
-  const BASE_URL = await getBaseURL()
-
-  return {
-    title: {
-      default: `${siteConfig.name} - ${siteConfig.slogan}`,
-      template: `%s - ${siteConfig.name}`,
+export const metadata: Metadata = {
+  title: {
+    default: `${siteConfig.name} - ${siteConfig.slogan}`,
+    template: `%s - ${siteConfig.name}`,
+  },
+  metadataBase: new URL(siteConfig.url),
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: [
+    {
+      name: siteConfig.author.name,
+      url: siteConfig.links.portfolio,
     },
-    metadataBase: new URL(BASE_URL),
+  ],
+  creator: siteConfig.author.name,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteConfig.url,
+    title: siteConfig.name,
     description: siteConfig.description,
-    keywords: siteConfig.keywords,
-    authors: [
+    siteName: siteConfig.name,
+    images: [
       {
-        name: siteConfig.author.name,
-        url: siteConfig.links.portfolio,
+        url: new URL("/og.png", siteConfig.url),
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
       },
     ],
-    creator: siteConfig.author.name,
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      url: BASE_URL,
-      title: siteConfig.name,
-      description: siteConfig.description,
-      siteName: siteConfig.name,
-      images: [
-        {
-          url: new URL("/og.png", BASE_URL),
-          width: 1200,
-          height: 630,
-          alt: siteConfig.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: siteConfig.name,
-      description: siteConfig.description,
-      images: [new URL("/og.png", BASE_URL)],
-      creator: siteConfig.links.twitter,
-    },
-    manifest: "/manifest.webmanifest",
-    icons: {
-      icon: "/favicon.ico",
-      shortcut: "/favicon-16x16.png",
-      apple: "/apple-touch-icon.png",
-    },
-  }
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [new URL("/og.png", siteConfig.url)],
+    creator: siteConfig.links.twitter,
+  },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon-16x16.png",
+    apple: "/apple-touch-icon.png",
+  },
 }
 
 export const viewport: Viewport = {

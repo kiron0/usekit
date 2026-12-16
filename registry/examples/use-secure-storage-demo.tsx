@@ -47,14 +47,14 @@ export default function UseSecureStorageDemo() {
     encryptionKey,
   })
 
-  const [rawStorage, setRawStorage] = React.useState("")
-
-  React.useEffect(() => {
-    const storage =
-      storageType === "localStorage" ? localStorage : sessionStorage
-    const raw = storage.getItem("demo-secure-data")
-    setRawStorage(raw || "")
-  }, [storedValue, storageType])
+  const rawStorage = React.useSyncExternalStore(
+    (notify) => {
+      window.addEventListener("storage", notify)
+      return () => window.removeEventListener("storage", notify)
+    },
+    () => window[storageType].getItem("demo-secure-data") ?? "",
+    () => ""
+  )
 
   const handleSave = () => {
     setStoredValue(inputValue)

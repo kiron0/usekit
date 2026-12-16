@@ -3,9 +3,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { NavItem, NavItemWithChildren } from "@/types/nav"
 import { docsConfig } from "@/config/docs"
+import { Doc } from "@/lib/docs"
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
-import { Doc } from "@/contentlayer/generated"
 
 interface DocsPagerProps {
   doc: Doc

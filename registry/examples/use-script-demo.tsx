@@ -15,14 +15,6 @@ declare global {
 }
 
 export default function UseScriptDemo() {
-  const [status, setStatus] = React.useState<{
-    status: "loading" | "ready" | "error" | "unknown"
-    mooTools: {
-      build: string
-      version: string
-    }
-  }>()
-
   const script = useScript(
     "https://cdnjs.cloudflare.com/ajax/libs/mootools/1.6.0/mootools-core.js",
     {
@@ -30,19 +22,11 @@ export default function UseScriptDemo() {
     }
   )
 
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      setStatus({
-        status: script,
-        mooTools: {
-          build: window.MooTools?.build || "",
-          version: window.MooTools?.version || "",
-        },
-      })
-    }
-  }, [script])
-
-  const isReady = status?.status === "ready"
+  const mooTools =
+    script === "ready" && typeof window !== "undefined"
+      ? window.MooTools
+      : undefined
+  const isReady = !!mooTools
 
   return (
     <section className="flex flex-col items-center justify-center gap-4">
@@ -57,7 +41,7 @@ export default function UseScriptDemo() {
           <tr>
             <td className="border px-4 py-2">Status</td>
             <td className="border px-4 py-2 uppercase">
-              <Badge variant="secondary">{status?.status}</Badge>
+              <Badge variant="secondary">{script}</Badge>
             </td>
           </tr>
           <tr>
@@ -65,9 +49,9 @@ export default function UseScriptDemo() {
             <td className="border px-4 py-2">
               {isReady ? (
                 <span>
-                  {status?.mooTools.build?.length > 20
-                    ? `${status?.mooTools.build.slice(0, 20)}...`
-                    : status?.mooTools.build}
+                  {mooTools.build?.length > 20
+                    ? `${mooTools.build.slice(0, 20)}...`
+                    : mooTools.build}
                 </span>
               ) : (
                 <span className="text-red-500">Not Ready</span>
@@ -78,7 +62,7 @@ export default function UseScriptDemo() {
             <td className="border px-4 py-2">Version</td>
             <td className="border px-4 py-2">
               {isReady ? (
-                <span>{status?.mooTools.version}</span>
+                <span>{mooTools.version}</span>
               ) : (
                 <span className="text-red-500">Not Ready</span>
               )}

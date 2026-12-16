@@ -14,7 +14,8 @@ export function useFetch<T = unknown>(
   url: string,
   options?: UseFetchOptions
 ): UseFetchState<T> {
-  const [state, setState] = React.useState<UseFetchState<T>>({
+  const [state, setState] = React.useState<UseFetchState<T> & { url: string }>({
+    url,
     data: undefined,
     error: undefined,
     loading: true,
@@ -26,17 +27,11 @@ export function useFetch<T = unknown>(
     const { cache: useCache, ...request } = options ?? {}
     const abortController = new AbortController()
 
-    setState({
-      data: undefined,
-      error: undefined,
-      loading: true,
-    })
-
     const fetchData = async () => {
       try {
         if (useCache && cache.current.has(url)) {
           const cachedData = cache.current.get(url)
-          setState({ data: cachedData, error: undefined, loading: false })
+          setState({ url, data: cachedData, error: undefined, loading: false })
           return
         }
 
@@ -56,12 +51,14 @@ export function useFetch<T = unknown>(
         }
 
         if (!abortController.signal.aborted) {
-          setState({ data, error: undefined, loading: false })
+          setState({ url, data, error: undefined, loading: false })
         }
       } catch (error: any) {
-        if (abortController.signal.aborted || error.name === "AbortError") return
+        if (abortController.signal.aborted || error.name === "AbortError")
+          return
 
         setState({
+          url,
           data: undefined,
           error: error as Error,
           loading: false,
@@ -76,5 +73,8 @@ export function useFetch<T = unknown>(
     }
   }, [url, options])
 
-  return state
+  const { url: loadedUrl, ...result } = state
+  return loadedUrl === url
+    ? result
+    : { data: undefined, loading: true, error: undefined }
 }

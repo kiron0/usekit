@@ -42,7 +42,6 @@ export function useNetworkStatus(): NetworkStatus {
 
     const connection = getConnection()
 
-    updateStatus()
     window.addEventListener("online", updateStatus)
     window.addEventListener("offline", updateStatus)
     connection?.addEventListener("change", updateStatus)

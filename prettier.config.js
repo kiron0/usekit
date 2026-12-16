@@ -1,4 +1,4 @@
-module.exports = {
+const config = {
   endOfLine: "lf",
   semi: false,
   singleQuote: false,
@@ -21,7 +21,6 @@ module.exports = {
     "^@/hooks/(.*)$",
     "^@/components/ui/(.*)$",
     "^@/components/(.*)$",
-    "^@/contentlayer/(.*)$",
     "^@/styles/(.*)$",
     "^@/app/(.*)$",
     "^registry/(.*)$",
@@ -30,3 +29,5 @@ module.exports = {
   ],
   importOrderParserPlugins: ["typescript", "jsx", "decorators-legacy"],
 }
+
+export default config

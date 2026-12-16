@@ -6,8 +6,7 @@ import { usePageLoadTime } from "../../registry/hooks/use-page-load-time"
 describe("usePageLoadTime", () => {
   const OriginalPerformanceObserver = globalThis.PerformanceObserver
   let callback:
-    | ((list: { getEntries: () => PerformanceEntry[] }) => void)
-    | undefined
+    ((list: { getEntries: () => PerformanceEntry[] }) => void) | undefined
 
   beforeEach(() => {
     callback = undefined

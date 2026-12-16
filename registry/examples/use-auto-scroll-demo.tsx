@@ -21,6 +21,7 @@ export default function UseAutoScrollDemo() {
   ])
   const [input, setInput] = React.useState("")
 
+  const [typing, setTyping] = React.useState(false)
   const typingIntervalRef = React.useRef<NodeJS.Timeout | null>(null)
 
   const sendMessage = () => {
@@ -43,29 +44,19 @@ export default function UseAutoScrollDemo() {
     const newAiMessageIndex = messages.length + 1
     setMessages((prev) => [...prev, { sender: "ai", text: "" }])
 
+    setTyping(true)
     typingIntervalRef.current = setInterval(() => {
-      setMessages((prevMessages) => {
-        if (!prevMessages[newAiMessageIndex]) {
-          return prevMessages
-        }
-
-        const updatedMessages = [...prevMessages]
-        const currentAiMessage = updatedMessages[newAiMessageIndex]
-
-        currentAiMessage.text +=
-          (currentAiMessage.text ? " " : "") + words[currentWordIndex]
-
-        currentWordIndex++
-
-        if (currentWordIndex >= words.length) {
-          if (typingIntervalRef.current) {
-            clearInterval(typingIntervalRef.current)
-            typingIntervalRef.current = null
-          }
-        }
-
-        return updatedMessages
-      })
+      const text = words.slice(0, ++currentWordIndex).join(" ")
+      setMessages((prev) =>
+        prev.map((message, index) =>
+          index === newAiMessageIndex ? { ...message, text } : message
+        )
+      )
+      if (currentWordIndex === words.length && typingIntervalRef.current) {
+        clearInterval(typingIntervalRef.current)
+        typingIntervalRef.current = null
+        setTyping(false)
+      }
     }, 100)
   }
 
@@ -95,13 +86,13 @@ export default function UseAutoScrollDemo() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyPress}
-          disabled={!!typingIntervalRef.current}
+          disabled={typing}
           placeholder="Type your message..."
         />
         <Button
           variant="outline"
           type="button"
-          disabled={input.trim() === "" || !!typingIntervalRef.current}
+          disabled={input.trim() === "" || typing}
           onClick={sendMessage}
         >
           Send
@@ -138,7 +129,7 @@ const MessageItem = ({ message }: MessageItemProps) => {
   return (
     <li
       className={cn(
-        "break-words rounded-md border px-3 py-2 text-sm",
+        "rounded-md border px-3 py-2 text-sm break-words",
         message.sender === "user"
           ? "self-end border-sky-400/20 bg-sky-400/10"
           : "border-neutral-400/20 bg-secondary"

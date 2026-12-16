@@ -10,20 +10,22 @@ import { HookCard } from "./hooks-list"
 export function ChangelogNewHooks() {
   const catalog = React.useContext(HookCatalog)
   const allDocsMap = new Map(catalog.map((doc) => [doc.title, doc]))
-  const hooksGroup = docsConfig.sidebarNav.find((group) => group.title === "Hooks")
+  const hooksGroup = docsConfig.sidebarNav.find(
+    (group) => group.title === "Hooks"
+  )
   const newHooks = (hooksGroup?.items ?? [])
-      .filter((item) => item.label === "New" && item.title.startsWith("use"))
-      .map((item) => {
-        const doc = allDocsMap.get(item.title)
+    .filter((item) => item.label === "New" && item.title.startsWith("use"))
+    .map((item) => {
+      const doc = allDocsMap.get(item.title)
 
-        return {
-          id: doc?._id ?? item.href ?? item.title,
-          title: item.title,
-          description: doc?.description,
-          label: item.label,
-          href: item.href ?? `/docs/hooks/${item.title}`,
-        }
-      })
+      return {
+        id: doc?._id ?? item.href ?? item.title,
+        title: item.title,
+        description: doc?.description,
+        label: item.label,
+        href: item.href ?? `/docs/hooks/${item.title}`,
+      }
+    })
 
   if (!newHooks.length) return null
 

@@ -35,17 +35,6 @@ export function useBluetooth({
     setServer(undefined)
   }, [])
 
-  const connect = React.useCallback(async () => {
-    if (!device?.gatt) return
-    try {
-      const newServer = await device.gatt.connect()
-      setServer(newServer)
-      setIsConnected(newServer.connected)
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error("Connection failed"))
-    }
-  }, [device])
-
   const requestDevice = React.useCallback(async () => {
     if (!isSupported) return
     try {
@@ -56,6 +45,11 @@ export function useBluetooth({
       })
       setDevice(newDevice)
       setError(null)
+      if (newDevice.gatt) {
+        const next = await newDevice.gatt.connect()
+        setServer(next)
+        setIsConnected(next.connected)
+      }
     } catch (err) {
       setError(err instanceof Error ? err : new Error("Device request failed"))
     }
@@ -63,14 +57,13 @@ export function useBluetooth({
 
   React.useEffect(() => {
     if (!device) return
-    connect()
     const handleDisconnect = () => reset()
     device.addEventListener("gattserverdisconnected", handleDisconnect)
     return () => {
       device.removeEventListener("gattserverdisconnected", handleDisconnect)
       device.gatt?.disconnect()
     }
-  }, [device, connect, reset])
+  }, [device, reset])
 
   return {
     isSupported,

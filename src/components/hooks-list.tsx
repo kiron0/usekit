@@ -47,7 +47,7 @@ export function HookCard({
           {label && (
             <span
               className={cn(
-                "rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-medium uppercase leading-none text-primary-foreground",
+                "rounded-md bg-primary px-1.5 py-0.5 text-[11px] leading-none font-medium text-primary-foreground uppercase",
                 label.toLowerCase() === "soon" && "bg-[#adfa1d] text-[#000000]"
               )}
             >
@@ -61,7 +61,7 @@ export function HookCard({
           </p>
         )}
       </div>
-      <div className="mt-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">
+      <div className="mt-5 flex items-center gap-2 text-xs font-medium tracking-[0.3em] text-muted-foreground uppercase">
         <span>Read docs</span>
         <div className="h-px flex-1 bg-border/80" />
       </div>
@@ -80,13 +80,17 @@ export function HooksList() {
   }, [])
 
   const catalog = React.useContext(HookCatalog)
-  const hooks = React.useMemo(() => catalog.map((doc) => ({
-    id: doc._id,
-    title: doc.title,
-    description: doc.description,
-    slug: doc.slugAsParams,
-    label: docsConfigHooksMap.get(doc.title),
-  })), [catalog, docsConfigHooksMap])
+  const hooks = React.useMemo(
+    () =>
+      catalog.map((doc) => ({
+        id: doc._id,
+        title: doc.title,
+        description: doc.description,
+        slug: doc.slugAsParams,
+        label: docsConfigHooksMap.get(doc.title),
+      })),
+    [catalog, docsConfigHooksMap]
+  )
 
   const [query, setQuery] = React.useState("")
 
@@ -117,7 +121,7 @@ export function HooksList() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-card/70 p-4 shadow-inner shadow-black/5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-col gap-1">
-          <p className="text-xs uppercase tracking-[0.3em] text-primary">
+          <p className="text-xs tracking-[0.3em] text-primary uppercase">
             Hooks directory
           </p>
           <p className="text-sm text-muted-foreground">
@@ -139,7 +143,7 @@ export function HooksList() {
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute inset-y-0 right-0 mr-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+                className="absolute inset-y-0 right-0 mr-3 text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase hover:text-foreground"
               >
                 clear
               </button>

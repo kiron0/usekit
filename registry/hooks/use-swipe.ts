@@ -16,6 +16,8 @@ export const useSwipe = ({ onSwipe, threshold = 50 }: Options) => {
   const onStart = React.useCallback((x: number, y: number) => {
     startX.current = x
     startY.current = y
+    endX.current = x
+    endY.current = y
   }, [])
 
   const onMove = React.useCallback((x: number, y: number) => {
@@ -61,11 +63,14 @@ export const useSwipe = ({ onSwipe, threshold = 50 }: Options) => {
     [onMove]
   )
 
-  const onMouseUp = React.useCallback(() => {
-    onEnd()
-    window.removeEventListener("mousemove", onMouseMove)
-    window.removeEventListener("mouseup", onMouseUp)
-  }, [onEnd, onMouseMove])
+  const onMouseUp = React.useCallback(
+    function onMouseUp() {
+      onEnd()
+      window.removeEventListener("mousemove", onMouseMove)
+      window.removeEventListener("mouseup", onMouseUp)
+    },
+    [onEnd, onMouseMove]
+  )
 
   const onMouseDown = React.useCallback(
     (e: React.MouseEvent) => {

@@ -5,30 +5,30 @@ import Link from "next/link"
 import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react"
 import Balancer from "react-wrap-balancer"
 
+import { Doc } from "@/lib/docs"
 import { TableOfContents } from "@/lib/toc"
 import { cn } from "@/lib/utils"
 import { badgeVariants } from "@/components/ui/badge"
 import { Contribute } from "@/components/contribute"
 import { DocGridPattern } from "@/components/doc-grid-pattern"
 import { Loading } from "@/components/loading"
-import { Mdx } from "@/components/mdx-components"
 import { DocsPager } from "@/components/pager"
 import { ScrambleText } from "@/components/scramble-text"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { DashboardTableOfContents } from "@/components/toc"
-import { Doc } from "@/contentlayer/generated"
 
 interface DocsDetailsProps {
+  children: React.ReactNode
   doc: Doc
   toc: TableOfContents
 }
 
-export function DocsDetails({ doc, toc }: DocsDetailsProps) {
+export function DocsDetails({ doc, toc, children }: DocsDetailsProps) {
   return (
     <React.Suspense fallback={<Loading />}>
       <DocGridPattern />
       <main className="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_300px]">
-        <div className="mx-auto w-full min-w-0 max-w-3xl">
+        <div className="mx-auto w-full max-w-3xl min-w-0">
           <div className="mb-4 flex items-center space-x-1 text-sm leading-none text-muted-foreground">
             <div className="truncate">Docs</div>
             <ChevronRightIcon className="size-3.5" />
@@ -55,7 +55,7 @@ export function DocsDetails({ doc, toc }: DocsDetailsProps) {
               {Object.entries(doc.links).map(([k, v]) => (
                 <Link
                   key={k}
-                  href={v as any}
+                  href={v}
                   target="_blank"
                   rel="noreferrer"
                   className={cn(
@@ -69,9 +69,7 @@ export function DocsDetails({ doc, toc }: DocsDetailsProps) {
               ))}
             </div>
           ) : null}
-          <div className="pb-12 pt-8">
-            <Mdx code={doc.body.code} />
-          </div>
+          <div className="pt-8 pb-12">{children}</div>
           <DocsPager doc={doc} />
         </div>
         <div className="hidden text-sm xl:block">

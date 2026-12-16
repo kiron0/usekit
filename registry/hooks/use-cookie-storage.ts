@@ -74,16 +74,12 @@ export function useCookieStorage<T>(
   (value: T | ((prev: T) => T), options?: CookieOptions) => void,
   () => void,
 ] {
-  const initialValueRef = React.useRef<T>(
-    typeof initialValue === "function"
-      ? (initialValue as () => T)()
-      : initialValue
-  )
+  const [initial] = React.useState<T>(initialValue)
 
   const [storedValue, setStoredValue] = React.useState<T>(() => {
-    if (typeof document === "undefined") return initialValueRef.current
+    if (typeof document === "undefined") return initial
     const cookieValue = getCookie<T>(key)
-    return cookieValue !== null ? cookieValue : initialValueRef.current
+    return cookieValue !== null ? cookieValue : initial
   })
   const storedValueRef = React.useRef(storedValue)
 
@@ -102,10 +98,15 @@ export function useCookieStorage<T>(
   )
 
   const removeCookie = React.useCallback(() => {
-    setCookie(key, "", { ...options, expires: new Date(0) })
-    storedValueRef.current = initialValueRef.current
-    setStoredValue(initialValueRef.current)
-  }, [key, options])
+    setCookie(key, "", {
+      ...options,
+      days: undefined,
+      maxAge: 0,
+      expires: new Date(0),
+    })
+    storedValueRef.current = initial
+    setStoredValue(initial)
+  }, [key, options, initial])
 
   React.useEffect(() => {
     storedValueRef.current = storedValue

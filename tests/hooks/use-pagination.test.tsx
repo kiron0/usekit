@@ -46,6 +46,7 @@ describe("usePagination", () => {
       }
     )
 
+    expect(result.current.currentPage).toBe(3)
     act(() => result.current.goToPage(4))
     expect(result.current.currentPage).toBe(4)
 

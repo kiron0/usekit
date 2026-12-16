@@ -35,14 +35,18 @@ function Calendar({
         weekday: "w-8 text-[0.8rem] font-normal text-muted-foreground",
         week: "mt-2 flex",
         day: "relative text-center text-sm focus-within:z-10",
-        day_button: cn(buttonVariants({ variant: "ghost" }), "size-8 p-0 font-normal"),
+        day_button: cn(
+          buttonVariants({ variant: "ghost" }),
+          "size-8 p-0 font-normal"
+        ),
         selected: "[&>button]:bg-primary [&>button]:text-primary-foreground",
         today: "rounded-md bg-accent text-accent-foreground",
         outside: "text-muted-foreground",
         disabled: "text-muted-foreground opacity-50",
         range_start: "rounded-l-md bg-accent",
         range_end: "rounded-r-md bg-accent",
-        range_middle: "bg-accent [&>button]:bg-accent! [&>button]:text-accent-foreground!",
+        range_middle:
+          "bg-accent [&>button]:bg-accent! [&>button]:text-accent-foreground!",
         hidden: "invisible",
         ...classNames,
       }}

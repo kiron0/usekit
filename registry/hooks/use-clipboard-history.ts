@@ -107,16 +107,14 @@ export function useClipboardHistory(
     }
   }, [persist, secureClear])
 
-  React.useEffect(() => {
-    const stored = readStoredHistory(storageKey)
-    if (stored.length) {
-      setList(stored.slice(0, size))
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storageKey])
+  const [previousKey, setPreviousKey] = React.useState(storageKey)
+  if (previousKey !== storageKey) {
+    setPreviousKey(storageKey)
+    setList(readStoredHistory(storageKey))
+  }
 
   return {
-    list,
+    list: list.slice(0, size),
     push,
     pull,
     clear,

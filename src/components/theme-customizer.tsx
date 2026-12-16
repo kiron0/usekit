@@ -13,7 +13,12 @@ import { useTheme } from "next-themes"
 import { baseColors } from "@/config/colors"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 import { Label } from "@/components/ui/label"
 import {
   Popover,
@@ -27,12 +32,17 @@ export function ThemeCustomizer() {
     <>
       <Drawer>
         <DrawerTrigger asChild>
-          <Button aria-label="Customize theme" variant="ghost" className="md:hidden" size="icon">
+          <Button
+            aria-label="Customize theme"
+            variant="ghost"
+            className="md:hidden"
+            size="icon"
+          >
             <PaletteIcon />
           </Button>
         </DrawerTrigger>
         <DrawerContent className="p-6">
-          <p className="sr-only">Theme Customizer</p>
+          <DrawerTitle className="sr-only">Theme Customizer</DrawerTitle>
           <Customizer />
         </DrawerContent>
       </Drawer>
@@ -59,12 +69,11 @@ export function ThemeCustomizer() {
 export function Customizer() {
   const { setTheme, resolvedTheme: theme } = useTheme()
 
-
   return (
     <div className="w-full">
       <div className="flex items-start py-4 md:pt-0">
         <div className="space-y-1 pr-2">
-          <p className="font-semibold leading-none tracking-tight">Customize</p>
+          <p className="leading-none font-semibold tracking-tight">Customize</p>
           <p className="text-xs text-muted-foreground">
             Pick a style and color for the website.
           </p>
@@ -105,7 +114,9 @@ export function Customizer() {
                   style={
                     {
                       "--theme-primary": `hsl(${
-                        color?.activeColor[theme.includes("dark") ? "dark" : "light"]
+                        color?.activeColor[
+                          theme.includes("dark") ? "dark" : "light"
+                        ]
                       })`,
                     } as React.CSSProperties
                   }

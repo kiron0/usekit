@@ -18,7 +18,7 @@ interface UserPreferences {
 export default function UseCookieStorageDemo() {
   const [username, setUsername] = useCookieStorage("username", "guest", {
     path: "/",
-    expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    days: 7,
     sameSite: "lax",
   })
 

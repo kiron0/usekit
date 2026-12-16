@@ -4,10 +4,10 @@ Thanks for contributing to `usekit`.
 
 ## Development Setup
 
-1. Install dependencies:
+1. Use Node.js 26 and Bun 1.4.5. Install the locked dependencies.
 
 ```bash
-npm install --legacy-peer-deps
+bun install --frozen-lockfile
 ```
 
 2. Create `.env` with:
@@ -19,7 +19,7 @@ NEXT_PUBLIC_NODE_ENV=development
 3. Start the development server:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 ## Project Areas
@@ -68,16 +68,17 @@ When adding a new hook:
 Run the relevant commands before submitting:
 
 ```bash
-npm run test
-npm run test:watch
-npm run lint
-npm run build
+bun run test
+bun run test:watch
+bun run lint
+bun run typecheck
+bun run build
 ```
 
 If you modify registry content, also run:
 
 ```bash
-npm run build:registry
+bun run build:registry
 ```
 
 ## Pull Request Notes

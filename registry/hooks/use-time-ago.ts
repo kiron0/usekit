@@ -11,8 +11,14 @@ export function useTimeAgo(
 ): string {
   const { interval = 60_000, locale = "en" } = options || {}
 
-  const formatTimeAgo = React.useCallback(() => {
-    const now = new Date()
+  const [now, setNow] = React.useState(() => new Date())
+
+  React.useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), interval)
+    return () => clearInterval(id)
+  }, [interval])
+
+  return React.useMemo(() => {
     const date = new Date(timestamp)
     const seconds = Math.floor((now.getTime() - date.getTime()) / 1000)
     const absSeconds = Math.abs(seconds)
@@ -39,17 +45,5 @@ export function useTimeAgo(
     }
 
     return ""
-  }, [timestamp, locale])
-
-  const [timeAgo, setTimeAgo] = React.useState(formatTimeAgo)
-
-  React.useEffect(() => {
-    setTimeAgo(formatTimeAgo())
-
-    const tick = () => setTimeAgo(formatTimeAgo())
-    const id = setInterval(tick, interval)
-    return () => clearInterval(id)
-  }, [formatTimeAgo, interval, timestamp])
-
-  return timeAgo
+  }, [now, timestamp, locale])
 }

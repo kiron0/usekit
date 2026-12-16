@@ -21,9 +21,14 @@ export function useMemory({
   isSupported: boolean
   memory: MemoryInfo | undefined
 } {
-  const [memory, setMemory] = React.useState<MemoryInfo>()
   const isSupported =
     typeof performance !== "undefined" && "memory" in performance
+
+  const [memory, setMemory] = React.useState<MemoryInfo | undefined>(() =>
+    immediate && isSupported
+      ? (performance as PerformanceMemory).memory
+      : undefined
+  )
 
   const updateMemory = React.useCallback(() => {
     if (isSupported) {
@@ -34,7 +39,6 @@ export function useMemory({
   React.useEffect(() => {
     if (!isSupported) return
 
-    if (immediate) updateMemory()
     const intervalId = setInterval(updateMemory, interval)
 
     return () => clearInterval(intervalId)

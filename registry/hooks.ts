@@ -71,7 +71,6 @@ export const hooks: Registry["items"] = [
     description:
       "Delay function execution with useDebounceCallback, providing options for canceling, flushing, and checking if a call is pending.",
     type: "registry:hook",
-    registryDependencies: ["use-unmount"],
     dependencies: ["lodash.debounce@4.0.8"],
     devDependencies: ["@types/lodash.debounce@4.0.9"],
     files: [
@@ -938,7 +937,7 @@ export const hooks: Registry["items"] = [
     description:
       "Connect to Bluetooth devices and manage their state with useBluetooth.",
     type: "registry:hook",
-    devDependencies: ["@types/web-bluetooth@0.0.21"],
+    devDependencies: ["@types/web-bluetooth@0.0.22"],
     files: [
       {
         path: "registry/hooks/use-bluetooth.ts",
@@ -1162,7 +1161,7 @@ export const hooks: Registry["items"] = [
     description:
       "Manage Socket connections, handling messages, errors, and connection states.",
     type: "registry:hook",
-    dependencies: ["socket.io-client@4.8.1"],
+    dependencies: ["socket.io-client@4.8.4"],
     files: [
       {
         path: "registry/hooks/use-socket.ts",

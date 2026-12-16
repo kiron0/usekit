@@ -48,6 +48,7 @@ export function useSocket(url: string, options: Options = {}): Return {
       console.error("Socket connection error:", error)
     })
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Expose the socket created on mount, including when autoConnect is false.
     setSocket(socketInstance)
 
     return () => {

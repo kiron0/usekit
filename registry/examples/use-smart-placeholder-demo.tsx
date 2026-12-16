@@ -12,16 +12,13 @@ const TYPES = ["text", "list", "card", "avatar", "thumbnail"] as const
 
 export default function UseSmartPlaceholderDemo() {
   const [variant, setVariant] = React.useState<(typeof TYPES)[number]>("card")
-  const [seed, setSeed] = React.useState(() => Math.random())
+  const [seed, setSeed] = React.useState(42)
 
   const placeholder = useSmartPlaceholder(variant, {
+    seed,
     tone: "soft",
     lines: variant === "text" ? 4 : 3,
   })
-
-  React.useEffect(() => {
-    setSeed(Math.random())
-  }, [variant])
 
   return (
     <div className="w-full space-y-6">
@@ -35,7 +32,7 @@ export default function UseSmartPlaceholderDemo() {
           </div>
           <Badge variant="secondary">
             <Sparkles className="mr-2 h-3.5 w-3.5" />
-            Seed {seed.toFixed(3)}
+            Seed {seed}
           </Badge>
         </CardHeader>
         <CardContent className="space-y-6 p-0">
@@ -71,7 +68,7 @@ export default function UseSmartPlaceholderDemo() {
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setSeed(Math.random())}
+              onClick={() => setSeed(Math.floor(Math.random() * 10000))}
             >
               <RefreshCw className="mr-2 h-3.5 w-3.5" />
               Randomize widths

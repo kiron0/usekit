@@ -7,37 +7,41 @@ const time = 10000 // 10 seconds
 
 export default function UseIdleDemo() {
   const [timer, setTimer] = React.useState(time)
-  const isIdle = useIdle(timer)
+  const isIdle = useIdle(time)
 
   React.useEffect(() => {
-    if (isIdle) {
-      setTimer(time)
-    } else {
-      const interval = setInterval(() => {
-        setTimer((prev) => {
-          if (prev <= 0) {
-            clearInterval(interval)
-            return 0
-          }
-          return prev - 1000
-        })
-      }, 1000)
-      return () => clearInterval(interval)
+    const reset = () => setTimer(time)
+    const interval = setInterval(
+      () => setTimer((prev) => Math.max(0, prev - 1000)),
+      1000
+    )
+    const events = [
+      "mousemove",
+      "mousedown",
+      "resize",
+      "keydown",
+      "touchstart",
+      "wheel",
+    ]
+    events.forEach((event) => window.addEventListener(event, reset))
+    return () => {
+      clearInterval(interval)
+      events.forEach((event) => window.removeEventListener(event, reset))
     }
-  }, [isIdle])
+  }, [])
 
   return (
     <div className="flex flex-col items-center justify-center gap-4">
       <div className="relative mx-auto h-8 w-8">
         <div
           className={cn(
-            "absolute left-0 top-0 size-8 animate-pulsate rounded-full border-2 opacity-0",
+            "absolute top-0 left-0 size-8 animate-pulsate rounded-full border-2 opacity-0",
             isIdle ? "opacity-0" : "border-green-500 opacity-100"
           )}
         />
         <div
           className={cn(
-            "absolute left-1.5 top-1.5 size-5 rounded-full",
+            "absolute top-1.5 left-1.5 size-5 rounded-full",
             isIdle ? "bg-yellow-500" : "bg-green-500"
           )}
         />

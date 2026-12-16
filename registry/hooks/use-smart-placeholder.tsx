@@ -101,11 +101,7 @@ function usePrefersReducedMotion() {
 }
 
 export type SmartPlaceholderType =
-  | "text"
-  | "avatar"
-  | "thumbnail"
-  | "card"
-  | "list"
+  "text" | "avatar" | "thumbnail" | "card" | "list"
 
 export interface UseSmartPlaceholderOptions extends VariantProps<
   typeof baseSkeleton
@@ -143,12 +139,8 @@ export function useSmartPlaceholder(
   const animationVariant = prefersReducedMotion ? "none" : animation
   const animationDuration = animationDurationMap[animationSpeed]
 
-  const random = React.useMemo(() => {
-    if (seed === undefined || seed === null) {
-      return () => Math.random()
-    }
-    return createRandom(seed)
-  }, [seed])
+  const id = React.useId()
+  const random = React.useMemo(() => createRandom(seed ?? id), [seed, id])
 
   const buildSkeletonLine = React.useCallback(
     (

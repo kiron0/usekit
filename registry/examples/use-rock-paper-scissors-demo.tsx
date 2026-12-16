@@ -20,9 +20,6 @@ export default function UseRockPaperScissorsDemo() {
     useRockPaperScissors()
 
   const [showResult, setShowResult] = React.useState(false)
-  const [confettiTrigger, setConfettiTrigger] = React.useState(false)
-
-  useConfetti(confettiTrigger, 200)
 
   const handlePlay = (choice: "rock" | "paper" | "scissors") => {
     play(choice)
@@ -41,12 +38,7 @@ export default function UseRockPaperScissorsDemo() {
         ? "text-red-600"
         : "text-yellow-600"
 
-  React.useEffect(() => {
-    if (result === "win") {
-      setConfettiTrigger(true)
-      setTimeout(() => setConfettiTrigger(false), 2000)
-    }
-  }, [result])
+  useConfetti(result === "win", 200)
 
   return (
     <div className="flex w-full flex-col items-center gap-6">
