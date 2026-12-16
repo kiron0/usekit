@@ -58,10 +58,14 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name            | Type      | Description                                                |
-| --------------- | --------- | ---------------------------------------------------------- |
-| `online`        | `boolean` | Indicates if the device is online.                         |
-| `effectiveType` | `string`  | The type of network connection (e.g., 'wifi', 'cellular'). |
-| `downlink`      | `number`  | The effective bandwidth estimate in Mbps.                  |
+| Name            | Type                  | Description                                                |
+| --------------- | --------------------- | ---------------------------------------------------------- |
+| `online`        | `boolean`             | Indicates if the device is online.                         |
+| `effectiveType` | `string \| undefined` | The type of network connection (e.g., 'wifi', 'cellular'). |
+| `downlink`      | `number \| undefined` | The effective bandwidth estimate in Mbps.                  |

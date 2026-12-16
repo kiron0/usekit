@@ -39,3 +39,28 @@ export const getDocs = cache(() =>
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => readDoc(file.split(path.sep).join("/")))
 )
+
+export function getHookReturns(title: string, body: string) {
+  const [usage, reference] = body.split(/^## API Reference$/m)
+  if (!reference) return
+  const api = reference.split(/^## /m)[0]
+  const functions = [...api.matchAll(/^### `(\w+)(?:\(\))?`$/gm)]
+  if (functions.length && !functions.some(([, name]) => name === title)) {
+    return `{ ${functions.map(([, name]) => name).join(", ")} }`
+  }
+
+  const group = api.split("### `" + title + "`")[1] ?? api
+  const returns = group.split(/^#{3,4} Return Values$/m)[1]?.split(/^#/m)[0]
+  if (!returns) return
+  const names = [...returns.matchAll(/^\|\s*`([\w$]+)`\s*\|/gm)].map(
+    ([, name]) => name
+  )
+  if (!names.length) return
+  const bindings = usage.matchAll(/const\s+(\[[^\]]+\]|\w+)\s*=\s*(use\w+)\b/g)
+  for (const [, binding, hook] of bindings) {
+    if (hook !== title) continue
+    if (binding.startsWith("[")) return `[${names.join(", ")}]`
+    if (names.length === 1 && binding === names[0]) return binding
+  }
+  return `{ ${names.join(", ")} }`
+}

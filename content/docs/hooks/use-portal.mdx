@@ -77,9 +77,13 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name        | Type                        | Description                                              |
-| ----------- | --------------------------- | -------------------------------------------------------- |
-| `Portal`    | `React.ReactPortal \| null` | The portal element.                                      |
-| `container` | `HTMLElement`               | The container element where the portal will be rendered. |
+| Name        | Type                                                                         | Description                                              |
+| ----------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `Portal`    | `({ children }: { children: React.ReactNode }) => React.ReactPortal \| null` | The portal element.                                      |
+| `container` | `HTMLDivElement \| null`                                                     | The container element where the portal will be rendered. |

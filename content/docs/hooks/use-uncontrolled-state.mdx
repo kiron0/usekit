@@ -64,14 +64,20 @@ export function Component() {
 
 ### Parameters
 
+| Name    | Type       | Description           | Default Value | Optional |
+| ------- | ---------- | --------------------- | ------------- | -------- |
+| `props` | `Props<T>` | Configuration object. | —             | No       |
+
+### Options
+
 | Name          | Type                 | Description                                                                                | Default Value | Optional |
 | ------------- | -------------------- | ------------------------------------------------------------------------------------------ | ------------- | -------- |
-| `defaultProp` | `T`                  | The initial value for the uncontrolled state.                                              | `undefined`   | Yes      |
-| `onChange`    | `(state: T) => void` | Callback invoked when the state changes (if the new state is different and not undefined). | `undefined`   | Yes      |
+| `defaultProp` | `T`                  | The initial value for the uncontrolled state.                                              | —             | Yes      |
+| `onChange`    | `(state: T) => void` | Callback invoked when the state changes (if the new state is different and not undefined). | —             | Yes      |
 
 ### Return Values
 
 | Name       | Type                                                    | Description                                                                                                                            |
 | ---------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`    | `T \| undefined`                                        | The current uncontrolled state value, initialized with `defaultProp`.                                                                  |
-| `setState` | `(value: React.SetStateAction<T \| undefined>) => void` | A memoized function to update the state. Accepts a new value or a function that receives the previous state and returns the new state. |
+| `value`    | `T \| undefined`                                        | The current uncontrolled state value, initialized with `defaultProp`.                                                                  |
+| `setValue` | `(value: React.SetStateAction<T \| undefined>) => void` | A memoized function to update the state. Accepts a new value or a function that receives the previous state and returns the new state. |

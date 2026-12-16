@@ -63,12 +63,12 @@ export function Component() {
 
 ### Parameters
 
-| Name   | Type    | Description                | Default Value | Optional |
-| ------ | ------- | -------------------------- | ------------- | -------- |
-| `refs` | `Ref[]` | An array of refs to merge. | -             | No       |
+| Name      | Type                               | Description                                                              | Default Value | Optional |
+| --------- | ---------------------------------- | ------------------------------------------------------------------------ | ------------- | -------- |
+| `...refs` | `Array<React.Ref<T> \| undefined>` | Refs to update with the same node. Pass each ref as a separate argument. | —             | Yes      |
 
 ### Return Values
 
-| Name        | Type          | Description                                   |
-| ----------- | ------------- | --------------------------------------------- |
-| `mergedRef` | `RefCallback` | A callback ref that merges all provided refs. |
+| Name        | Type                   | Description                                   |
+| ----------- | ---------------------- | --------------------------------------------- |
+| `mergedRef` | `React.RefCallback<T>` | A callback ref that merges all provided refs. |

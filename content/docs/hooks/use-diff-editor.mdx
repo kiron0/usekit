@@ -73,20 +73,14 @@ export function ContentReviewDiff() {
 
 ## API Reference
 
-### `useDiffEditor(left, right)`
+### Parameters
 
-Ideal for review tools where you want to keep the host component in control of UI while delegating diff/merge logic to a hook.
+| Name    | Type | Description                                                                                   | Default Value | Optional |
+| ------- | ---- | --------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `left`  | `T`  | Current value. Can be plain text, JSON-like data, or any serializable structure.              | —             | No       |
+| `right` | `T`  | Incoming value to compare against (e.g. remote version, collaborator edit, or staged change). | —             | No       |
 
-#### Parameters
-
-| Name    | Type | Description                                                                                   |
-| ------- | ---- | --------------------------------------------------------------------------------------------- |
-| `left`  | `T`  | Current value. Can be plain text, JSON-like data, or any serializable structure.              |
-| `right` | `T`  | Incoming value to compare against (e.g. remote version, collaborator edit, or staged change). |
-
-#### Return value
-
-The hook returns an object `{ kind, diffs, merge }`:
+### Return Values
 
 | Name    | Type                                | Description                                                                                  |
 | ------- | ----------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -94,61 +88,52 @@ The hook returns an object `{ kind, diffs, merge }`:
 | `diffs` | `TextDiffLine[] \| JsonDiffEntry[]` | Line-level text diff when `kind === "text"`, or path-level JSON diff when `kind === "json"`. |
 | `merge` | `DiffMergeHelpers<T>`               | Helpers for building merged values without re-implementing diff logic in each component.     |
 
+### Types
+
+#### `TextDiffLine`
+
+| Name         | Type                                               | Description                                  |
+| ------------ | -------------------------------------------------- | -------------------------------------------- |
+| `leftIndex`  | `number \| null`                                   | Line index in the left value.                |
+| `rightIndex` | `number \| null`                                   | Line index in the right value.               |
+| `leftValue`  | `string \| null`                                   | Line text from the left value.               |
+| `rightValue` | `string \| null`                                   | Line text from the right value.              |
+| `type`       | `"added" \| "removed" \| "changed" \| "unchanged"` | How the line differs between left and right. |
+
+#### `JsonDiffEntry`
+
+| Name         | Type                                | Description                                                   |
+| ------------ | ----------------------------------- | ------------------------------------------------------------- |
+| `path`       | `string`                            | Path of the change, e.g. `"meta.slug"` or `"items[0].title"`. |
+| `leftValue`  | `unknown`                           | Value at the path in the left input.                          |
+| `rightValue` | `unknown`                           | Value at the path in the right input.                         |
+| `type`       | `"added" \| "removed" \| "changed"` | How the value differs between left and right.                 |
+
+#### `DiffMergeHelpers<T>`
+
+| Name          | Type                                                                                                                                                | Description                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `acceptLeft`  | `() => T`                                                                                                                                           | Keep the current value as-is.                                                                                       |
+| `acceptRight` | `() => T`                                                                                                                                           | Replace with the incoming value.                                                                                    |
+| `custom`      | `<TResult = T>(resolver: (context: { kind: "text" \| "json"; left: T; right: T; diffs: TextDiffLine[] \| JsonDiffEntry[] }) => TResult) => TResult` | Build bespoke merge strategies (e.g. "prefer right for changed fields, left for removals") from the host component. |
+
+## Notes
+
+Ideal for review tools where you want to keep the host component in control of UI while delegating diff/merge logic to a hook.
+
 ### Text diffs
 
-When both `left` and `right` are strings (or when non-JSON data is coerced into text), `kind` is `"text"` and `diffs` is:
-
-```ts
-type DiffChangeType = "added" | "removed" | "changed" | "unchanged"
-
-interface TextDiffLine {
-  leftIndex: number | null
-  rightIndex: number | null
-  leftValue: string | null
-  rightValue: string | null
-  type: DiffChangeType
-}
-```
-
-Use this to render a side-by-side diff UI with per-line highlighting.
+When both `left` and `right` are strings (or when non-JSON data is coerced into text), `kind` is `"text"` and `diffs` is a `TextDiffLine[]`. Use this to render a side-by-side diff UI with per-line highlighting.
 
 ### JSON diffs
 
-When both inputs look JSON-like (objects, arrays, primitives), `kind` is `"json"` and `diffs` becomes:
-
-```ts
-interface JsonDiffEntry {
-  path: string // e.g. "meta.slug" or "items[0].title"
-  leftValue: unknown
-  rightValue: unknown
-  type: "added" | "removed" | "changed"
-}
-```
-
-Only changed paths are included; unchanged branches are omitted to keep review UIs focused.
+When both inputs look JSON-like (objects, arrays, primitives), `kind` is `"json"` and `diffs` becomes a `JsonDiffEntry[]`. Only changed paths are included; unchanged branches are omitted to keep review UIs focused.
 
 ### Merge helpers
-
-```ts
-interface DiffMergeHelpers<T> {
-  acceptLeft(): T
-  acceptRight(): T
-  custom<TResult = T>(
-    resolver: (context: {
-      kind: "text" | "json"
-      left: T
-      right: T
-      diffs: TextDiffLine[] | JsonDiffEntry[]
-    }) => TResult
-  ): TResult
-}
-```
 
 - **`acceptLeft()`**: Keep the current value as-is.
 - **`acceptRight()`**: Replace with the incoming value.
 - **`custom()`**: Build bespoke merge strategies (e.g. “prefer right for changed fields, left for removals”) from the host component.
-
-## Notes
 
 - Text diffing is line-based and optimized for readability over minimal patches—perfect for copy review and note-taking tools.
 - JSON diffing walks objects/arrays recursively and emits a flat list of changed paths for table-style review UIs.

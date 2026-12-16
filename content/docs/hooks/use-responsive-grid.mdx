@@ -67,6 +67,12 @@ export function Gallery() {
 
 ### Parameters
 
+| Name      | Type                       | Description                            | Default Value | Optional |
+| --------- | -------------------------- | -------------------------------------- | ------------- | -------- |
+| `options` | `UseResponsiveGridOptions` | Configuration for the responsive grid. | —             | No       |
+
+### Options
+
 | Name             | Type                     | Description                                                                              | Default Value | Optional |
 | ---------------- | ------------------------ | ---------------------------------------------------------------------------------------- | ------------- | -------- |
 | `breakpoints`    | `ResponsiveBreakpoint[]` | Array of `{ minWidth, columns }` rules, evaluated from smallest to largest screen width. | —             | No       |
@@ -83,6 +89,22 @@ export function Gallery() {
 | `layout`         | `"flex" \| "masonry"` | Currently applied layout mode.                                        |
 | `containerStyle` | `React.CSSProperties` | Styles to spread on the outer wrapper (flex or column masonry).       |
 | `itemStyle`      | `React.CSSProperties` | Styles for each item (width/flex for grid, break-inside for masonry). |
+
+### Types
+
+#### `ResponsiveBreakpoint`
+
+| Name       | Type     | Description                                                      |
+| ---------- | -------- | ---------------------------------------------------------------- |
+| `minWidth` | `number` | Minimum viewport width at which the column count becomes active. |
+| `columns`  | `number` | Number of columns to use from `minWidth` upward.                 |
+
+## Notes
+
+- The hook runs both on mount and on every resize; avoid passing unstable breakpoint arrays (wrap them in `useMemo` if needed).
+- Works in SSR environments by falling back to `defaultColumns` until the client width is known.
+- `itemStyle` uses `calc()` to subtract gaps, ensuring items fill the row without overflow.
+- You can combine the returned `columns` with CSS Grid templates for traditional grids, or use `itemStyle` with flexbox for masonry-style layouts.
 
 ## Breakpoint Tips
 
@@ -158,10 +180,3 @@ return (
   </div>
 )
 ```
-
-## Notes
-
-- The hook runs both on mount and on every resize; avoid passing unstable breakpoint arrays (wrap them in `useMemo` if needed).
-- Works in SSR environments by falling back to `defaultColumns` until the client width is known.
-- `itemStyle` uses `calc()` to subtract gaps, ensuring items fill the row without overflow.
-- You can combine the returned `columns` with CSS Grid templates for traditional grids, or use `itemStyle` with flexbox for masonry-style layouts.

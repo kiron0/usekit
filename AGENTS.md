@@ -1,3 +1,7 @@
+## Branch workflow
+
+Work directly on `dev`. Keep `main` for pull requests the user chooses to open. Do not create additional branches or worktrees unless the user explicitly asks.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

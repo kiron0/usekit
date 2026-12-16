@@ -120,44 +120,24 @@ export function ManualOverrideExample() {
 
 ## API Reference
 
-### `useDarkModeSchedule(options)`
+### Parameters
 
-Automatically switches themes based on custom schedules with support for system preference fallback and smooth transitions.
+| Name      | Type                         | Description                           | Default Value | Optional |
+| --------- | ---------------------------- | ------------------------------------- | ------------- | -------- |
+| `options` | `UseDarkModeScheduleOptions` | Configuration object described below. | `{}`          | Yes      |
 
-#### Options
+### Options
 
-```ts
-interface UseDarkModeScheduleOptions {
-  darkStartTime?: string
-  darkEndTime?: string
-  fallbackToSystem?: boolean
-  smoothTransition?: boolean
-  setTheme?: (theme: "light" | "dark" | "system") => void
-  checkInterval?: number
-}
-```
+| Name               | Type                                             | Description                                                                             | Default Value | Optional |
+| ------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------- | ------------- | -------- |
+| `darkStartTime`    | `string`                                         | Start time for dark mode in 24-hour format (HH:mm).                                     | `"18:00"`     | Yes      |
+| `darkEndTime`      | `string`                                         | End time for dark mode in 24-hour format (HH:mm).                                       | `"06:00"`     | Yes      |
+| `fallbackToSystem` | `boolean`                                        | Whether to fall back to system preference when schedule is not active.                  | `true`        | Yes      |
+| `smoothTransition` | `boolean`                                        | Whether to use smooth transitions when switching themes.                                | `false`       | Yes      |
+| `setTheme`         | `(theme: "light" \| "dark" \| "system") => void` | Custom theme setter function. If not provided, uses document.documentElement.classList. | —             | Yes      |
+| `checkInterval`    | `number`                                         | Check interval in milliseconds.                                                         | `60000`       | Yes      |
 
-| Name               | Type                                             | Description                                                                             | Default   |
-| ------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------- | --------- |
-| `darkStartTime`    | `string`                                         | Start time for dark mode in 24-hour format (HH:mm).                                     | `"18:00"` |
-| `darkEndTime`      | `string`                                         | End time for dark mode in 24-hour format (HH:mm).                                       | `"06:00"` |
-| `fallbackToSystem` | `boolean`                                        | Whether to fall back to system preference when schedule is not active.                  | `true`    |
-| `smoothTransition` | `boolean`                                        | Whether to use smooth transitions when switching themes.                                | `false`   |
-| `setTheme`         | `(theme: "light" \| "dark" \| "system") => void` | Custom theme setter function. If not provided, uses document.documentElement.classList. | –         |
-| `checkInterval`    | `number`                                         | Check interval in milliseconds.                                                         | `60000`   |
-
-#### Return value
-
-```ts
-interface UseDarkModeScheduleReturn {
-  currentTheme: "light" | "dark" | "system"
-  isDarkMode: boolean
-  isScheduleActive: boolean
-  timeUntilSwitch: number | null
-  setTheme: (theme: "light" | "dark" | "system") => void
-  reset: () => void
-}
-```
+### Return Values
 
 | Name               | Type                                             | Description                                                            |
 | ------------------ | ------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -169,6 +149,8 @@ interface UseDarkModeScheduleReturn {
 | `reset`            | `() => void`                                     | Reset to automatic schedule-based switching.                           |
 
 ## Notes
+
+Automatically switches themes based on custom schedules with support for system preference fallback and smooth transitions.
 
 - The hook works independently but can integrate with `next-themes` by passing a custom `setTheme` function.
 - When `fallbackToSystem` is `true`, the hook respects the user's system preference outside of scheduled hours.

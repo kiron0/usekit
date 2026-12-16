@@ -109,13 +109,13 @@ export default function UseObjectStateDemo() {
 
 ### Parameters
 
-| Name           | Type     | Description              | Default Value | Optional |
-| -------------- | -------- | ------------------------ | ------------- | -------- |
-| `initialValue` | `object` | The initial state value. | `{}`          | Yes      |
+| Name           | Type | Description                                    | Default Value | Optional |
+| -------------- | ---- | ---------------------------------------------- | ------------- | -------- |
+| `initialValue` | `T`  | The initial state, where `T` extends `object`. | —             | No       |
 
 ### Return Values
 
-| Index | Type       | Description                            |
-| ----- | ---------- | -------------------------------------- |
-| `0`   | `object`   | The current state object.              |
-| `1`   | `Function` | A function to update the state object. |
+| Name       | Type                                                             | Description                            |
+| ---------- | ---------------------------------------------------------------- | -------------------------------------- |
+| `stats`    | `T`                                                              | The current state object.              |
+| `setStats` | `(update: Partial<T> \| ((prevState: T) => Partial<T>)) => void` | A function to update the state object. |

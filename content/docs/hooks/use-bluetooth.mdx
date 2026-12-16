@@ -83,20 +83,26 @@ export function Component() {
 
 ### Parameters
 
-| Name               | Type                      | Description                                                                       | Default Value | Optional |
-| ------------------ | ------------------------- | --------------------------------------------------------------------------------- | ------------- | -------- |
-| `filters`          | `BluetoothLEScanFilter[]` | Filters to apply when scanning for devices.                                       | `[]`          | Yes      |
-| `optionalServices` | `BluetoothServiceUUID[]`  | Optional services to request when connecting to the device.                       | `[]`          | Yes      |
-| `acceptAllDevices` | `boolean`                 | If true, all devices will be accepted.                                            | `false`       | Yes      |
-| `navigator`        | `Navigator`               | The navigator object to use. If not provided, the default navigator will be used. | `undefined`   | Yes      |
+| Name      | Type    | Description                           | Default Value | Optional |
+| --------- | ------- | ------------------------------------- | ------------- | -------- |
+| `options` | `Props` | Configuration object described below. | `{}`          | Yes      |
+
+### Options
+
+| Name               | Type                      | Description                                                                       | Default Value                                             | Optional |
+| ------------------ | ------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------- | -------- |
+| `filters`          | `BluetoothLEScanFilter[]` | Filters to apply when scanning for devices.                                       | —                                                         | Yes      |
+| `optionalServices` | `BluetoothServiceUUID[]`  | Optional services to request when connecting to the device.                       | —                                                         | Yes      |
+| `acceptAllDevices` | `boolean`                 | If true, all devices will be accepted.                                            | `false`                                                   | Yes      |
+| `navigator`        | `Navigator`               | The navigator object to use. If not provided, the default navigator will be used. | `window.navigator` (`undefined` when `window` is missing) | Yes      |
 
 ### Return Values
 
-| Name            | Type                        | Description                                  |
-| --------------- | --------------------------- | -------------------------------------------- |
-| `isSupported`   | `boolean`                   | Indicates if the browser supports Bluetooth. |
-| `isConnected`   | `boolean`                   | Indicates if the device is connected.        |
-| `device`        | `BluetoothDevice`           | The connected Bluetooth device.              |
-| `requestDevice` | `() => Promise<void>`       | Function to request a Bluetooth device.      |
-| `server`        | `BluetoothRemoteGATTServer` | The GATT server of the connected device.     |
-| `error`         | `Error \| null`             | Error object if an error occurred.           |
+| Name            | Type                                     | Description                                  |
+| --------------- | ---------------------------------------- | -------------------------------------------- |
+| `isSupported`   | `boolean`                                | Indicates if the browser supports Bluetooth. |
+| `isConnected`   | `boolean`                                | Indicates if the device is connected.        |
+| `device`        | `BluetoothDevice \| undefined`           | The connected Bluetooth device.              |
+| `requestDevice` | `() => Promise<void>`                    | Function to request a Bluetooth device.      |
+| `server`        | `BluetoothRemoteGATTServer \| undefined` | The GATT server of the connected device.     |
+| `error`         | `Error \| null`                          | Error object if an error occurred.           |

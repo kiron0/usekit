@@ -72,18 +72,24 @@ function LogViewer() {
 
 ## API Reference
 
-### `useConsoleCapture(options?)`
+### Parameters
 
-| Name            | Type           | Description                                                       | Default                                     |
-| --------------- | -------------- | ----------------------------------------------------------------- | ------------------------------------------- |
-| `scope`         | `CaptureScope` | Capture scope: "all", "current", "path", or "disabled".           | `"all"`                                     |
-| `componentPath` | `string`       | Component path for "path" scope filtering.                        | —                                           |
-| `componentName` | `string`       | Component name for "current" scope filtering.                     | —                                           |
-| `maxLogs`       | `number`       | Maximum number of logs to store before removing oldest.           | `1000`                                      |
-| `levels`        | `LogLevel[]`   | Log levels to capture: ["log", "info", "warn", "error", "debug"]. | `["log", "info", "warn", "error", "debug"]` |
-| `enabled`       | `boolean`      | Whether to enable console capture.                                | `true`                                      |
+| Name      | Type                       | Description                           | Default Value | Optional |
+| --------- | -------------------------- | ------------------------------------- | ------------- | -------- |
+| `options` | `UseConsoleCaptureOptions` | Configuration object described below. | `{}`          | Yes      |
 
-### Return value
+### Options
+
+| Name            | Type           | Description                                                                                                                         | Default Value                                                                                                 | Optional |
+| --------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------- |
+| `scope`         | `CaptureScope` | Capture scope: "all", "current", "path", or "disabled".                                                                             | `"all"`                                                                                                       | Yes      |
+| `componentPath` | `string`       | Component path for "path" scope filtering.                                                                                          | —                                                                                                             | Yes      |
+| `componentName` | `string`       | Component name for "current" scope filtering.                                                                                       | —                                                                                                             | Yes      |
+| `maxLogs`       | `number`       | Maximum number of logs to store before removing oldest.                                                                             | `1000`                                                                                                        | Yes      |
+| `levels`        | `LogLevel[]`   | Log levels to capture: ["log", "info", "warn", "error", "debug", "trace", "table", "group", "groupCollapsed", "groupEnd", "clear"]. | `["log", "info", "warn", "error", "debug", "trace", "table", "group", "groupCollapsed", "groupEnd", "clear"]` | Yes      |
+| `enabled`       | `boolean`      | Whether to enable console capture.                                                                                                  | `true`                                                                                                        | Yes      |
+
+### Return Values
 
 | Name        | Type                                                                                          | Description                                   |
 | ----------- | --------------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -95,37 +101,35 @@ function LogViewer() {
 | `isEnabled` | `boolean`                                                                                     | Whether console capture is currently enabled. |
 | `scope`     | `CaptureScope`                                                                                | Current capture scope.                        |
 
-### Capture Scopes
+### Types
 
-```ts
-type CaptureScope = "all" | "current" | "path" | "disabled"
-```
+#### `CaptureScope`
 
-- **`all`**: Capture all console logs from the entire application
-- **`current`**: Capture logs only from the current component (by component name or path)
-- **`path`**: Capture logs from components matching a specific path pattern
-- **`disabled`**: Disable console capture
+`"all" | "current" | "path" | "disabled"`
 
-### Log Level
+| Name       | Type     | Description                                                               |
+| ---------- | -------- | ------------------------------------------------------------------------- |
+| `all`      | `string` | Capture all console logs from the entire application.                     |
+| `current`  | `string` | Capture logs only from the current component (by component name or path). |
+| `path`     | `string` | Capture logs from components matching a specific path pattern.            |
+| `disabled` | `string` | Disable console capture.                                                  |
 
-```ts
-type LogLevel = "log" | "info" | "warn" | "error" | "debug"
-```
+#### `LogLevel`
 
-### Console Log Structure
+`"log" | "info" | "warn" | "error" | "debug" | "trace" | "table" | "group" | "groupCollapsed" | "groupEnd" | "clear"`
 
-```ts
-interface ConsoleLog {
-  id: string
-  level: LogLevel
-  message: string
-  args: unknown[]
-  timestamp: number
-  componentPath?: string
-  componentName?: string
-  stack?: string
-}
-```
+#### `ConsoleLog`
+
+| Name            | Type        | Description                                      |
+| --------------- | ----------- | ------------------------------------------------ |
+| `id`            | `string`    | Unique identifier of the log entry.              |
+| `level`         | `LogLevel`  | Level of the captured log.                       |
+| `message`       | `string`    | Formatted log message.                           |
+| `args`          | `unknown[]` | Original arguments passed to the console method. |
+| `timestamp`     | `number`    | Time the log was captured.                       |
+| `componentPath` | `string`    | Component path, when available.                  |
+| `componentName` | `string`    | Component name, when available.                  |
+| `stack`         | `string`    | Stack trace, when available.                     |
 
 ## Examples
 

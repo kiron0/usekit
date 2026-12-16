@@ -76,16 +76,21 @@ export function Component() {
 
 ### Parameters
 
-| Name                       | Type       | Description                                                                                         | Default Value | Optional |
-| -------------------------- | ---------- | --------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `cb`                       | `Function` | The callback function to be executed at the specified interval when the condition is met.           | -             | No       |
-| `options`                  | `object`   | An object containing the following options.                                                         | -             | Yes      |
-| `options.ms`               | `number`   | The interval duration in milliseconds.                                                              | -             | Yes      |
-| `options.when`             | `boolean`  | The condition that determines whether the interval should be active (`true`) or paused (`false`).   | `false`       | Yes      |
-| `options.startImmediately` | `boolean`  | (Optional) Whether to start the interval immediately when the condition is met. Default is `false`. | `false`       | Yes      |
+| Name      | Type         | Description                                                                               | Default Value | Optional |
+| --------- | ------------ | ----------------------------------------------------------------------------------------- | ------------- | -------- |
+| `cb`      | `() => void` | The callback function to be executed at the specified interval when the condition is met. | —             | No       |
+| `options` | `Options`    | An object containing the following options.                                               | —             | No       |
+
+### Options
+
+| Name               | Type      | Description                                                                                       | Default Value | Optional |
+| ------------------ | --------- | ------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `ms`               | `number`  | The interval duration in milliseconds.                                                            | —             | No       |
+| `when`             | `boolean` | The condition that determines whether the interval should be active (`true`) or paused (`false`). | —             | No       |
+| `startImmediately` | `boolean` | Whether to start the interval immediately when the condition is met.                              | `false`       | Yes      |
 
 ### Return Values
 
-| Type       | Description                                               |
-| ---------- | --------------------------------------------------------- |
-| `Function` | A function to clear the interval and pause the execution. |
+| Name            | Type         | Description                                               |
+| --------------- | ------------ | --------------------------------------------------------- |
+| `clearInterval` | `() => void` | A function to clear the interval and pause the execution. |

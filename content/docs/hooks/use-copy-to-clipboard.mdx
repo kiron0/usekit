@@ -79,7 +79,7 @@ export function Component() {
 
 ### Return Values
 
-| Index | Type                                 | Description                                                             |
-| ----- | ------------------------------------ | ----------------------------------------------------------------------- |
-| `0`   | `(text: string) => Promise<boolean>` | Function to copy text to the clipboard.                                 |
-| `1`   | `boolean`                            | Indicates if the last copy was successful, resetting after the `delay`. |
+| Name       | Type                              | Description                                                                                                          |
+| ---------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `copy`     | `(text: string) => Promise<void>` | Function to copy text to the clipboard. Throws if the clipboard is unsupported, `text` is empty, or the write fails. |
+| `isCopied` | `boolean`                         | Indicates if the last copy was successful, resetting after the `delay`.                                              |

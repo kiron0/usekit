@@ -60,19 +60,19 @@ export function Component() {
 
 ### Parameters
 
-| Name          | Type                                | Description                                                               | Default Value | Optional |
-| ------------- | ----------------------------------- | ------------------------------------------------------------------------- | ------------- | -------- |
-| `ref`         | `React.RefObject<HTMLInputElement>` | Reference to the input element that should receive masking behavior.      | —             | No       |
-| `maskPattern` | `string \| Array<string \| RegExp>` | String mask or declarative token list describing the desired input shape. | —             | No       |
-| `options`     | `UseMaskedInputOptions`             | Configuration object for placeholder characters and lifecycle callbacks.  | `{}`          | Yes      |
+| Name          | Type                                        | Description                                                               | Default Value | Optional |
+| ------------- | ------------------------------------------- | ------------------------------------------------------------------------- | ------------- | -------- |
+| `ref`         | `React.RefObject<HTMLInputElement \| null>` | Reference to the input element that should receive masking behavior.      | —             | No       |
+| `maskPattern` | `string \| Array<string \| RegExp>`         | String mask or declarative token list describing the desired input shape. | —             | No       |
+| `options`     | `UseMaskedInputOptions`                     | Configuration object for placeholder characters and lifecycle callbacks.  | `{}`          | Yes      |
 
 ### Options
 
-| Name              | Type                      | Description                                                              | Default Value |
-| ----------------- | ------------------------- | ------------------------------------------------------------------------ | ------------- |
-| `placeholderChar` | `string`                  | Optional character to surface remaining slots (e.g., `_` or `•`).        | `""`          |
-| `onAccept`        | `(value: string) => void` | Fired whenever a character is accepted; receives the unmasked raw value. | —             |
-| `onComplete`      | `(value: string) => void` | Fired when every dynamic token in the pattern has been satisfied.        | —             |
+| Name              | Type                      | Description                                                              | Default Value | Optional |
+| ----------------- | ------------------------- | ------------------------------------------------------------------------ | ------------- | -------- |
+| `placeholderChar` | `string`                  | Optional character to surface remaining slots (e.g., `_` or `•`).        | `""`          | Yes      |
+| `onAccept`        | `(value: string) => void` | Fired whenever a character is accepted; receives the unmasked raw value. | —             | Yes      |
+| `onComplete`      | `(value: string) => void` | Fired when every dynamic token in the pattern has been satisfied.        | —             | Yes      |
 
 ### Return Values
 

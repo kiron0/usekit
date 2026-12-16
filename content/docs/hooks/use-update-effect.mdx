@@ -61,7 +61,11 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type                   | Description                                          | Default Value | Optional |
-| ---------- | ---------------------- | ---------------------------------------------------- | ------------- | -------- |
-| `callback` | `() => void`           | Function to run on component updates.                | -             | No       |
-| `deps`     | `React.DependencyList` | Dependencies for the effect, similar to `useEffect`. | `[]`          | Yes      |
+| Name           | Type         | Description                                          | Default Value | Optional |
+| -------------- | ------------ | ---------------------------------------------------- | ------------- | -------- |
+| `callback`     | `() => void` | Function to run on component updates.                | —             | No       |
+| `dependencies` | `any[]`      | Dependencies for the effect, similar to `useEffect`. | —             | No       |
+
+### Return Values
+
+This hook does not return a value.

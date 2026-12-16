@@ -59,6 +59,10 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
 | Name        | Type                                                                   | Description                                                             |
@@ -68,4 +72,4 @@ export function Component() {
 | `isTest`    | `boolean`                                                              | Indicates if the code is running in a test environment.                 |
 | `isDev`     | `boolean`                                                              | Indicates if the code is running in a development environment.          |
 | `isProd`    | `boolean`                                                              | Indicates if the code is running in a production environment.           |
-| `isEnv`     | `(env: "browser" \| "server" \| "dev" \| "prod" \| "test") => boolean` | Function to check if the current environment matches the specified one. |
+| `isEnv`     | `(env: "browser" \| "server" \| "test" \| "dev" \| "prod") => boolean` | Function to check if the current environment matches the specified one. |

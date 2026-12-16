@@ -56,17 +56,21 @@ export function ReaderMode() {
 
 ## API Reference
 
-### `useWakeLock(options?)`
+### Parameters
 
-#### Parameters
+| Name      | Type                 | Description                                        | Default Value | Optional |
+| --------- | -------------------- | -------------------------------------------------- | ------------- | -------- |
+| `options` | `UseWakeLockOptions` | Controls automatic release and reacquire behavior. | `{}`          | Yes      |
 
-| Name      | Type                 | Description                                        | Optional |
-| --------- | -------------------- | -------------------------------------------------- | -------- |
-| `options` | `UseWakeLockOptions` | Controls automatic release and reacquire behavior. | Yes      |
+### Options
 
-#### Return value
+| Name                  | Type       | Description                                                                              | Default Value | Optional |
+| --------------------- | ---------- | ---------------------------------------------------------------------------------------- | ------------- | -------- |
+| `autoReleaseOnHidden` | `boolean`  | Releases the wake lock when the page becomes hidden.                                     | `true`        | Yes      |
+| `reacquireOnVisible`  | `boolean`  | Re-requests the wake lock when the page becomes visible again after a hidden transition. | `true`        | Yes      |
+| `type`                | `"screen"` | Wake lock type to request. The web platform currently supports `"screen"`.               | `"screen"`    | Yes      |
 
-The hook returns an object `{ isSupported, isActive, error, request, release }`:
+### Return Values
 
 | Name          | Type                     | Description                                                  |
 | ------------- | ------------------------ | ------------------------------------------------------------ |
@@ -75,20 +79,6 @@ The hook returns an object `{ isSupported, isActive, error, request, release }`:
 | `error`       | `Error \| null`          | The last request or release error.                           |
 | `request`     | `() => Promise<boolean>` | Requests a wake lock and returns whether it became active.   |
 | `release`     | `() => Promise<void>`    | Releases the current wake lock and clears the desired state. |
-
-### Options
-
-```ts
-interface UseWakeLockOptions {
-  autoReleaseOnHidden?: boolean
-  reacquireOnVisible?: boolean
-  type?: "screen"
-}
-```
-
-- `autoReleaseOnHidden`: Releases the wake lock when the page becomes hidden. Defaults to `true`.
-- `reacquireOnVisible`: Re-requests the wake lock when the page becomes visible again after a hidden transition. Defaults to `true`.
-- `type`: Wake lock type to request. The web platform currently supports `"screen"`.
 
 ## Notes
 

@@ -177,7 +177,7 @@ const components = {
     <div className="my-6 w-full md:overflow-auto">
       <table
         className={cn(
-          "mdx-table relative w-full leading-[1.5] tabular-nums",
+          "mdx-table relative w-full text-sm leading-[1.5] wrap-anywhere tabular-nums",
           className
         )}
         {...props}
@@ -190,7 +190,7 @@ const components = {
   th: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <th
       className={cn(
-        "px-[1em] py-[0.65em] text-start font-medium whitespace-nowrap first:ps-0 last:pe-0 [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-2 py-2 text-start align-bottom font-medium wrap-normal first:ps-0 last:pe-0 [&[align=center]]:text-center [&[align=right]]:text-right",
         className
       )}
       {...props}
@@ -199,7 +199,7 @@ const components = {
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "max-w-72 px-[1em] py-[0.75em] text-start align-top first:ps-0 last:pe-0 [&[align=center]]:text-center [&[align=right]]:text-right",
+        "text-start align-top md:max-w-72 md:px-2 md:py-3 md:first:ps-0 md:first:wrap-normal md:last:pe-0 md:[&[align=center]]:text-center md:[&[align=right]]:text-right",
         className
       )}
       {...props}

@@ -112,11 +112,11 @@ export function Component() {
 
 ### Options
 
-| Name         | Type                       | Description                                                                     |
-| ------------ | -------------------------- | ------------------------------------------------------------------------------- |
-| `sanitizeFn` | `(text: string) => string` | Custom function to sanitize clipboard text. Default removes control characters. |
-| `onCopy`     | `(text: string) => void`   | Callback fired after successful copy with the sanitized text.                   |
-| `onPaste`    | `(text: string) => void`   | Callback fired after successful paste with the sanitized text.                  |
+| Name         | Type                       | Description                                                                     | Default Value | Optional |
+| ------------ | -------------------------- | ------------------------------------------------------------------------------- | ------------- | -------- |
+| `sanitizeFn` | `(text: string) => string` | Custom function to sanitize clipboard text. Default removes control characters. | —             | Yes      |
+| `onCopy`     | `(text: string) => void`   | Callback fired after successful copy with the sanitized text.                   | —             | Yes      |
+| `onPaste`    | `(text: string) => void`   | Callback fired after successful paste with the sanitized text.                  | —             | Yes      |
 
 ### Return Values
 

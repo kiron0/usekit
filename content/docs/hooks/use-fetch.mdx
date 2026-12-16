@@ -77,16 +77,22 @@ export function Component() {
 
 ### Parameters
 
-| Name      | Type     | Description                                                                   | Default Value | Optional |
-| --------- | -------- | ----------------------------------------------------------------------------- | ------------- | -------- |
-| `url`     | `string` | The URL to fetch data from.                                                   | -             | No       |
-| `options` | `object` | Additional options for the fetch request, such as headers or request methods. | `{}`          | Yes      |
+| Name      | Type              | Description                                                                   | Default Value | Optional |
+| --------- | ----------------- | ----------------------------------------------------------------------------- | ------------- | -------- |
+| `url`     | `string`          | The URL to fetch data from.                                                   | —             | No       |
+| `options` | `UseFetchOptions` | Additional options for the fetch request, such as headers or request methods. | —             | Yes      |
+
+### Options
+
+| Name             | Type                         | Description                                                                          | Default Value | Optional |
+| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------ | ------------- | -------- |
+| `cache`          | `boolean`                    | Whether to cache successful responses per URL for the lifetime of the hook instance. | —             | Yes      |
+| `...RequestInit` | `Omit<RequestInit, "cache">` | Any standard fetch option such as `method`, `headers` or `body`.                     | —             | Yes      |
 
 ### Return Values
 
-| Name            | Type                 | Description                                                                    |
-| --------------- | -------------------- | ------------------------------------------------------------------------------ |
-| `state`         | `object`             | The state object containing the fetched data and error status.                 |
-| `state.error`   | `error \| undefined` | The error object if an error occurred during the fetch, otherwise `undefined`. |
-| `state.data`    | `any \| undefined`   | The fetched data if the fetch was successful, otherwise `undefined`.           |
-| `state.loading` | `boolean`            | The loading state of the fetch request.                                        |
+| Name      | Type                 | Description                                                                    |
+| --------- | -------------------- | ------------------------------------------------------------------------------ |
+| `data`    | `T \| undefined`     | The fetched data if the fetch was successful, otherwise `undefined`.           |
+| `error`   | `Error \| undefined` | The error object if an error occurred during the fetch, otherwise `undefined`. |
+| `loading` | `boolean`            | The loading state of the fetch request.                                        |

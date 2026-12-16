@@ -50,18 +50,21 @@ export function PresencePing() {
 
 ## API Reference
 
-### `useBroadcastChannel(name, options?)`
+### Parameters
 
-#### Parameters
+| Name      | Type                            | Description                                                  | Default Value | Optional |
+| --------- | ------------------------------- | ------------------------------------------------------------ | ------------- | -------- |
+| `name`    | `string`                        | Channel name shared by every tab that should communicate.    | —             | No       |
+| `options` | `UseBroadcastChannelOptions<T>` | Optional callbacks for received messages and receive errors. | `{}`          | Yes      |
 
-| Name      | Type                            | Description                                                  | Optional |
-| --------- | ------------------------------- | ------------------------------------------------------------ | -------- |
-| `name`    | `string`                        | Channel name shared by every tab that should communicate.    | No       |
-| `options` | `UseBroadcastChannelOptions<T>` | Optional callbacks for received messages and receive errors. | Yes      |
+### Options
 
-#### Return value
+| Name             | Type                     | Description                                                                  | Default Value | Optional |
+| ---------------- | ------------------------ | ---------------------------------------------------------------------------- | ------------- | -------- |
+| `onMessage`      | `(data: T) => void`      | Runs whenever a message is received on the active channel.                   | —             | Yes      |
+| `onMessageError` | `(event: Event) => void` | Runs when the browser reports a message deserialization or delivery failure. | —             | Yes      |
 
-The hook returns an object `{ isSupported, isClosed, lastMessage, error, postMessage, close }`:
+### Return Values
 
 | Name          | Type                      | Description                                                   |
 | ------------- | ------------------------- | ------------------------------------------------------------- |
@@ -71,18 +74,6 @@ The hook returns an object `{ isSupported, isClosed, lastMessage, error, postMes
 | `error`       | `Error \| null`           | Last send or receive error.                                   |
 | `postMessage` | `(message: T) => boolean` | Sends a message and returns whether dispatch succeeded.       |
 | `close`       | `() => void`              | Closes the channel and detaches message handlers.             |
-
-### Options
-
-```ts
-interface UseBroadcastChannelOptions<T> {
-  onMessage?: (data: T) => void
-  onMessageError?: (event: Event) => void
-}
-```
-
-- `onMessage`: Runs whenever a message is received on the active channel.
-- `onMessageError`: Runs when the browser reports a message deserialization or delivery failure.
 
 ## Notes
 

@@ -51,19 +51,15 @@ The hook provides a simple way to scroll to elements by their ID without modifyi
 
 ## API Reference
 
-### `useAnchorScroll()`
-
-Returns an object with one method:
-
-| Name         | Type                   | Description                                       |
-| ------------ | ---------------------- | ------------------------------------------------- |
-| `scrollToId` | `(id: string) => void` | Scrolls smoothly to the element with the given ID |
-
 ### Parameters
 
-#### `scrollToId(id: string)`
+This hook does not take any parameters.
 
-- **`id`** (required): The ID of the element to scroll to. The element must exist in the DOM and have the matching `id` attribute.
+### Return Values
+
+| Name         | Type                   | Description                                                                                                                                            |
+| ------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scrollToId` | `(id: string) => void` | Scrolls smoothly to the element with the given ID. The `id` argument is required and the element must exist in the DOM with a matching `id` attribute. |
 
 ## Examples
 

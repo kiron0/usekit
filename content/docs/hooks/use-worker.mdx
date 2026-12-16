@@ -73,13 +73,13 @@ export function Component() {
 
 | Name           | Type     | Description                              | Default Value | Optional |
 | -------------- | -------- | ---------------------------------------- | ------------- | -------- |
-| `workerScript` | `string` | The URL of the worker script to be used. | -             | No       |
+| `workerScript` | `string` | The URL of the worker script to be used. | —             | No       |
 
 ### Return Values
 
-| Name        | Type                           | Description                           |
-| ----------- | ------------------------------ | ------------------------------------- |
-| `result`    | `T \| null`                    | The result from the worker.           |
-| `error`     | `Error \| null`                | Error object if the worker fails.     |
-| `isRunning` | `boolean`                      | Function to terminate the worker.     |
-| `run`       | `(data: any) => Promise<void>` | Function to run the worker with data. |
+| Name        | Type                  | Description                              |
+| ----------- | --------------------- | ---------------------------------------- |
+| `result`    | `T \| null`           | The result from the worker.              |
+| `error`     | `Error \| null`       | Error object if the worker fails.        |
+| `isRunning` | `boolean`             | Whether the worker is currently running. |
+| `run`       | `(data: any) => void` | Function to run the worker with data.    |

@@ -73,28 +73,35 @@ export function Component() {
 
 ## API Reference
 
-### Parameters
+### `encrypt()`
 
-#### encrypt()
+#### Parameters
 
 | Name     | Type      | Description                        | Default Value | Optional |
 | -------- | --------- | ---------------------------------- | ------------- | -------- |
-| `data`   | `unknown` | The data to be encrypted           |               | No       |
-| `secret` | `string`  | The secret key used for encryption |               | No       |
+| `data`   | `unknown` | The data to be encrypted           | —             | No       |
+| `secret` | `string`  | The secret key used for encryption | —             | No       |
 
-#### decrypt()
+#### Return Values
+
+| Name        | Type                       | Description                                                             |
+| ----------- | -------------------------- | ----------------------------------------------------------------------- |
+| `encrypted` | `Promise<string \| false>` | Serializes `data` as JSON and encrypts it. Resolves `false` on failure. |
+
+### `decrypt()`
+
+#### Parameters
 
 | Name         | Type     | Description                        | Default Value | Optional |
 | ------------ | -------- | ---------------------------------- | ------------- | -------- |
-| `cipherText` | `string` | The encrypted string to decrypt    |               | No       |
-| `secret`     | `string` | The secret key used for decryption |               | No       |
+| `cipherText` | `string` | The encrypted string to decrypt    | —             | No       |
+| `secret`     | `string` | The secret key used for decryption | —             | No       |
 
-### Return Values
+#### Return Values
 
-| Name      | Type                                                            | Description                                                                 |
-| --------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `encrypt` | `(data: unknown, secret: string) => Promise<string \| false>`   | Serializes `data` as JSON and encrypts it. Resolves `false` on failure.     |
-| `decrypt` | `<T>(cipherText: string, secret: string) => Promise<T \| false>` | Decrypts and parses the value. Resolves `false` for a wrong secret or tampered data. |
+| Name        | Type                  | Description                                                                          |
+| ----------- | --------------------- | ------------------------------------------------------------------------------------ |
+| `decrypted` | `Promise<T \| false>` | Decrypts and parses the value. Resolves `false` for a wrong secret or tampered data. |
 
 ## How it works
 

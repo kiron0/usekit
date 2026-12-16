@@ -76,11 +76,17 @@ export function Component() {
 
 ### Parameters
 
-| Name               | Type                       | Description                                                                            | Default Value              | Optional |
-| ------------------ | -------------------------- | -------------------------------------------------------------------------------------- | -------------------------- | -------- |
-| `initialDirection` | `"ltr" \| "rtl" \| "auto"` | Initial text direction to set. Defaults to `auto`.                                     | `auto`                     | Yes      |
-| `watch`            | `boolean`                  | Whether to watch for changes in text direction. Defaults to `true`.                    | `true`                     | Yes      |
-| `targetElement`    | `HTMLElement \| null`      | Element to observe for text direction changes. Defaults to `document.documentElement`. | `document.documentElement` | Yes      |
+| Name      | Type      | Description           | Default Value | Optional |
+| --------- | --------- | --------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration object. | `{}`          | Yes      |
+
+### Options
+
+| Name               | Type                       | Description                                     | Default Value              | Optional |
+| ------------------ | -------------------------- | ----------------------------------------------- | -------------------------- | -------- |
+| `initialDirection` | `"ltr" \| "rtl" \| "auto"` | Initial text direction to set.                  | `"auto"`                   | Yes      |
+| `watch`            | `boolean`                  | Whether to watch for changes in text direction. | `true`                     | Yes      |
+| `targetElement`    | `HTMLElement \| null`      | Element to observe for text direction changes.  | `document.documentElement` | Yes      |
 
 ### Return Values
 

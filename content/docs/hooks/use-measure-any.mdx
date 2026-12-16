@@ -69,6 +69,12 @@ export function Component() {
 
 ### Parameters
 
+| Name      | Type             | Description                        | Default Value | Optional |
+| --------- | ---------------- | ---------------------------------- | ------------- | -------- |
+| `options` | `MeasureOptions` | Configuration object for the hook. | —             | No       |
+
+### Options
+
 | Name                  | Type                                                           | Description                                      | Default Value   | Optional |
 | --------------------- | -------------------------------------------------------------- | ------------------------------------------------ | --------------- | -------- |
 | `borderRadius`        | `number`                                                       | The radius of the border corners.                | `0.5`           | Yes      |
@@ -76,12 +82,13 @@ export function Component() {
 | `actionPosition`      | `"top-left" \| "top-right" \| "bottom-left" \| "bottom-right"` | The position of the action button.               | `"top-right"`   | Yes      |
 | `measurementPosition` | `"top-left" \| "top-right" \| "bottom-left" \| "bottom-right"` | The position where the measurement is displayed. | `"bottom-left"` | Yes      |
 | `startMeasure`        | `boolean`                                                      | Whether to start measuring immediately.          | `false`         | Yes      |
-| `ref`                 | `React.RefObject<HTMLDivElement \| null>`                      | A ref to the element that will be measured.      | -               | Yes      |
+| `ref`                 | `React.RefObject<HTMLDivElement \| null>`                      | A ref to the element that will be measured.      | —               | Yes      |
 
 ### Return Values
 
-| Name               | Type              | Description                                                         |
-| ------------------ | ----------------- | ------------------------------------------------------------------- |
-| `measurements`     | `Object`          | An object containing the measured dimensions (e.g., width, height). |
-| `MeasureComponent` | `React.Component` | A React component that can be used to render the measurement UI.    |
-| `reset`            | `() => void`      | A function to reset the measurement points.                         |
+| Name               | Type                                          | Description                                                                                                                                              |
+| ------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isMobile`         | `boolean`                                     | Whether the viewport is considered mobile. Measuring is disabled on mobile.                                                                              |
+| `measurements`     | `{ width: Measure; height: Measure } \| null` | An object containing the measured dimensions (e.g., width, height), each with `px`, `cm`, `rem` and `inches` values. `null` until a measurement is made. |
+| `MeasureComponent` | `() => React.ReactNode`                       | A React component that can be used to render the measurement UI.                                                                                         |
+| `reset`            | `() => void`                                  | A function to reset the measurement points.                                                                                                              |

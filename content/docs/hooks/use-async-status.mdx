@@ -121,15 +121,23 @@ type options<TData, TError> = {
 
 ### Parameters
 
-| Name      | Type                                                                                                                 | Description                                                                                 | Default Value       | Optional |
-| --------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------- | -------- |
-| `asyncFn` | `AsyncFunction<TArgs, TData, TError>`                                                                                | The asynchronous function to track. It can return `{ data: TData }` or `{ error: TError }`. | -                   | No       |
-| `options` | `{ loading: React.ReactNode, success: (data: TData) => React.ReactNode, error: (error: TError) => React.ReactNode }` | Custom JSX to render for loading, success, and error states.                                | `{ loading: null }` | Yes      |
+| Name      | Type                                                                               | Description                                                                                 | Default Value | Optional |
+| --------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `asyncFn` | `((...args: TArgs) => Promise<{ data: TData } \| { error: TError }>) \| undefined` | The asynchronous function to track. It can return `{ data: TData }` or `{ error: TError }`. | —             | No       |
+| `options` | `Options<TData, TError>`                                                           | Custom JSX to render for loading, success, and error states.                                | —             | Yes      |
+
+### Options
+
+| Name      | Type                                 | Description                                         | Default Value | Optional |
+| --------- | ------------------------------------ | --------------------------------------------------- | ------------- | -------- |
+| `loading` | `React.ReactNode`                    | JSX to render while the async operation is loading. | —             | Yes      |
+| `success` | `(data: TData) => React.ReactNode`   | JSX to render when the operation succeeds.          | —             | Yes      |
+| `error`   | `(error: TError) => React.ReactNode` | JSX to render when the operation fails.             | —             | Yes      |
 
 ### Return Values
 
 | Name      | Type                                                                                                                  | Description                                                                                              |
 | --------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `trigger` | `(...args: TArgs) => Promise<void>`                                                                                   | A function to trigger the async operation. Accepts the same arguments as `asyncFn`.                      |
-| `status`  | `{ state: 'idle' } \| { state: 'loading' } \| { state: 'success', data: TData } \| { state: 'error', error: TError }` | The current status of the async operation. Includes `state` and optional `data` or `error`.              |
+| `status`  | `{ state: "idle" } \| { state: "loading" } \| { state: "success"; data: TData } \| { state: "error"; error: TError }` | The current status of the async operation. Includes `state` and optional `data` or `error`.              |
 | `data`    | `React.ReactNode \| null`                                                                                             | The JSX to render based on the current status. Uses `options` if provided, otherwise defaults to `null`. |

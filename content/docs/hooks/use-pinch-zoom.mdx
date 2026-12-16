@@ -75,18 +75,24 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type         | Description                            | Default Value | Optional |
-| ---------- | ------------ | -------------------------------------- | ------------- | -------- |
-| `onZoom`   | `() => void` | Callback function when zooming occurs. | `undefined`   | Yes      |
-| `minScale` | `number`     | Minimum zoom scale.                    | `1`           | Yes      |
-| `maxScale` | `number`     | Maximum zoom scale.                    | `3`           | Yes      |
+| Name      | Type      | Description                   | Default Value | Optional |
+| --------- | --------- | ----------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration for pinch zoom. | `{}`          | Yes      |
+
+### Options
+
+| Name       | Type                      | Description                            | Default Value | Optional |
+| ---------- | ------------------------- | -------------------------------------- | ------------- | -------- |
+| `onZoom`   | `(scale: number) => void` | Callback function when zooming occurs. | —             | Yes      |
+| `minScale` | `number`                  | Minimum zoom scale.                    | `0.5`         | Yes      |
+| `maxScale` | `number`                  | Maximum zoom scale.                    | `3`           | Yes      |
 
 ### Return Values
 
-| Name           | Type         | Description                                |
-| -------------- | ------------ | ------------------------------------------ |
-| `scale`        | `number`     | Current zoom scale.                        |
-| `onTouchStart` | `() => void` | Touch start event handler.                 |
-| `onTouchMove`  | `() => void` | Touch move event handler.                  |
-| `onTouchEnd`   | `() => void` | Touch end event handler.                   |
-| `isSupported`  | `boolean`    | Indicates whether pinch zoom is supported. |
+| Name           | Type                            | Description                                |
+| -------------- | ------------------------------- | ------------------------------------------ |
+| `scale`        | `number`                        | Current zoom scale.                        |
+| `onTouchStart` | `(e: React.TouchEvent) => void` | Touch start event handler.                 |
+| `onTouchMove`  | `(e: React.TouchEvent) => void` | Touch move event handler.                  |
+| `onTouchEnd`   | `() => void`                    | Touch end event handler.                   |
+| `isSupported`  | `boolean`                       | Indicates whether pinch zoom is supported. |

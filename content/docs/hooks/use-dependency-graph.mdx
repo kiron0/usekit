@@ -69,15 +69,20 @@ function Dashboard() {
 
 ## API Reference
 
-### `useDependencyGraph(options?)`
+### Parameters
 
-| Name            | Type      | Description                                                         | Default       |
-| --------------- | --------- | ------------------------------------------------------------------- | ------------- |
-| `componentName` | `string`  | Component name to register (auto-detected if not provided).         | Auto-detected |
-| `autoTrack`     | `boolean` | Whether to automatically track hook dependencies (not implemented). | `false`       |
-| `filePath`      | `string`  | Custom file path for the component.                                 | —             |
+| Name      | Type                        | Description                           | Default Value | Optional |
+| --------- | --------------------------- | ------------------------------------- | ------------- | -------- |
+| `options` | `UseDependencyGraphOptions` | Configuration object described below. | `{}`          | Yes      |
 
-### Return value
+### Options
+
+| Name            | Type     | Description                                                 | Default Value | Optional |
+| --------------- | -------- | ----------------------------------------------------------- | ------------- | -------- |
+| `componentName` | `string` | Component name to register (auto-detected if not provided). | —             | Yes      |
+| `filePath`      | `string` | Custom file path for the component.                         | —             | Yes      |
+
+### Return Values
 
 | Name                 | Type                                                                                                  | Description                                                                |
 | -------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -91,59 +96,54 @@ function Dashboard() {
 | `exportGraph`        | `() => string`                                                                                        | Export the complete graph and analysis as JSON string.                     |
 | `downloadGraph`      | `(filename?: string) => void`                                                                         | Download the graph and analysis as a JSON file.                            |
 
-### Inspector Output
+### Types
 
-The `getInspectorOutput()` method returns an `InspectorOutput` object with the following structure:
+#### `InspectorOutput`
 
-```ts
-interface InspectorOutput {
-  graph: DependencyGraph
-  metrics: {
-    totalNodes: number
-    totalEdges: number
-    components: number
-    hooks: number
-    stores: number
-    contexts: number
-    maxDependencies: number
-    minDependencies: number
-    avgDependencies: number
-    couplingScore: number // 0-1, higher = more tightly coupled
-  }
-  clusters: Array<{
-    nodes: string[]
-    type: "tightly-coupled" | "loosely-coupled" | "isolated"
-    score: number
-  }>
-  recommendations: string[]
-}
-```
+| Name              | Type                                                                                                                                                                                                                | Description                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `graph`           | `DependencyGraph`                                                                                                                                                                                                   | The raw dependency graph.                                                 |
+| `metrics`         | `{ totalNodes: number; totalEdges: number; components: number; hooks: number; stores: number; contexts: number; maxDependencies: number; minDependencies: number; avgDependencies: number; couplingScore: number }` | Aggregate metrics. `couplingScore` is 0-1, higher = more tightly coupled. |
+| `clusters`        | `Array<{ nodes: string[]; type: "tightly-coupled" \| "loosely-coupled" \| "isolated"; score: number }>`                                                                                                             | Detected clusters of nodes.                                               |
+| `recommendations` | `string[]`                                                                                                                                                                                                          | Suggested improvements.                                                   |
 
-### Dependency Graph Structure
+#### `DependencyGraph`
 
-```ts
-interface DependencyGraph {
-  nodes: Map<string, DependencyNode>
-  edges: DependencyEdge[]
-  timestamp: number
-}
+| Name        | Type                          | Description               |
+| ----------- | ----------------------------- | ------------------------- |
+| `nodes`     | `Map<string, DependencyNode>` | Nodes keyed by node ID.   |
+| `edges`     | `DependencyEdge[]`            | All registered edges.     |
+| `timestamp` | `number`                      | Time the graph was built. |
 
-interface DependencyNode {
-  id: string
-  name: string
-  type: "component" | "hook" | "store" | "context"
-  filePath?: string
-  lineNumber?: number
-  metadata?: Record<string, unknown>
-}
+#### `DependencyNode`
 
-interface DependencyEdge {
-  from: string // source node ID
-  to: string // target node ID
-  type: "uses" | "provides" | "consumes" | "depends-on"
-  weight?: number // optional coupling strength indicator
-}
-```
+| Name         | Type                                            | Description                       |
+| ------------ | ----------------------------------------------- | --------------------------------- |
+| `id`         | `string`                                        | Unique node ID.                   |
+| `name`       | `string`                                        | Node name.                        |
+| `type`       | `"component" \| "hook" \| "store" \| "context"` | Node type.                        |
+| `filePath`   | `string \| undefined`                           | Optional file path of the node.   |
+| `lineNumber` | `number \| undefined`                           | Optional line number of the node. |
+| `metadata`   | `Record<string, unknown> \| undefined`          | Optional extra metadata.          |
+
+#### `DependencyEdge`
+
+| Name     | Type                                                 | Description                           |
+| -------- | ---------------------------------------------------- | ------------------------------------- |
+| `from`   | `string`                                             | Source node ID.                       |
+| `to`     | `string`                                             | Target node ID.                       |
+| `type`   | `"uses" \| "provides" \| "consumes" \| "depends-on"` | Edge type.                            |
+| `weight` | `number \| undefined`                                | Optional coupling strength indicator. |
+
+## Notes
+
+- Register each hook dependency with `registerHook`. The graph only includes dependencies you register.
+- The hook maintains a global dependency graph across all components using it. This allows you to analyze the entire application's dependency structure.
+- Component names are auto-detected from stack traces in development mode, but it's recommended to provide explicit `componentName` values for better accuracy.
+- The coupling score (0-1) is calculated based on average dependencies and edge density. Higher scores indicate tighter coupling.
+- Clusters are automatically identified by analyzing connected components. Tightly coupled clusters may benefit from refactoring.
+- Use `exportGraph()` to save analysis results for later review or to share with your team.
+- The hook is designed for development and architectural analysis. Consider clearing the graph periodically or using it only in development builds.
 
 ## Examples
 
@@ -226,15 +226,6 @@ function CouplingInspector() {
   )
 }
 ```
-
-## Notes
-
-- The hook maintains a global dependency graph across all components using it. This allows you to analyze the entire application's dependency structure.
-- Component names are auto-detected from stack traces in development mode, but it's recommended to provide explicit `componentName` values for better accuracy.
-- The coupling score (0-1) is calculated based on average dependencies and edge density. Higher scores indicate tighter coupling.
-- Clusters are automatically identified by analyzing connected components. Tightly coupled clusters may benefit from refactoring.
-- Use `exportGraph()` to save analysis results for later review or to share with your team.
-- The hook is designed for development and architectural analysis. Consider clearing the graph periodically or using it only in development builds.
 
 ## Use Cases
 

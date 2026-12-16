@@ -98,19 +98,25 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name        | Type                                                           | Description                           |
-| ----------- | -------------------------------------------------------------- | ------------------------------------- |
-| `exportCSV` | `(rows: T[], columns: Column<T>[], filename?: string) => void` | Exports the table data to a CSV file. |
+| Name        | Type                                                           | Description                                                                  |
+| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `exportCSV` | `(rows: T[], columns: Column<T>[], filename?: string) => void` | Exports the table data to a CSV file. `filename` defaults to `"export.csv"`. |
 
-### Column Interface
+### Types
 
-| Name       | Type                                      | Description                                                       |
-| ---------- | ----------------------------------------- | ----------------------------------------------------------------- |
-| `key`      | `keyof T`                                 | The property key from the row object.                             |
-| `header`   | `string`                                  | The display name for the CSV header column.                       |
-| `accessor` | `(row: T) => string \| number` (optional) | Optional function to transform or format the value before export. |
+#### `Column<T>`
+
+| Name        | Type                           | Description                                                       |
+| ----------- | ------------------------------ | ----------------------------------------------------------------- |
+| `key`       | `keyof T`                      | The property key from the row object.                             |
+| `header`    | `string`                       | The display name for the CSV header column.                       |
+| `accessor?` | `(row: T) => string \| number` | Optional function to transform or format the value before export. |
 
 ## Use Cases
 

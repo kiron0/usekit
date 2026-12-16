@@ -57,14 +57,14 @@ export function Component() {
 
 ### Parameters
 
-| Name                  | Type      | Description                                               | Default Value | Optional |
-| --------------------- | --------- | --------------------------------------------------------- | ------------- | -------- |
-| `initialValue`        | `T`       | The initial state value.                                  | `undefined`   | Yes      |
-| `logUnmountedUpdates` | `boolean` | Whether to log updates after the component has unmounted. | `false`       | Yes      |
+| Name                  | Type             | Description                                               | Default Value | Optional |
+| --------------------- | ---------------- | --------------------------------------------------------- | ------------- | -------- |
+| `initialValue`        | `T \| (() => T)` | The initial state value.                                  | —             | No       |
+| `logUnmountedUpdates` | `boolean`        | Whether to log updates after the component has unmounted. | `false`       | Yes      |
 
 ### Return Values
 
-| Name       | Type                 | Description                         |
-| ---------- | -------------------- | ----------------------------------- |
-| `state`    | `T`                  | The current state value.            |
-| `setState` | `(value: T) => void` | Function to update the state value. |
+| Name       | Type                                      | Description                         |
+| ---------- | ----------------------------------------- | ----------------------------------- |
+| `state`    | `T`                                       | The current state value.            |
+| `setState` | `React.Dispatch<React.SetStateAction<T>>` | Function to update the state value. |

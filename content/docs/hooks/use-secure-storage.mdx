@@ -63,25 +63,30 @@ export function Component() {
 
 ### Parameters
 
+| Name           | Type                      | Description                                           | Default Value | Optional |
+| -------------- | ------------------------- | ----------------------------------------------------- | ------------- | -------- |
+| `name`         | `string`                  | Storage key name.                                     | —             | No       |
+| `initialValue` | `T \| (() => T)`          | Initial value or function that returns initial value. | —             | No       |
+| `options`      | `UseSecureStorageOptions` | Configuration object for secure storage.              | `{}`          | Yes      |
+
+### Options
+
 | Name                | Type                                 | Description                                                       | Default Value    | Optional |
 | ------------------- | ------------------------------------ | ----------------------------------------------------------------- | ---------------- | -------- |
-| `name`              | `string`                             | Storage key name.                                                 | —                | No       |
-| `initialValue`      | `T \| (() => T)`                     | Initial value or function that returns initial value.             | —                | No       |
-| `options`           | `UseSecureStorageOptions`            | Configuration object for secure storage.                          | `{}`             | Yes      |
 | `storageType`       | `"localStorage" \| "sessionStorage"` | Type of storage to use.                                           | `"localStorage"` | Yes      |
-| `ttl`               | `number`                             | Time-to-live in milliseconds. Value expires after this duration.  | `undefined`      | Yes      |
-| `rotateKeyFn`       | `() => Promise<string> \| string`    | Key provider, called once per hook instance and cached.           | `undefined`      | Yes      |
-| `serverKeyEndpoint` | `string`                             | Server endpoint URL to fetch encryption key from.                 | `undefined`      | Yes      |
-| `encryptionKey`     | `string`                             | Static encryption key (if provided, overrides other key sources). | `undefined`      | Yes      |
+| `ttl`               | `number`                             | Time-to-live in milliseconds. Value expires after this duration.  | —                | Yes      |
+| `rotateKeyFn`       | `() => Promise<string> \| string`    | Key provider, called once per hook instance and cached.           | —                | Yes      |
+| `serverKeyEndpoint` | `string`                             | Server endpoint URL to fetch encryption key from.                 | —                | Yes      |
+| `encryptionKey`     | `string`                             | Static encryption key (if provided, overrides other key sources). | —                | Yes      |
 
 ### Return Values
 
-| Name       | Type                                 | Description                                                    |
-| ---------- | ------------------------------------ | -------------------------------------------------------------- |
-| `value`    | `T`                                  | Current decrypted value from storage.                          |
+| Name       | Type                                          | Description                                                                 |
+| ---------- | --------------------------------------------- | --------------------------------------------------------------------------- |
+| `value`    | `T`                                           | Current decrypted value from storage.                                       |
 | `setValue` | `(value: SetStateAction<T>) => Promise<void>` | Updates the value immediately and resolves once it is encrypted and stored. |
-| `remove`   | `() => void`                         | Function to remove the stored value and its local key.         |
-| `isReady`  | `boolean`                            | `false` until the stored value has been read and decrypted.    |
+| `remove`   | `() => void`                                  | Function to remove the stored value and its local key.                      |
+| `isReady`  | `boolean`                                     | `false` until the stored value has been read and decrypted.                 |
 
 ## Key Management
 

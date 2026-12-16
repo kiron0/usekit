@@ -62,13 +62,28 @@ export function Component() {
 
 ### Parameters
 
-| Name             | Type                                 | Description                                      | Default Value                    | Optional |
-| ---------------- | ------------------------------------ | ------------------------------------------------ | -------------------------------- | -------- |
-| `items`          | `Array<T>`                           | The array of items to manage.                    | -                                | No       |
-| `options.getKey` | `(item: T, index: number) => string` | Function to generate a unique key for each item. | `(item, index) => String(index)` | Yes      |
+| Name      | Type         | Description                         | Default Value | Optional |
+| --------- | ------------ | ----------------------------------- | ------------- | -------- |
+| `items`   | `T[]`        | The array of items to manage.       | —             | No       |
+| `options` | `Options<T>` | Configuration options for the hook. | —             | Yes      |
+
+### Options
+
+| Name     | Type                                 | Description                                      | Default Value | Optional |
+| -------- | ------------------------------------ | ------------------------------------------------ | ------------- | -------- |
+| `getKey` | `(item: T, index: number) => string` | Function to generate a unique key for each item. | —             | Yes      |
 
 ### Return Values
 
-| Name         | Type                          | Description                                |
-| ------------ | ----------------------------- | ------------------------------------------ |
-| `keyedItems` | `Array<T & { _key: string }>` | The array of items with unique keys added. |
+| Name         | Type         | Description                                                                                                                      |
+| ------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `keyedItems` | `Keyed<T>[]` | The array of items with unique keys added. Object items get a `_key` property; primitive items are wrapped as `{ value, _key }`. |
+
+### Types
+
+#### `Keyed<T>`
+
+| Name    | Type     | Description                                                     |
+| ------- | -------- | --------------------------------------------------------------- |
+| `_key`  | `string` | The unique key assigned to the item.                            |
+| `value` | `T`      | The original item. Present only when the item is not an object. |

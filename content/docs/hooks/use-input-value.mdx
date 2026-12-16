@@ -68,13 +68,13 @@ export function Component() {
 
 ### Parameters
 
-| Name      | Type                                               | Description                     | Default Value | Optional |
-| --------- | -------------------------------------------------- | ------------------------------- | ------------- | -------- |
-| `initial` | `string \| number \| boolean \| null \| undefined` | The initial value of the input. | `""`          | Yes      |
+| Name           | Type     | Description                     | Default Value | Optional |
+| -------------- | -------- | ------------------------------- | ------------- | -------- |
+| `initialValue` | `string` | The initial value of the input. | —             | No       |
 
 ### Return Values
 
-| Name       | Type                       | Description                                         |
-| ---------- | -------------------------- | --------------------------------------------------- |
-| `value`    | `string`                   | The current value of the input.                     |
-| `onChange` | `React.ChangeEventHandler` | The event handler to update the value of the input. |
+| Name       | Type                                                   | Description                                         |
+| ---------- | ------------------------------------------------------ | --------------------------------------------------- |
+| `value`    | `string`                                               | The current value of the input.                     |
+| `onChange` | `(event: React.ChangeEvent<HTMLInputElement>) => void` | The event handler to update the value of the input. |

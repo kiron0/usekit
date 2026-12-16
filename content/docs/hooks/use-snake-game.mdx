@@ -127,9 +127,9 @@ export function Component() {
 
 ### Parameters
 
-| Name    | Type                           | Description                           | Default Value | Optional |
-| ------- | ------------------------------ | ------------------------------------- | ------------- | -------- |
-| `level` | `"easy" \| "normal" \| "hard"` | Difficulty preset that controls speed | `"normal"`    | Yes      |
+| Name    | Type         | Description                                                              | Default Value | Optional |
+| ------- | ------------ | ------------------------------------------------------------------------ | ------------- | -------- |
+| `level` | `Difficulty` | Difficulty preset that controls speed: `"easy"`, `"normal"` or `"hard"`. | `"normal"`    | Yes      |
 
 ### Return Values
 
@@ -144,7 +144,17 @@ export function Component() {
 | `startGame`  | `() => void`                          | Function to start the game.                |
 | `resetGame`  | `() => void`                          | Function to reset the game.                |
 | `gridSize`   | `number`                              | The size of the grid (width and height).   |
-| `level`      | `"easy" \| "normal" \| "hard"`        | Current difficulty in use.                 |
+| `level`      | `Difficulty`                          | Current difficulty in use.                 |
+
+### Types
+
+#### `Difficulty`
+
+| Name     | Type       | Description           |
+| -------- | ---------- | --------------------- |
+| `EASY`   | `"easy"`   | Slowest speed preset. |
+| `NORMAL` | `"normal"` | Default speed preset. |
+| `HARD`   | `"hard"`   | Fastest speed preset. |
 
 ## Notes
 

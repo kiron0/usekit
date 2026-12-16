@@ -73,8 +73,8 @@ export default function UseAdaptiveLanguageDemo() {
   return (
     <div className="w-full space-y-6">
       <div className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-col gap-1.5">
             <Label>{translations.currentLocale}</Label>
             <p className="text-sm text-muted-foreground">
               {locale}{" "}

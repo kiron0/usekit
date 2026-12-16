@@ -58,12 +58,17 @@ export function Component() {
 
 ### Parameters
 
-| Name             | Type                       | Description                                            | Default Value                          | Optional |
-| ---------------- | -------------------------- | ------------------------------------------------------ | -------------------------------------- | -------- |
-| `options`        | `UseNetworkQualityOptions` | Configuration object for network quality measurement.  | —                                      | No       |
-| `sampleInterval` | `number`                   | Interval in milliseconds between quality measurements. | `5000`                                 | Yes      |
-| `testEndpoint`   | `string`                   | URL endpoint to use for network measurements.          | `"https://www.google.com/favicon.ico"` | Yes      |
-| `enabled`        | `boolean`                  | Whether to enable network quality monitoring.          | `true`                                 | Yes      |
+| Name      | Type                       | Description                                           | Default Value | Optional |
+| --------- | -------------------------- | ----------------------------------------------------- | ------------- | -------- |
+| `options` | `UseNetworkQualityOptions` | Configuration object for network quality measurement. | `{}`          | Yes      |
+
+### Options
+
+| Name             | Type      | Description                                            | Default Value                          | Optional |
+| ---------------- | --------- | ------------------------------------------------------ | -------------------------------------- | -------- |
+| `sampleInterval` | `number`  | Interval in milliseconds between quality measurements. | `5000`                                 | Yes      |
+| `testEndpoint`   | `string`  | URL endpoint to use for network measurements.          | `"https://www.google.com/favicon.ico"` | Yes      |
+| `enabled`        | `boolean` | Whether to enable network quality monitoring.          | `true`                                 | Yes      |
 
 ### Return Values
 
@@ -75,6 +80,16 @@ export function Component() {
 | `category`    | `NetworkQualityCategory` | Quality category: `"excellent"`, `"good"`, `"fair"`, `"poor"`, or `"unknown"`. |
 | `isMeasuring` | `boolean`                | Whether a measurement is currently in progress.                                |
 | `error`       | `Error \| null`          | Error object if measurement failed, null otherwise.                            |
+
+## Notes
+
+- RTT is measured using HEAD/GET requests to the test endpoint
+- Download speed is measured by downloading a test resource and calculating throughput
+- Upload speed measurement may fail if the test endpoint doesn't support POST requests
+- Measurements are performed periodically based on `sampleInterval`
+- The hook automatically re-measures when the device comes back online
+- Network quality categorization uses a weighted scoring system based on all available metrics
+- Some measurements may fail due to CORS or endpoint restrictions; the hook handles these gracefully
 
 ### Quality Categories
 
@@ -139,13 +154,3 @@ const { category } = useNetworkQuality({
   enabled: false, // Disable automatic monitoring
 })
 ```
-
-## Notes
-
-- RTT is measured using HEAD/GET requests to the test endpoint
-- Download speed is measured by downloading a test resource and calculating throughput
-- Upload speed measurement may fail if the test endpoint doesn't support POST requests
-- Measurements are performed periodically based on `sampleInterval`
-- The hook automatically re-measures when the device comes back online
-- Network quality categorization uses a weighted scoring system based on all available metrics
-- Some measurements may fail due to CORS or endpoint restrictions; the hook handles these gracefully

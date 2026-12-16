@@ -46,7 +46,7 @@ The `useTextToVoice` hook provides text-to-speech functionality using the Web Sp
 
 ### Example
 
-```tsx {1, 4-19}
+```tsx {1, 4-18}
 import { useTextToVoice } from "@/hooks/use-speakup"
 
 export function Component() {
@@ -64,7 +64,6 @@ export function Component() {
     pitch: 1.2,
     rate: 1.1,
     volume: 0.8,
-    chunkSize: 100,
   })
 
   return (
@@ -89,31 +88,6 @@ export function Component() {
 }
 ```
 
-### Parameters
-
-| Name        | Type                      | Description                                                 | Default Value | Optional |
-| ----------- | ------------------------- | ----------------------------------------------------------- | ------------- | -------- |
-| `text`      | `string`                  | The text to be spoken.                                      | `""`          | No       |
-| `pitch`     | `number`                  | The pitch of the voice (0 to 2).                            | `1`           | Yes      |
-| `rate`      | `number`                  | The speed of the speech (0.1 to 10).                        | `1`           | Yes      |
-| `volume`    | `number`                  | The volume of the speech (0 to 1).                          | `1`           | Yes      |
-| `chunkSize` | `number`                  | The maximum number of characters per chunk for long texts.  | `200`         | Yes      |
-| `onError`   | `(error: string) => void` | Callback function to handle errors during speech synthesis. | `undefined`   | Yes      |
-
-### Return Values
-
-| Property      | Type                     | Description                                                        |
-| ------------- | ------------------------ | ------------------------------------------------------------------ |
-| `speak`       | `() => void`             | Starts speaking the text.                                          |
-| `pause`       | `() => void`             | Pauses the speech.                                                 |
-| `resume`      | `() => void`             | Resumes paused speech.                                             |
-| `cancel`      | `() => void`             | Stops and cancels the speech.                                      |
-| `setVoice`    | `(name: string) => void` | Sets the voice by name (use `voices` array for available options). |
-| `isSpeaking`  | `boolean`                | Indicates whether speech is currently active.                      |
-| `isPaused`    | `boolean`                | Indicates whether speech is paused.                                |
-| `voices`      | `string[]`               | Array of available voice names.                                    |
-| `isSupported` | `boolean`                | Indicates whether the browser supports the Web Speech API.         |
-
 ## Voice To Text
 
 The `useVoiceToText` hook provides speech-to-text functionality using the Web Speech API. It supports continuous listening and error handling.
@@ -128,7 +102,7 @@ export function Component() {
     startListening,
     stopListening,
     isListening,
-    isStopped,
+    retry,
     transcript,
     reset,
     isSupported,
@@ -144,30 +118,70 @@ export function Component() {
       </button>
       <button onClick={reset}>Reset</button>
       <p>{transcript}</p>
-      {!isSupported && <p>Your browser does not support speech recognition.</p>}
-      {isStopped && <p>Speech recognition stopped.</p>}
+      {!isSupported && <button onClick={retry}>Check microphone access</button>}
     </div>
   )
 }
 ```
 
-### Parameters
+## API Reference
+
+### `useTextToVoice`
+
+#### Parameters
+
+| Name      | Type                 | Description           | Default Value | Optional |
+| --------- | -------------------- | --------------------- | ------------- | -------- |
+| `options` | `TextToVoiceOptions` | Configuration object. | —             | No       |
+
+#### Options
+
+| Name     | Type     | Description                          | Default Value | Optional |
+| -------- | -------- | ------------------------------------ | ------------- | -------- |
+| `text`   | `string` | The text to be spoken.               | —             | No       |
+| `pitch`  | `number` | The pitch of the voice (0 to 2).     | `1`           | Yes      |
+| `rate`   | `number` | The speed of the speech (0.1 to 10). | `1`           | Yes      |
+| `volume` | `number` | The volume of the speech (0 to 1).   | `1`           | Yes      |
+
+#### Return Values
+
+| Name          | Type                     | Description                                                        |
+| ------------- | ------------------------ | ------------------------------------------------------------------ |
+| `speak`       | `() => void`             | Starts speaking the text.                                          |
+| `pause`       | `() => void`             | Pauses the speech.                                                 |
+| `resume`      | `() => void`             | Resumes paused speech.                                             |
+| `cancel`      | `() => void`             | Stops and cancels the speech.                                      |
+| `voice`       | `string \| undefined`    | Name of the currently selected voice.                              |
+| `setVoice`    | `(name: string) => void` | Sets the voice by name (use `voices` array for available options). |
+| `isSpeaking`  | `boolean`                | Indicates whether speech is currently active.                      |
+| `isPaused`    | `boolean`                | Indicates whether speech is paused.                                |
+| `voices`      | `string[]`               | Array of available voice names.                                    |
+| `isSupported` | `boolean`                | Indicates whether the browser supports the Web Speech API.         |
+
+### `useVoiceToText`
+
+#### Parameters
+
+| Name      | Type                 | Description           | Default Value | Optional |
+| --------- | -------------------- | --------------------- | ------------- | -------- |
+| `options` | `VoiceToTextOptions` | Configuration object. | `{}`          | Yes      |
+
+#### Options
 
 | Name         | Type      | Description                                                               | Default Value | Optional |
 | ------------ | --------- | ------------------------------------------------------------------------- | ------------- | -------- |
 | `lang`       | `string`  | The language for speech recognition.                                      | `"en-US"`     | Yes      |
 | `continuous` | `boolean` | Whether to continuously listen for speech or stop after the first result. | `true`        | Yes      |
 
-### Return Values
+#### Return Values
 
-| Property         | Type                              | Description                                                  |
-| ---------------- | --------------------------------- | ------------------------------------------------------------ |
-| `startListening` | `() => void`                      | Starts listening for speech input.                           |
-| `stopListening`  | `() => void`                      | Stops listening for speech input.                            |
-| `isListening`    | `boolean`                         | Indicates whether speech recognition is active.              |
-| `isStopped`      | `boolean`                         | Indicates whether speech recognition was explicitly stopped. |
-| `transcript`     | `string`                          | The recognized text from speech input.                       |
-| `reset`          | `() => void`                      | Resets the transcript and stops listening.                   |
-| `isSupported`    | `boolean`                         | Indicates whether the browser supports the Web Speech API.   |
-| `error`          | `permission` \| `device` \| `api` | The type of error that occurred.                             |
-| `retry`          | `() => void`                      | Retries speech recognition after an error.                   |
+| Name             | Type                                             | Description                                                             |
+| ---------------- | ------------------------------------------------ | ----------------------------------------------------------------------- |
+| `startListening` | `() => void`                                     | Starts listening for speech input.                                      |
+| `stopListening`  | `() => void`                                     | Stops listening for speech input.                                       |
+| `isListening`    | `boolean`                                        | Indicates whether speech recognition is active.                         |
+| `transcript`     | `string`                                         | The recognized text from speech input.                                  |
+| `reset`          | `() => void`                                     | Resets the transcript and stops listening.                              |
+| `isSupported`    | `boolean`                                        | Indicates whether the browser supports the Web Speech API.              |
+| `error`          | `"permission" \| "device" \| "api" \| undefined` | The type of error that occurred.                                        |
+| `retry`          | `() => Promise<void>`                            | Checks speech recognition support and requests microphone access again. |

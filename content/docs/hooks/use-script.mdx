@@ -129,12 +129,17 @@ useEffect(() => {
 
 ### Parameters
 
-| Name                       | Type                     | Description                                                                                                                                                                                | Default Value | Optional |
-| -------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | -------- |
-| `src`                      | `string`                 | URL source of the script to be loaded                                                                                                                                                      | -             | No       |
-| `options?`                 | `object`                 | Optional configuration object                                                                                                                                                              | `{}`          | Yes      |
-| `options.removeOnUnmount`  | `boolean`                | When true, removes script tag on component unmount (default: false)                                                                                                                        | `false`       | Yes      |
-| `options.customAttributes` | `Record<string, string>` | `customAttributes` which is an object of custom string attributes that will be added to the script tag, this can be useful for specifying things like license keys in `data-x` attributes. | `{}`          | Yes      |
+| Name      | Type      | Description                            | Default Value | Optional |
+| --------- | --------- | -------------------------------------- | ------------- | -------- |
+| `src`     | `string`  | URL source of the script to be loaded. | —             | No       |
+| `options` | `Options` | Optional configuration object.         | `{}`          | Yes      |
+
+### Options
+
+| Name               | Type                     | Description                                                                                                                                                    | Default Value | Optional |
+| ------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `removeOnUnmount`  | `boolean`                | When true, removes script tag on component unmount.                                                                                                            | `false`       | Yes      |
+| `customAttributes` | `Record<string, string>` | An object of custom string attributes that will be added to the script tag, this can be useful for specifying things like license keys in `data-x` attributes. | `{}`          | Yes      |
 
 ### Return Values
 

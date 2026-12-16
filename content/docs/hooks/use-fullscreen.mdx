@@ -70,12 +70,16 @@ export function Component() {
 
 ## API Reference
 
+### Parameters
+
+This hook does not take any parameters.
+
 ### Return Values
 
-| Name                | Type         | Description                               |
-| ------------------- | ------------ | ----------------------------------------- |
-| `ref`               | `RefObject`  | Ref to the element                        |
-| `isFullscreen`      | `boolean`    | Whether the element is in fullscreen mode |
-| `requestFullscreen` | `() => void` | Function to request fullscreen mode       |
-| `exitFullscreen`    | `() => void` | Function to exit fullscreen mode          |
-| `toggleFullscreen`  | `() => void` | Function to toggle fullscreen mode        |
+| Name                | Type                 | Description                                |
+| ------------------- | -------------------- | ------------------------------------------ |
+| `ref`               | `React.RefObject<T>` | Ref to the element.                        |
+| `isFullscreen`      | `boolean`            | Whether the element is in fullscreen mode. |
+| `requestFullscreen` | `() => void`         | Function to request fullscreen mode.       |
+| `exitFullscreen`    | `() => void`         | Function to exit fullscreen mode.          |
+| `toggleFullscreen`  | `() => void`         | Function to toggle fullscreen mode.        |

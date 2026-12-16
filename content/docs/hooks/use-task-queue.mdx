@@ -64,22 +64,15 @@ export function Component() {
 
 ### Parameters
 
-| Name          | Type                  | Description                                          | Default Value | Optional |
-| ------------- | --------------------- | ---------------------------------------------------- | ------------- | -------- |
-| `options`     | `UseTaskQueueOptions` | Configuration object for the task queue.             | —             | No       |
-| `concurrency` | `number`              | Maximum number of tasks that can run simultaneously. | —             | No       |
+| Name      | Type                  | Description                              | Default Value | Optional |
+| --------- | --------------------- | ---------------------------------------- | ------------- | -------- |
+| `options` | `UseTaskQueueOptions` | Configuration object for the task queue. | —             | No       |
 
 ### Options
 
-| Name          | Type     | Description                                                     | Default Value |
-| ------------- | -------- | --------------------------------------------------------------- | ------------- |
-| `concurrency` | `number` | Maximum number of concurrent tasks. Must be a positive integer. | —             |
-
-### Enqueue Options
-
-| Name       | Type     | Description                                                 | Default Value |
-| ---------- | -------- | ----------------------------------------------------------- | ------------- |
-| `priority` | `number` | Task priority. Higher numbers execute first. Defaults to 0. | `0`           |
+| Name          | Type     | Description                                                     | Default Value | Optional |
+| ------------- | -------- | --------------------------------------------------------------- | ------------- | -------- |
+| `concurrency` | `number` | Maximum number of concurrent tasks. Must be a positive integer. | —             | No       |
 
 ### Return Values
 
@@ -87,6 +80,14 @@ export function Component() {
 | ----------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `enqueue`   | `<T>(task: () => Promise<T>, options?: EnqueueOptions) => Promise<T>` | Enqueues an async task and returns a promise that resolves when the task completes. |
 | `cancelAll` | `() => void`                                                          | Cancels all pending tasks (running tasks will complete).                            |
+
+### Types
+
+#### `EnqueueOptions`
+
+| Name        | Type     | Description                                                   |
+| ----------- | -------- | ------------------------------------------------------------- |
+| `priority?` | `number` | Task priority. Higher numbers execute first. Defaults to `0`. |
 
 ## Examples
 

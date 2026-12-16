@@ -73,7 +73,7 @@
 
   @media (width < 48rem) {
     .mdx-table {
-      @apply block text-[length:0.875em];
+      @apply block;
 
       thead {
         @apply sr-only;
@@ -88,7 +88,7 @@
       }
 
       td {
-        @apply block max-w-none! p-0! text-start!;
+        @apply block;
       }
 
       td:first-child {
@@ -96,7 +96,7 @@
       }
 
       td:not(:first-child)[data-label]::before {
-        @apply mb-0.5 block text-[length:0.8125em] text-muted-foreground;
+        @apply mb-0.5 block text-xs text-muted-foreground;
         content: attr(data-label);
       }
     }

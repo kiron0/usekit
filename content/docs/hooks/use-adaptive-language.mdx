@@ -58,14 +58,19 @@ export function Component() {
 
 ### Parameters
 
-| Name                  | Type                         | Description                                                                 | Default Value          | Optional |
-| --------------------- | ---------------------------- | --------------------------------------------------------------------------- | ---------------------- | -------- |
-| `options`             | `UseAdaptiveLanguageOptions` | Configuration object for the adaptive language hook.                        | —                      | No       |
-| `supportedLocales`    | `string[]`                   | Array of locale codes (e.g., `["en", "es", "fr"]`) that your app supports.  | —                      | No       |
-| `defaultLocale`       | `string`                     | Fallback locale if browser detection fails and no stored preference exists. | First supported locale | Yes      |
-| `storageKey`          | `string`                     | localStorage key for persisting user preference.                            | `"usekit:locale"`      | Yes      |
-| `persist`             | `boolean`                    | Whether to persist locale preference to localStorage.                       | `true`                 | Yes      |
-| `detectBrowserLocale` | `boolean`                    | Whether to automatically detect and use browser/system locale.              | `true`                 | Yes      |
+| Name      | Type                         | Description                                          | Default Value | Optional |
+| --------- | ---------------------------- | ---------------------------------------------------- | ------------- | -------- |
+| `options` | `UseAdaptiveLanguageOptions` | Configuration object for the adaptive language hook. | —             | No       |
+
+### Options
+
+| Name                  | Type       | Description                                                                              | Default Value     | Optional |
+| --------------------- | ---------- | ---------------------------------------------------------------------------------------- | ----------------- | -------- |
+| `supportedLocales`    | `string[]` | Array of locale codes (e.g., `["en", "es", "fr"]`) that your app supports.               | —                 | No       |
+| `defaultLocale`       | `string`   | Preferred locale when no saved preference exists. Takes priority over browser detection. | —                 | Yes      |
+| `storageKey`          | `string`   | localStorage key for persisting user preference.                                         | `"usekit:locale"` | Yes      |
+| `persist`             | `boolean`  | Whether to persist locale preference to localStorage.                                    | `true`            | Yes      |
+| `detectBrowserLocale` | `boolean`  | Whether to automatically detect and use browser/system locale.                           | `true`            | Yes      |
 
 ### Return Values
 

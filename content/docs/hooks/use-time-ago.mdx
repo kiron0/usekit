@@ -58,9 +58,17 @@ export function Component() {
 
 ### Parameters
 
-| Name   | Type   | Description                                  | Default Value | Optional |
-| ------ | ------ | -------------------------------------------- | ------------- | -------- |
-| `date` | `Date` | The date to format into a 'time ago' string. | -             | No       |
+| Name        | Type                       | Description                                  | Default Value | Optional |
+| ----------- | -------------------------- | -------------------------------------------- | ------------- | -------- |
+| `timestamp` | `Date \| number \| string` | The date to format into a 'time ago' string. | —             | No       |
+| `options`   | `TimeAgoOptions`           | Configuration object.                        | `{}`          | Yes      |
+
+### Options
+
+| Name       | Type                   | Description                                                    | Default Value | Optional |
+| ---------- | ---------------------- | -------------------------------------------------------------- | ------------- | -------- |
+| `interval` | `number`               | How often, in milliseconds, the relative time is recalculated. | `60000`       | Yes      |
+| `locale`   | `Intl.LocalesArgument` | Locale used to format the relative time.                       | `"en"`        | Yes      |
 
 ### Return Values
 

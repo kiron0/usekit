@@ -69,21 +69,27 @@ export function ClipboardPanel() {
 
 ### Parameters
 
-| Name                  | Type      | Description                                                 | Default Value                | Optional |
-| --------------------- | --------- | ----------------------------------------------------------- | ---------------------------- | -------- |
-| `options.size`        | `number`  | Maximum number of entries to keep.                          | `10`                         | Yes      |
-| `options.storageKey`  | `string`  | LocalStorage key used to persist history.                   | `"usekit:clipboard-history"` | Yes      |
-| `options.secureClear` | `boolean` | When true, attempts to wipe the OS clipboard when clearing. | `false`                      | Yes      |
-| `options.dedupe`      | `boolean` | Remove duplicates and move re-inserted items to the front.  | `true`                       | Yes      |
+| Name      | Type                         | Description                           | Default Value | Optional |
+| --------- | ---------------------------- | ------------------------------------- | ------------- | -------- |
+| `options` | `UseClipboardHistoryOptions` | Configuration object described below. | `{}`          | Yes      |
+
+### Options
+
+| Name          | Type      | Description                                                 | Default Value                | Optional |
+| ------------- | --------- | ----------------------------------------------------------- | ---------------------------- | -------- |
+| `size`        | `number`  | Maximum number of entries to keep.                          | `10`                         | Yes      |
+| `storageKey`  | `string`  | LocalStorage key used to persist history.                   | `"usekit:clipboard-history"` | Yes      |
+| `secureClear` | `boolean` | When true, attempts to wipe the OS clipboard when clearing. | `false`                      | Yes      |
+| `dedupe`      | `boolean` | Remove duplicates and move re-inserted items to the front.  | `true`                       | Yes      |
 
 ### Return Values
 
-| Name          | Type                      | Description                                                           |
-| ------------- | ------------------------- | --------------------------------------------------------------------- |
-| `list`        | `string[]`                | Ordered history (newest first).                                       |
-| `push(value)` | `(value: string) => void` | Adds a value to history, applying dedupe and size constraints.        |
-| `pull()`      | `() => Promise<void>`     | Reads `navigator.clipboard` and stores the text.                      |
-| `clear()`     | `() => Promise<void>`     | Clears history and optionally wipes the clipboard (if `secureClear`). |
+| Name    | Type                      | Description                                                           |
+| ------- | ------------------------- | --------------------------------------------------------------------- |
+| `list`  | `string[]`                | Ordered history (newest first).                                       |
+| `push`  | `(value: string) => void` | Adds a value to history, applying dedupe and size constraints.        |
+| `pull`  | `() => Promise<void>`     | Reads `navigator.clipboard` and stores the text.                      |
+| `clear` | `() => Promise<void>`     | Clears history and optionally wipes the clipboard (if `secureClear`). |
 
 ## Notes
 

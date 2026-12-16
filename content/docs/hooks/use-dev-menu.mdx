@@ -145,20 +145,20 @@ function App() {
 
 ### Parameters
 
-| Parameter | Type      | Description                        |
-| --------- | --------- | ---------------------------------- |
-| `options` | `Options` | Configuration options for the hook |
+| Name      | Type      | Description                        | Default Value | Optional |
+| --------- | --------- | ---------------------------------- | ------------- | -------- |
+| `options` | `Options` | Configuration options for the hook | `{}`          | Yes      |
 
 ### Options
 
-| Option     | Type       | Default                     | Description                                                                      |
-| ---------- | ---------- | --------------------------- | -------------------------------------------------------------------------------- |
-| `shortcut` | `string[]` | `["Control", "Shift", "D"]` | Keyboard shortcut keys. Supports "Control", "Shift", "Alt", "Meta", and any key. |
-| `enabled`  | `boolean`  | `true`                      | Whether the keyboard shortcut is enabled                                         |
+| Name       | Type       | Description                                                                      | Default Value                                                             | Optional |
+| ---------- | ---------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------- |
+| `shortcut` | `string[]` | Keyboard shortcut keys. Supports "Control", "Shift", "Alt", "Meta", and any key. | `["Control", "Shift", "D"]` (`["Meta", "Shift", "D"]` on Apple platforms) | Yes      |
+| `enabled`  | `boolean`  | Whether the keyboard shortcut is enabled                                         | `true`                                                                    | Yes      |
 
-### Returns
+### Return Values
 
-| Property | Type         | Description                            |
+| Name     | Type         | Description                            |
 | -------- | ------------ | -------------------------------------- |
 | `open`   | `() => void` | Function to open the dev menu          |
 | `close`  | `() => void` | Function to close the dev menu         |

@@ -95,27 +95,44 @@ export function ApplicationFormPage() {
 
 ### Parameters
 
-| Name                    | Type      | Description                                                        | Default Value  | Optional |
-| ----------------------- | --------- | ------------------------------------------------------------------ | -------------- | -------- |
-| `name`                  | `string`  | Identifier used for the storage key (`usekit:form-autosave:name`). | —              | No       |
-| `values`                | `T`       | Any serializable form data (objects, arrays, deeply nested).       | —              | No       |
-| `options.debounceMs`    | `number`  | Delay (ms) before persisting after changes.                        | `1200`         | Yes      |
-| `options.storage`       | `Storage` | Custom storage (e.g., `sessionStorage`).                           | `localStorage` | Yes      |
-| `options.enabled`       | `boolean` | Toggle autosave logic.                                             | `true`         | Yes      |
-| `options.flushOnUnload` | `boolean` | Flush pending drafts automatically when the page hides or unloads. | `false`        | Yes      |
+| Name      | Type                     | Description                                                        | Default Value | Optional |
+| --------- | ------------------------ | ------------------------------------------------------------------ | ------------- | -------- |
+| `name`    | `string`                 | Identifier used for the storage key (`usekit:form-autosave:name`). | —             | No       |
+| `values`  | `T`                      | Any serializable form data (objects, arrays, deeply nested).       | —             | No       |
+| `options` | `UseFormAutosaveOptions` | Configuration options for the hook.                                | `{}`          | Yes      |
+
+### Options
+
+| Name            | Type      | Description                                                        | Default Value  | Optional |
+| --------------- | --------- | ------------------------------------------------------------------ | -------------- | -------- |
+| `debounceMs`    | `number`  | Delay (ms) before persisting after changes.                        | `1200`         | Yes      |
+| `storage`       | `Storage` | Custom storage (e.g., `sessionStorage`).                           | `localStorage` | Yes      |
+| `enabled`       | `boolean` | Toggle autosave logic.                                             | `true`         | Yes      |
+| `flushOnUnload` | `boolean` | Flush pending drafts automatically when the page hides or unloads. | `false`        | Yes      |
 
 ### Return Values
 
-| Name          | Type                          | Description                                                    |
-| ------------- | ----------------------------- | -------------------------------------------------------------- |
-| `savedAt`     | `number \| null`              | Timestamp of the last persisted draft.                         |
-| `isSaving`    | `boolean`                     | `true` while a debounce cycle is writing to storage.           |
-| `hasDraft`    | `boolean`                     | `true` if a draft exists in storage.                           |
-| `hasConflict` | `boolean`                     | `true` when another session saved newer data.                  |
-| `conflict`    | `AutosaveConflict<T> \| null` | The conflicting draft payload and metadata.                    |
-| `restore()`   | `() => T \| null`             | Returns the stored values so you can hydrate your form.        |
-| `clear()`     | `() => void`                  | Removes the draft and resets metadata.                         |
-| `flush()`     | `() => void`                  | Persists the current `values` immediately, bypassing debounce. |
+| Name             | Type                          | Description                                                            |
+| ---------------- | ----------------------------- | ---------------------------------------------------------------------- |
+| `savedAt`        | `number \| null`              | Timestamp of the last persisted draft.                                 |
+| `isSaving`       | `boolean`                     | `true` while a debounce cycle is writing to storage.                   |
+| `hasDraft`       | `boolean`                     | `true` if a draft exists in storage.                                   |
+| `hasConflict`    | `boolean`                     | `true` when another session saved newer data.                          |
+| `conflict`       | `AutosaveConflict<T> \| null` | The conflicting draft payload and metadata.                            |
+| `restore`        | `() => T \| null`             | Returns the stored values so you can hydrate your form.                |
+| `clear`          | `() => void`                  | Removes the draft and resets metadata.                                 |
+| `flush`          | `() => void`                  | Persists the current `values` immediately, bypassing debounce.         |
+| `hydratedValues` | `T \| null`                   | The values loaded from the stored draft, or `null` when there is none. |
+
+### Types
+
+#### `AutosaveConflict<T>`
+
+| Name        | Type     | Description                                                 |
+| ----------- | -------- | ----------------------------------------------------------- |
+| `values`    | `T`      | The conflicting draft values.                               |
+| `savedAt`   | `number` | Timestamp when the conflicting draft was saved.             |
+| `sessionId` | `string` | Identifier of the session that saved the conflicting draft. |
 
 ## Conflict detection
 

@@ -78,11 +78,17 @@ function CounterInput({
 
 ### Parameters
 
+| Name      | Type       | Description                           | Default Value | Optional |
+| --------- | ---------- | ------------------------------------- | ------------- | -------- |
+| `options` | `Props<T>` | Configuration object described below. | —             | No       |
+
+### Options
+
 | Name          | Type                 | Description                                                                                                 | Default Value | Optional |
 | ------------- | -------------------- | ----------------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `prop`        | `T`                  | The controlled value provided by the parent component. If defined, the hook operates in controlled mode.    | `undefined`   | Yes      |
-| `defaultProp` | `T`                  | The default value used in uncontrolled mode when `prop` is undefined.                                       | `undefined`   | Yes      |
-| `onChange`    | `(state: T) => void` | Callback invoked when the value changes in controlled mode or when `setUncontrolledProp` triggers a change. | `undefined`   | Yes      |
+| `prop`        | `T`                  | The controlled value provided by the parent component. If defined, the hook operates in controlled mode.    | —             | Yes      |
+| `defaultProp` | `T`                  | The default value used in uncontrolled mode when `prop` is undefined.                                       | —             | Yes      |
+| `onChange`    | `(state: T) => void` | Callback invoked when the value changes in controlled mode or when `setUncontrolledProp` triggers a change. | —             | Yes      |
 
 ### Return Values
 

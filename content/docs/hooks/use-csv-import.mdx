@@ -138,15 +138,15 @@ export function Component() {
 
 | Name      | Type               | Description                                               | Default Value | Optional |
 | --------- | ------------------ | --------------------------------------------------------- | ------------- | -------- |
-| `file`    | `File \| null`     | The CSV file to parse. Set to `null` to clear the import. | -             | No       |
+| `file`    | `File \| null`     | The CSV file to parse. Set to `null` to clear the import. | —             | No       |
 | `options` | `CsvImportOptions` | Configuration options for parsing.                        | `{}`          | Yes      |
 
 ### Options
 
-| Name             | Type      | Description                                 | Default Value |
-| ---------------- | --------- | ------------------------------------------- | ------------- |
-| `delimiter`      | `string`  | The CSV delimiter character.                | `","`         |
-| `skipEmptyLines` | `boolean` | Whether to skip empty lines during parsing. | `true`        |
+| Name             | Type      | Description                                 | Default Value | Optional |
+| ---------------- | --------- | ------------------------------------------- | ------------- | -------- |
+| `delimiter`      | `string`  | The CSV delimiter character.                | `","`         | Yes      |
+| `skipEmptyLines` | `boolean` | Whether to skip empty lines during parsing. | `true`        | Yes      |
 
 ### Return Values
 

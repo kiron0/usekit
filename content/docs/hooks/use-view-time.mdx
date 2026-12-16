@@ -47,21 +47,20 @@ export function AnalyticsRow() {
 
 ## API Reference
 
-### `useViewTime(ref, options?)`
+### Parameters
 
-Tracks how long the referenced element is considered visible in the viewport, updating a running total in seconds.
+| Name      | Type                                   | Description                                     | Default Value | Optional |
+| --------- | -------------------------------------- | ----------------------------------------------- | ------------- | -------- |
+| `ref`     | `React.RefObject<HTMLElement \| null>` | Ref pointing to the DOM node you want to track. | —             | No       |
+| `options` | `UseViewTimeOptions`                   | Configuration object for visibility thresholds. | `{}`          | Yes      |
 
-#### Parameters
+### Options
 
-| Name        | Type                                   | Description                                                           | Optional | Default |
-| ----------- | -------------------------------------- | --------------------------------------------------------------------- | -------- | ------- |
-| `ref`       | `React.RefObject<HTMLElement \| null>` | Ref pointing to the DOM node you want to track.                       | No       | —       |
-| `options`   | `UseViewTimeOptions`                   | Configuration object for visibility thresholds.                       | Yes      | `{}`    |
-| `threshold` | `number`                               | Intersection ratio required before a period counts as “viewed” (0–1). | Yes      | `0.5`   |
+| Name        | Type     | Description                                                           | Default Value | Optional |
+| ----------- | -------- | --------------------------------------------------------------------- | ------------- | -------- |
+| `threshold` | `number` | Intersection ratio required before a period counts as “viewed” (0–1). | `0.5`         | Yes      |
 
-#### Return value
-
-The hook returns an object `{ secondsViewed }`:
+### Return Values
 
 | Name            | Type     | Description                                                  |
 | --------------- | -------- | ------------------------------------------------------------ |
@@ -69,15 +68,17 @@ The hook returns an object `{ secondsViewed }`:
 
 ### Types
 
-```ts
-interface UseViewTimeOptions {
-  threshold?: number
-}
+#### `UseViewTimeOptions`
 
-interface UseViewTimeResult {
-  secondsViewed: number
-}
-```
+| Name         | Type     | Description                                                     |
+| ------------ | -------- | --------------------------------------------------------------- |
+| `threshold?` | `number` | Intersection ratio required before a period counts as “viewed”. |
+
+#### `UseViewTimeResult`
+
+| Name            | Type     | Description                                                  |
+| --------------- | -------- | ------------------------------------------------------------ |
+| `secondsViewed` | `number` | Total whole seconds the element has been considered visible. |
 
 ## How it works
 
@@ -89,6 +90,7 @@ interface UseViewTimeResult {
 
 ## Notes
 
+- Tracks how long the referenced element is considered visible in the viewport, updating a running total in seconds.
 - Ideal for content analytics (hero sections, pricing modules, promoted content) where you care about **view time**, not just page loads.
 - Works best when each tracked element has a stable `ref`; re-mounting a component resets its timer.
 - For per-user or per-session analytics, combine `useViewTime` with your own event pipeline to send summarized counts to your backend.

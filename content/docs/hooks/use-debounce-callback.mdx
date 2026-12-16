@@ -76,12 +76,32 @@ export function Component() {
 
 ### Parameters
 
-| Name       | Type         | Description                                     | Default Value | Optional |
-| ---------- | ------------ | ----------------------------------------------- | ------------- | -------- |
-| `Function` | `() => void` | The cleanup function to be executed on unmount. | -             | No       |
+| Name      | Type                                        | Description                                           | Default Value | Optional |
+| --------- | ------------------------------------------- | ----------------------------------------------------- | ------------- | -------- |
+| `func`    | `T extends (...args: any) => ReturnType<T>` | The function to debounce.                             | —             | No       |
+| `delay`   | `number`                                    | Delay in milliseconds before the function is invoked. | `500`         | Yes      |
+| `options` | `DebounceOptions`                           | Options passed to the underlying `lodash.debounce`.   | —             | Yes      |
+
+### Options
+
+| Name       | Type      | Description                                               | Default Value | Optional |
+| ---------- | --------- | --------------------------------------------------------- | ------------- | -------- |
+| `leading`  | `boolean` | Invoke the function on the leading edge of the delay.     | —             | Yes      |
+| `trailing` | `boolean` | Invoke the function on the trailing edge of the delay.    | —             | Yes      |
+| `maxWait`  | `number`  | Maximum time in milliseconds the function may be delayed. | —             | Yes      |
 
 ### Return Values
 
-| Type       | Description                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------- |
-| `Function` | The debounced function that can be called to execute the original function after the delay. |
+| Name        | Type                | Description                                                                                                                                          |
+| ----------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `debounced` | `DebouncedState<T>` | The debounced function that can be called to execute the original function after the delay. It also exposes `cancel()`, `flush()` and `isPending()`. |
+
+### Types
+
+#### `DebouncedState<T>`
+
+| Name        | Type                               | Description                                 |
+| ----------- | ---------------------------------- | ------------------------------------------- |
+| `cancel`    | `() => void`                       | Cancels any pending invocation.             |
+| `flush`     | `() => ReturnType<T> \| undefined` | Immediately invokes any pending invocation. |
+| `isPending` | `() => boolean`                    | Returns whether an invocation is pending.   |

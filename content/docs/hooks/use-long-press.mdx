@@ -75,21 +75,34 @@ export function Component() {
 
 ### Parameters
 
-| Name                | Type       | Description                                                                                                            | Default Value | Optional |
-| ------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
-| `callback`          | `Function` | This is the function to be executed when a long press event is detected.                                               | -             | No       |
-| `options`           | `object`   | This is an optional configuration object provided when calling `useLongPress`.                                         | `{}`          | Yes      |
-| `options.threshold` | `number`   | This is the time (in milliseconds) the user must press and hold to trigger a long press event. Default value is `400`. | `400`         | Yes      |
-| `options.onStart`   | `Function` | This function is called when the user starts pressing.                                                                 | -             | Yes      |
-| `options.onFinish`  | `Function` | This function is called when a long press event finishes successfully (the user releases after the threshold).         | -             | Yes      |
-| `options.onCancel`  | `Function` | This function is called when a press event is cancelled (the user releases before the threshold).                      | -             | Yes      |
+| Name       | Type                | Description                                                                    | Default Value | Optional |
+| ---------- | ------------------- | ------------------------------------------------------------------------------ | ------------- | -------- |
+| `callback` | `LongPressCallback` | This is the function to be executed when a long press event is detected.       | —             | No       |
+| `options`  | `LongPressOptions`  | This is an optional configuration object provided when calling `useLongPress`. | `{}`          | Yes      |
+
+### Options
+
+| Name        | Type                              | Description                                                                                                    | Default Value | Optional |
+| ----------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `threshold` | `number`                          | This is the time (in milliseconds) the user must press and hold to trigger a long press event.                 | `400`         | Yes      |
+| `onStart`   | `(event: LongPressEvent) => void` | This function is called when the user starts pressing.                                                         | —             | Yes      |
+| `onFinish`  | `(event: LongPressEvent) => void` | This function is called when a long press event finishes successfully (the user releases after the threshold). | —             | Yes      |
+| `onCancel`  | `(event: LongPressEvent) => void` | This function is called when a press event is cancelled (the user releases before the threshold).              | —             | Yes      |
 
 ### Return Values
 
-| Name           | Type       | Description                            |
-| -------------- | ---------- | -------------------------------------- |
-| `onMouseDown`  | `Function` | This is the mouse down event handler.  |
-| `onMouseUp`    | `Function` | This is the mouse up event handler.    |
-| `onMouseLeave` | `Function` | This is the mouse leave event handler. |
-| `onTouchStart` | `Function` | This is the touch start event handler. |
-| `onTouchEnd`   | `Function` | This is the touch end event handler.   |
+| Name           | Type                                | Description                            |
+| -------------- | ----------------------------------- | -------------------------------------- |
+| `onMouseDown`  | `(event: React.MouseEvent) => void` | This is the mouse down event handler.  |
+| `onMouseUp`    | `(event: React.MouseEvent) => void` | This is the mouse up event handler.    |
+| `onMouseLeave` | `(event: React.MouseEvent) => void` | This is the mouse leave event handler. |
+| `onTouchStart` | `(event: React.TouchEvent) => void` | This is the touch start event handler. |
+| `onTouchEnd`   | `(event: React.TouchEvent) => void` | This is the touch end event handler.   |
+
+### Types
+
+#### `LongPressEvent`
+
+| Name             | Type                                   | Description                                       |
+| ---------------- | -------------------------------------- | ------------------------------------------------- |
+| `LongPressEvent` | `React.MouseEvent \| React.TouchEvent` | The mouse or touch event passed to the callbacks. |

@@ -47,6 +47,30 @@ it("copies the selected command and preserves the choice across manual installat
   expect(screen.getByRole("tab", { name: "bun", selected: true })).toBeTruthy()
 })
 
+it("labels mobile cells with the headers from their own table", async () => {
+  const source = [
+    "| Name | **Type** |",
+    "| --- | --- |",
+    "| key | `string \\| null` |",
+    "| count | number |",
+    "",
+    "| Name | Description |",
+    "| --- | --- |",
+    "| key | Storage key |",
+  ].join("\n")
+  const { container } = render(await Mdx({ source }))
+  const cells = Array.from(container.querySelectorAll("td"))
+  expect(cells.map((cell) => cell.dataset.label)).toEqual([
+    "Name",
+    "Type",
+    "Name",
+    "Type",
+    "Name",
+    "Description",
+  ])
+  expect(cells[1].textContent).toBe("string | null")
+})
+
 it("highlights the specified lines while leaving inline code and short snippets unnumbered", async () => {
   const source = [
     "Use `count` here.",

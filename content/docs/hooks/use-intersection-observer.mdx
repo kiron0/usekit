@@ -74,18 +74,18 @@ export function Component() {
 
 ### Parameters
 
-| Name         | Type                           | Description                                                   | Default Value       | Optional |
-| ------------ | ------------------------------ | ------------------------------------------------------------- | ------------------- | -------- |
-| `elementRef` | `React.RefObject<T>`           | A React ref object pointing to the target element to observe. | -                   | No       |
-| `options`    | `UseIntersectionObserverProps` | Optional configuration for the Intersection Observer.         | [See Below](#props) | Yes      |
+| Name         | Type                         | Description                                                   | Default Value | Optional |
+| ------------ | ---------------------------- | ------------------------------------------------------------- | ------------- | -------- |
+| `elementRef` | `React.RefObject<T \| null>` | A React ref object pointing to the target element to observe. | —             | No       |
+| `options`    | `Props`                      | Optional configuration for the Intersection Observer.         | `{}`          | Yes      |
 
-### Props
+### Options
 
-| Name          | Type                          | Default | Description                                                                            |
-| ------------- | ----------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| `threshold?`  | `number \| number[]`          | `0`     | (Optional) The percentage of the target's visibility required to trigger the observer. |
-| `root?`       | `Element \| Document \| null` | `null`  | (Optional) The root element used as the viewport for checking visibility.              |
-| `rootMargin?` | `string`                      | `"0%"`  | (Optional) Margin around the root element to grow or shrink the intersection area.     |
+| Name         | Type                          | Description                                                                 | Default Value | Optional |
+| ------------ | ----------------------------- | --------------------------------------------------------------------------- | ------------- | -------- |
+| `threshold`  | `number \| number[]`          | The percentage of the target's visibility required to trigger the observer. | `0`           | Yes      |
+| `root`       | `Element \| Document \| null` | The root element used as the viewport for checking visibility.              | `null`        | Yes      |
+| `rootMargin` | `string`                      | Margin around the root element to grow or shrink the intersection area.     | `"0%"`        | Yes      |
 
 ### Return Values
 
@@ -93,7 +93,9 @@ export function Component() {
 | ------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
 | `entry` | `IntersectionObserverEntry \| undefined` | The intersection observer entry containing details about the target element. |
 
-### `IntersectionObserverEntry` Key Properties
+### Types
+
+#### `IntersectionObserverEntry`
 
 | Name                 | Type                      | Description                                                         |
 | -------------------- | ------------------------- | ------------------------------------------------------------------- |
@@ -103,7 +105,7 @@ export function Component() {
 | `rootBounds`         | `DOMRectReadOnly \| null` | The bounding rectangle of the root element.                         |
 | `time`               | `number`                  | The timestamp when the intersection was recorded.                   |
 
-### Notes
+## Notes
 
 - Ensure the `IntersectionObserver` API is supported in your target browsers. If not, consider using a polyfill.
 - The hook automatically cleans up the observer when the component unmounts or the `elementRef` changes.

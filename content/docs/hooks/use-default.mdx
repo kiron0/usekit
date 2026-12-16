@@ -123,14 +123,14 @@ const Example3 = () => {
 
 ### Parameters
 
-| Name           | Type  | Description                                                         | Default Value | Optional |
-| -------------- | ----- | ------------------------------------------------------------------- | ------------- | -------- |
-| `initialValue` | `any` | The initial value of the state returned from `useDefault`           | -             | No       |
-| `defaultValue` | `any` | The default value to be used if the state is `undefined` or `null`. | -             | No       |
+| Name           | Type | Description                                                         | Default Value | Optional |
+| -------------- | ---- | ------------------------------------------------------------------- | ------------- | -------- |
+| `initialState` | `T`  | The initial value of the state returned from `useDefault`.          | —             | No       |
+| `defaultState` | `T`  | The default value to be used if the state is `undefined` or `null`. | —             | No       |
 
 ### Return Values
 
-| Name       | Type       | Description                                                                                         |
-| ---------- | ---------- | --------------------------------------------------------------------------------------------------- |
-| `state`    | `any`      | The current state. If the state is `undefined` or `null`, `defaultValue` is returned instead.       |
-| `setState` | `Function` | The state setter function returned from `React.useState()`. This can be called to update the state. |
+| Name      | Type                            | Description                                                                   |
+| --------- | ------------------------------- | ----------------------------------------------------------------------------- |
+| `user`    | `T`                             | The current state.                                                            |
+| `setUser` | `(newState: T \| null) => void` | Updates the state. Passing `null` or `undefined` resets it to `defaultState`. |

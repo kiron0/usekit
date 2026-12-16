@@ -72,42 +72,45 @@ export function DebugPanel() {
 
 ## API Reference
 
-### `useTimeTravel(id, options?)`
+### Parameters
 
-| Name                 | Type                      | Description                                                              | Default |
-| -------------------- | ------------------------- | ------------------------------------------------------------------------ | ------- |
-| `id`                 | `string`                  | Unique key used to group snapshots for a component or screen.            | —       |
-| `options.maxHistory` | `number`                  | Maximum number of snapshots to retain before older ones are dropped.     | `20`    |
-| `options.resolver`   | `() => TState`            | Fallback function used when `snapshot()` is called without passing data. | —       |
-| `options.onRestore`  | `(state: TState) => void` | Callback fired whenever `restore()` successfully resolves a snapshot.    | —       |
+| Name      | Type                           | Description                                                   | Default Value | Optional |
+| --------- | ------------------------------ | ------------------------------------------------------------- | ------------- | -------- |
+| `id`      | `string`                       | Unique key used to group snapshots for a component or screen. | —             | No       |
+| `options` | `UseTimeTravelOptions<TState>` | Configuration object.                                         | `{}`          | Yes      |
 
-### Return value
+### Options
 
-| Name       | Type                                                                                   | Description                                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `history`  | `TimeTravelSnapshot<TState>[]`                                                         | Ordered list (oldest → newest) of captured states.                                                                          |
-| `snapshot` | `(state?: TState \| () => TState, options?: { label?: string }) => TimeTravelSnapshot` | Captures the provided state (or the resolver output) into the timeline. Pass an optional `label` for easier identification. |
-| `restore`  | `(index?: number, apply?: (state: TState) => void) => TState \| undefined`             | Returns the snapshot at `index` (defaults to latest). Runs `apply` or `onRestore` with the cloned state.                    |
-| `clear`    | `() => void`                                                                           | Removes every snapshot for the hook `id`.                                                                                   |
+| Name         | Type                      | Description                                                              | Default Value | Optional |
+| ------------ | ------------------------- | ------------------------------------------------------------------------ | ------------- | -------- |
+| `maxHistory` | `number`                  | Maximum number of snapshots to retain before older ones are dropped.     | `20`          | Yes      |
+| `resolver`   | `() => TState`            | Fallback function used when `snapshot()` is called without passing data. | —             | Yes      |
+| `onRestore`  | `(state: TState) => void` | Callback fired whenever `restore()` successfully resolves a snapshot.    | —             | Yes      |
 
-### Snapshot metadata
+### Return Values
 
-Each entry inside `history` looks like:
+| Name       | Type                                                                                                          | Description                                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `history`  | `TimeTravelSnapshot<TState>[]`                                                                                | Ordered list (oldest → newest) of captured states.                                                                          |
+| `snapshot` | `(state?: TState \| (() => TState), options?: { label?: string }) => TimeTravelSnapshot<TState> \| undefined` | Captures the provided state (or the resolver output) into the timeline. Pass an optional `label` for easier identification. |
+| `restore`  | `(index?: number, apply?: (state: TState) => void) => TState \| undefined`                                    | Returns the snapshot at `index` (defaults to latest). Runs `apply` or `onRestore` with the cloned state.                    |
+| `clear`    | `() => void`                                                                                                  | Removes every snapshot for the hook `id`.                                                                                   |
 
-```ts
-type TimeTravelSnapshot<TState> = {
-  id: string
-  version: number
-  timestamp: number
-  label?: string
-  state: TState
-}
-```
+### Types
 
-Use the `label` to highlight business milestones (e.g., “Before mutation”, “After API patch”).
+#### `TimeTravelSnapshot<TState>`
+
+| Name        | Type     | Description                      |
+| ----------- | -------- | -------------------------------- |
+| `id`        | `string` | Identifier of the snapshot.      |
+| `version`   | `number` | Version number of the snapshot.  |
+| `timestamp` | `number` | Time the snapshot was captured.  |
+| `label?`    | `string` | Optional label for the snapshot. |
+| `state`     | `TState` | The captured state.              |
 
 ## Notes
 
+- Use the `label` to highlight business milestones (e.g., “Before mutation”, “After API patch”).
 - The hook deep-clones payloads via `structuredClone` when available (falls back to JSON cloning) so restored states do not mutate the original reference.
 - Provide a `resolver` when you always want to capture the same composite tree (form state, derived values, etc.)—call `snapshot()` with no arguments to reuse it.
 - You can store multiple debugger timelines on the same screen by passing different `id` values.

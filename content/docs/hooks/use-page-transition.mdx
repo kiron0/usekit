@@ -53,24 +53,43 @@ export function LayoutWithSpinner({ children }: { children: React.ReactNode }) {
 
 ## API Reference
 
-### `usePageTransition(options?)`
+### Parameters
 
-#### Parameters
+| Name      | Type                       | Description                                   | Default Value | Optional |
+| --------- | -------------------------- | --------------------------------------------- | ------------- | -------- |
+| `options` | `UsePageTransitionOptions` | Configuration object for transition behavior. | `{}`          | Yes      |
 
-| Name          | Type                       | Description                                                                       | Optional | Default |
-| ------------- | -------------------------- | --------------------------------------------------------------------------------- | -------- | ------- |
-| `options`     | `UsePageTransitionOptions` | Configuration object for transition behavior.                                     | Yes      | `{}`    |
-| `minDuration` | `number`                   | Minimum time in milliseconds a transition should remain visible to avoid flicker. | Yes      | `150`   |
+### Options
 
-#### Return value
+| Name          | Type     | Description                                                                       | Default Value | Optional |
+| ------------- | -------- | --------------------------------------------------------------------------------- | ------------- | -------- |
+| `minDuration` | `number` | Minimum time in milliseconds a transition should remain visible to avoid flicker. | `150`         | Yes      |
+
+### Return Values
 
 | Name              | Type      | Description                                                            |
 | ----------------- | --------- | ---------------------------------------------------------------------- |
 | `isTransitioning` | `boolean` | `true` while a navigation or route transition is considered in-flight. |
 
+### Types
+
+#### `UsePageTransitionOptions`
+
+| Name          | Type     | Description                                                                       |
+| ------------- | -------- | --------------------------------------------------------------------------------- |
+| `minDuration` | `number` | Minimum time in milliseconds a transition should remain visible to avoid flicker. |
+
+#### `UsePageTransitionResult`
+
+| Name              | Type      | Description                                                            |
+| ----------------- | --------- | ---------------------------------------------------------------------- |
+| `isTransitioning` | `boolean` | `true` while a navigation or route transition is considered in-flight. |
+
+## Notes
+
 ### Events tracked
 
-The hook wires into multiple browser signals to infer “page transitions”:
+The hook wires into multiple browser signals to infer "page transitions":
 
 - **SPA routing**
   - Patches `history.pushState` and `history.replaceState`.
@@ -80,20 +99,6 @@ The hook wires into multiple browser signals to infer “page transitions”:
   - `pageshow` and `visibilitychange` (back to `visible`) clear transitions.
 
 In all cases, transitions are debounced with `minDuration` so your loaders do not flicker for ultra-fast route changes.
-
-### Types
-
-```ts
-interface UsePageTransitionOptions {
-  minDuration?: number
-}
-
-interface UsePageTransitionResult {
-  isTransitioning: boolean
-}
-```
-
-## Notes
 
 - Designed for SPA-style routing where you want a global “page is changing” flag without coupling to a specific router.
 - For frameworks that already expose navigation events (e.g., Next.js App Router, React Router), you can combine those with `usePageTransition` or rely on the hook’s history/visibility detection as a drop-in solution.

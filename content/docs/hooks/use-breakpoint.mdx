@@ -77,14 +77,24 @@ export function Component() {
 
 ### Parameters
 
-| Name          | Type                                  | Description                                        | Default Value | Optional |
-| ------------- | ------------------------------------- | -------------------------------------------------- | ------------- | -------- |
-| `breakpoints` | `Partial<Record<Breakpoint, number>>` | Custom breakpoints to override the default values. | `{}`          | Yes      |
+| Name          | Type                   | Description                                        | Default Value                                           | Optional |
+| ------------- | ---------------------- | -------------------------------------------------- | ------------------------------------------------------- | -------- |
+| `breakpoints` | `Partial<Breakpoints>` | Custom breakpoints to override the default values. | `{ sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 }` | Yes      |
+
+### Options
+
+| Name  | Type     | Description                                                | Default Value | Optional |
+| ----- | -------- | ---------------------------------------------------------- | ------------- | -------- |
+| `sm`  | `number` | Minimum viewport width in pixels for the `sm` breakpoint.  | `640`         | Yes      |
+| `md`  | `number` | Minimum viewport width in pixels for the `md` breakpoint.  | `768`         | Yes      |
+| `lg`  | `number` | Minimum viewport width in pixels for the `lg` breakpoint.  | `1024`        | Yes      |
+| `xl`  | `number` | Minimum viewport width in pixels for the `xl` breakpoint.  | `1280`        | Yes      |
+| `2xl` | `number` | Minimum viewport width in pixels for the `2xl` breakpoint. | `1536`        | Yes      |
 
 ### Return Values
 
-| Name                | Type                                  | Description                                                                                 |
-| ------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `currentBreakpoint` | `Breakpoint \| null`                  | The current breakpoint based on the viewport width. Returns `null` if no breakpoints match. |
-| `isAbove`           | `(breakpoint: Breakpoint) => boolean` | Function to check if the current viewport width is above the specified breakpoint.          |
-| `isBelow`           | `(breakpoint: Breakpoint) => boolean` | Function to check if the current viewport width is below the specified breakpoint.          |
+| Name                | Type                                     | Description                                                                                 |
+| ------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `currentBreakpoint` | `BreakpointKey \| null`                  | The current breakpoint based on the viewport width. Returns `null` if no breakpoints match. |
+| `isAbove`           | `(breakpoint: BreakpointKey) => boolean` | Checks whether the current breakpoint is at or above the specified breakpoint.              |
+| `isBelow`           | `(breakpoint: BreakpointKey) => boolean` | Function to check if the current viewport width is below the specified breakpoint.          |

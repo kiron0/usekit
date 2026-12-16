@@ -1,6 +1,6 @@
 import * as runtime from "react/jsx-runtime"
 import { evaluate } from "@mdx-js/mdx"
-import type { Element, ElementContent, Root } from "hast"
+import type { ElementContent, Root } from "hast"
 import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 import remarkGfm from "remark-gfm"
@@ -72,23 +72,20 @@ function textOf(node: ElementContent): string {
 
 function labelTableCells() {
   return (tree: Root) => {
-    visit(tree, "element", (table: Element) => {
+    visit(tree, "element", (table) => {
       if (table.tagName !== "table") return
       const labels: string[] = []
-      visit(table, "element", (cell: Element) => {
-        if (cell.tagName === "th") labels.push(textOf(cell).trim())
-      })
-      if (!labels.length) return
-      visit(table, "element", (row: Element) => {
+      visit(table, "element", (row) => {
         if (row.tagName !== "tr") return
-        row.children
-          .filter(
-            (cell): cell is Element =>
-              cell.type === "element" && cell.tagName === "td"
-          )
-          .forEach((cell, index) => {
-            if (labels[index]) cell.properties["data-label"] = labels[index]
-          })
+        let column = 0
+        for (const cell of row.children) {
+          if (cell.type !== "element") continue
+          if (cell.tagName === "th") labels[column] = textOf(cell).trim()
+          if (cell.tagName === "td" && labels[column]) {
+            cell.properties["data-label"] = labels[column]
+          }
+          column++
+        }
       })
     })
   }

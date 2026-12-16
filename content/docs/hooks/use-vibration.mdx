@@ -62,16 +62,22 @@ export function Component() {
 
 ### Parameters
 
-| Name             | Type       | Description                            | Default Value | Optional |
-| ---------------- | ---------- | -------------------------------------- | ------------- | -------- |
-| `defaultPattern` | `number[]` | Default vibration pattern.             | `[100]`       | Yes      |
-| `options.loop`   | `boolean`  | Whether to loop the vibration pattern. | `false`       | Yes      |
+| Name             | Type                 | Description                | Default Value | Optional |
+| ---------------- | -------------------- | -------------------------- | ------------- | -------- |
+| `defaultPattern` | `number \| number[]` | Default vibration pattern. | `100`         | Yes      |
+| `options`        | `Options`            | Configuration object.      | `{}`          | Yes      |
+
+### Options
+
+| Name   | Type      | Description                            | Default Value | Optional |
+| ------ | --------- | -------------------------------------- | ------------- | -------- |
+| `loop` | `boolean` | Whether to loop the vibration pattern. | `false`       | Yes      |
 
 ### Return Values
 
-| Name          | Type                                                                  | Description                                                         |
-| ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `vibrate`     | `(pattern: number \| number[], options?: { loop?: boolean }) => void` | Function to trigger vibration with a specified pattern and options. |
-| `isVibrating` | `boolean`                                                             | Indicates whether the device is currently vibrating.                |
-| `stop`        | `() => void`                                                          | Function to stop the current vibration.                             |
-| `isSupported` | `boolean`                                                             | Indicates whether the vibration feature is supported on the device. |
+| Name          | Type                                     | Description                                                         |
+| ------------- | ---------------------------------------- | ------------------------------------------------------------------- |
+| `vibrate`     | `(pattern?: number \| number[]) => void` | Function to trigger vibration with a specified pattern.             |
+| `isVibrating` | `boolean`                                | Indicates whether the device is currently vibrating.                |
+| `stop`        | `() => void`                             | Function to stop the current vibration.                             |
+| `isSupported` | `boolean`                                | Indicates whether the vibration feature is supported on the device. |

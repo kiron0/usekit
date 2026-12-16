@@ -82,11 +82,11 @@ export function Component() {
 
 | Name                | Type      | Description                        | Default Value | Optional |
 | ------------------- | --------- | ---------------------------------- | ------------- | -------- |
-| `isActive`          | `boolean` | Whether the focus trap is active.  | `false`       | No       |
-| `autoFocusSelector` | `string`  | Selector for the element to focus. | `undefined`   | Yes      |
+| `isActive`          | `boolean` | Whether the focus trap is active.  | —             | No       |
+| `autoFocusSelector` | `string`  | Selector for the element to focus. | —             | Yes      |
 
 ### Return Values
 
-| Name  | Type                           | Description                                |
-| ----- | ------------------------------ | ------------------------------------------ |
-| `ref` | `React.RefObject<HTMLElement>` | Ref to the element that should trap focus. |
+| Name       | Type                         | Description                                |
+| ---------- | ---------------------------- | ------------------------------------------ |
+| `modalRef` | `React.RefObject<T \| null>` | Ref to the element that should trap focus. |

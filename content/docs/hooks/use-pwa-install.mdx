@@ -64,14 +64,26 @@ export function InstallBanner() {
 
 ## API Reference
 
-### Return Value
+### Parameters
 
-| Name              | Type                                                        | Description                                                                   |
-| ----------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `canInstall`      | `boolean`                                                   | `true` when the browser raised `beforeinstallprompt` and the prompt is ready. |
-| `isInstalled`     | `boolean`                                                   | `true` when the app already runs in standalone mode or after `appinstalled`.  |
-| `promptCount`     | `number`                                                    | Number of times `promptInstall` has been triggered (stored in localStorage).  |
-| `promptInstall()` | `() => Promise<"accepted" \| "dismissed" \| "unavailable">` | Triggers the install prompt and resolves with the user's choice.              |
+This hook does not take any parameters.
+
+### Return Values
+
+| Name            | Type                                                        | Description                                                                   |
+| --------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `canInstall`    | `boolean`                                                   | `true` when the browser raised `beforeinstallprompt` and the prompt is ready. |
+| `isInstalled`   | `boolean`                                                   | `true` when the app already runs in standalone mode or after `appinstalled`.  |
+| `promptCount`   | `number`                                                    | Number of times `promptInstall` has been triggered (stored in localStorage).  |
+| `promptInstall` | `() => Promise<"accepted" \| "dismissed" \| "unavailable">` | Triggers the install prompt and resolves with the user's choice.              |
+
+## Notes
+
+- The browser only fires `beforeinstallprompt` when your PWA meets installability criteria and the service worker is actually registered.
+- `promptInstall` returns `"unavailable"` if the prompt event isn't ready—use `canInstall` to disable buttons.
+- Use `promptCount` to avoid nagging users repeatedly.
+- The hook automatically listens for the global `appinstalled` event to update `isInstalled`.
+- Because `navigator.clipboard` and install prompts require user gestures, always trigger `promptInstall` from a button click.
 
 ## PWA Prerequisites
 
@@ -172,11 +184,3 @@ self.addEventListener("fetch", (event) => {
 ```
 
 That example is intentionally minimal. It is enough for installability testing, but a real PWA usually adds caching, versioning, and update strategy on top.
-
-## Notes
-
-- The browser only fires `beforeinstallprompt` when your PWA meets installability criteria and the service worker is actually registered.
-- `promptInstall` returns `"unavailable"` if the prompt event isn't ready—use `canInstall` to disable buttons.
-- Use `promptCount` to avoid nagging users repeatedly.
-- The hook automatically listens for the global `appinstalled` event to update `isInstalled`.
-- Because `navigator.clipboard` and install prompts require user gestures, always trigger `promptInstall` from a button click.
