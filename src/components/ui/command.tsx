@@ -2,16 +2,10 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { Search } from "lucide-react"
+import { LoaderCircle, Search } from "lucide-react"
+import { Dialog } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
@@ -28,32 +22,76 @@ const Command = React.forwardRef<
 ))
 Command.displayName = CommandPrimitive.displayName
 
-type CommandDialogProps = React.ComponentProps<typeof Dialog>
+type CommandDialogProps = Dialog.DialogProps & {
+  shouldFilter?: boolean
+  trigger: React.ReactElement
+  label: string
+}
 
-const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
+function fitToViewport(panel: HTMLDivElement | null) {
+  const viewport = window.visualViewport
+  if (!panel || !viewport) return
+
+  const resize = () => {
+    const top = panel.getBoundingClientRect().top
+    panel.style.maxHeight = `${Math.max(0, viewport.height - top - 16)}px`
+  }
+  resize()
+  viewport.addEventListener("resize", resize)
+  return () => viewport.removeEventListener("resize", resize)
+}
+
+function CommandDialog({
+  trigger,
+  shouldFilter,
+  label,
+  children,
+  ...props
+}: CommandDialogProps) {
   return (
-    <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0">
-        <DialogHeader className="sr-only">
-          <DialogTitle>Command palette</DialogTitle>
-          <DialogDescription>
-            Search actions and navigation items
-          </DialogDescription>
-        </DialogHeader>
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]]:px-2 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:size-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:size-5">
-          {children}
-        </Command>
-      </DialogContent>
-    </Dialog>
+    <Dialog.Root {...props}>
+      <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/25 backdrop-blur-[3px] dark:bg-black/60" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-xl ring-1 ring-foreground/5 outline-none sm:top-[min(16dvh,8rem)]"
+        >
+          <Dialog.Title className="sr-only">{label}</Dialog.Title>
+          <Command
+            ref={fitToViewport}
+            shouldFilter={shouldFilter}
+            label={label}
+            loop
+            className="h-auto rounded-none"
+          >
+            {children}
+          </Command>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
 
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
->(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
-    <Search className="mr-2 size-4 shrink-0 opacity-50" />
+  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> & {
+    loading?: boolean
+    wrapperClassName?: string
+  }
+>(({ className, loading, wrapperClassName, ...props }, ref) => (
+  <div
+    className={cn("flex items-center border-b px-3", wrapperClassName)}
+    cmdk-input-wrapper=""
+  >
+    {loading ? (
+      <LoaderCircle
+        aria-label="Loading"
+        className="mr-2 size-4 shrink-0 motion-safe:animate-spin"
+      />
+    ) : (
+      <Search className="mr-2 size-4 shrink-0 opacity-50" />
+    )}
     <CommandPrimitive.Input
       ref={ref}
       className={cn(
