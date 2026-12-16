@@ -3,10 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
-  "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26"
-  },
   "scripts": {
     "dev": "bun run build:registry && next dev",
     "build": "bun run build:registry && next build",
