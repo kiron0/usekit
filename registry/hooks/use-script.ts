@@ -7,6 +7,11 @@ interface Options {
   customAttributes?: Record<string, string>
 }
 
+const managed = new WeakMap<
+  HTMLScriptElement,
+  { users: number; remove: boolean }
+>()
+
 function readStatus(src: string): ScriptStatus {
   if (typeof document === "undefined") return "loading"
   const script = Array.from(document.scripts).find(
@@ -38,6 +43,21 @@ export function useScript(src: string, options?: Options): ScriptStatus {
       (item) => item.getAttribute("src") === src
     )
     const script = existing ?? document.createElement("script")
+    if (!existing) {
+      managed.set(script, {
+        users: 0,
+        remove: optionsRef.current?.removeOnUnmount ?? false,
+      })
+      const record = (event: Event) => {
+        script.dataset.status = event.type === "load" ? "ready" : "error"
+        script.removeEventListener("load", record)
+        script.removeEventListener("error", record)
+      }
+      script.addEventListener("load", record)
+      script.addEventListener("error", record)
+    }
+    const entry = managed.get(script)
+    if (entry) entry.users++
     const handleLoad = () => {
       script.dataset.status = "ready"
       setStatus("ready")
@@ -64,7 +84,12 @@ export function useScript(src: string, options?: Options): ScriptStatus {
     return () => {
       script.removeEventListener("load", handleLoad)
       script.removeEventListener("error", handleError)
-      if (!existing && optionsRef.current?.removeOnUnmount) script.remove()
+      if (entry) {
+        entry.users--
+        if (!existing)
+          entry.remove = optionsRef.current?.removeOnUnmount ?? false
+        if (entry.users === 0 && entry.remove) script.remove()
+      }
     }
   }, [src])
 

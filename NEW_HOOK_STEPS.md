@@ -69,7 +69,7 @@ This entry powers the public registry endpoint and ensures `npx uselab@latest ad
 2. At minimum, include:
    - `<ComponentPreview name="<slug>-demo" />` to render the demo.
    - Installation instructions (`<CodeTabs>` block).
-   - API reference tables describing parameters/options/return values.
+   - API tables under `## API Reference` with `### Parameters`, optional `### Options`, and `### Return Values`. Inputs use Name, Type, Description, Default Value and Optional. Outputs use Name, Type and Description.
    - Usage snippet that imports the hook from `@/hooks/<slug>` (mirrors how consumers will import it).
 3. If the hook exposes extra helpers, document them under their own headings.
 
@@ -88,6 +88,8 @@ In `src/config/docs.ts`, find the `"Hooks"` section inside `sidebarNav`. Append 
 }
 ```
 
+Add the slug without the `use-` prefix to exactly one group in `src/config/hook-categories.ts` so the hook appears in the catalog filters.
+
 The `DocsNav` component automatically sorts entries that begin with “use”, so you only need to ensure `href` matches the MDX route.
 
 ## 8. (Optional) Highlight the hook elsewhere
@@ -97,7 +99,7 @@ The `DocsNav` component automatically sorts entries that begin with “use”, s
 
 ## 9. Verify everything locally
 
-1. `npm run test` – confirm the new direct hook test passes with the full suite.
+1. Run `bun run build:registry` to sync downloads before testing. Run `bun run test` and `USEKIT_STRICT_MODE=1 bun run test` to check normal and Strict Mode behavior.
 2. `npm run lint` – run ESLint across the repo.
 3. `npm run typecheck` – validate source-level TypeScript types.
 4. `bun run build:registry` – runs `scripts/build-registry.mts` (via `tsx` per `package.json`) and generates the checksum manifest. Commit `public/k` and `public/registry/v1/checksums.json` with the hook for GitHub fallback. After deployment, the next online CLI command picks up the hook automatically. No changes to uselab or npm release are needed. The website build automatically regenerates `/registry/v1/manifest.json` for the deployed commit.

@@ -33,4 +33,27 @@ describe("useCopyToClipboard", () => {
 
     expect(result.current[1]).toBe(false)
   })
+
+  it("supports writeText and restarts feedback on repeated copies", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    })
+    const { result } = renderHook(() => useCopyToClipboard(100))
+    await act(async () => result.current[0]("hello"))
+    act(() => {
+      vi.advanceTimersByTime(60)
+    })
+    await act(async () => result.current[0]("world"))
+    act(() => {
+      vi.advanceTimersByTime(60)
+    })
+    expect(writeText).toHaveBeenCalledWith("world")
+    expect(result.current[1]).toBe(true)
+    act(() => {
+      vi.advanceTimersByTime(40)
+    })
+    expect(result.current[1]).toBe(false)
+  })
 })

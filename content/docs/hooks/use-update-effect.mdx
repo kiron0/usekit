@@ -61,10 +61,10 @@ export function Component() {
 
 ### Parameters
 
-| Name           | Type         | Description                                          | Default Value | Optional |
-| -------------- | ------------ | ---------------------------------------------------- | ------------- | -------- |
-| `callback`     | `() => void` | Function to run on component updates.                | —             | No       |
-| `dependencies` | `any[]`      | Dependencies for the effect, similar to `useEffect`. | —             | No       |
+| Name           | Type                   | Description                                                      | Default Value | Optional |
+| -------------- | ---------------------- | ---------------------------------------------------------------- | ------------- | -------- |
+| `callback`     | `React.EffectCallback` | Runs after dependency changes and may return a cleanup function. | —             | No       |
+| `dependencies` | `any[]`                | Dependencies for the effect, similar to `useEffect`.             | —             | No       |
 
 ### Return Values
 

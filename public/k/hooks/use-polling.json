@@ -1,0 +1,22 @@
+{
+  "$schema": "https://usekit.vercel.app/schema/registry-item.json",
+  "name": "use-polling",
+  "type": "registry:hook",
+  "title": "Use Polling",
+  "description": "Refresh async data on a schedule without overlapping requests, and cancel pending work when the resource changes.",
+  "files": [
+    {
+      "type": "registry:hook",
+      "variants": {
+        "ts": {
+          "path": "registry/hooks/use-polling.ts",
+          "content": "import * as React from \"react\"\n\ninterface PollResult<T> {\n  data: T | undefined\n  error: Error | null\n  isFetching: boolean\n}\n\nexport function usePolling<T>(\n  poll: (signal: AbortSignal) => Promise<T>,\n  interval: number | null,\n  key?: string\n): PollResult<T> {\n  const latest = React.useRef(poll)\n  React.useEffect(() => {\n    latest.current = poll\n  }, [poll])\n\n  const enabled = interval !== null && Number.isFinite(interval) && interval > 0\n  const [state, setState] = React.useState<PollResult<T> & { key?: string }>({\n    key,\n    data: undefined,\n    error: null,\n    isFetching: enabled,\n  })\n  if (state.key !== key)\n    setState({ key, data: undefined, error: null, isFetching: enabled })\n\n  React.useEffect(() => {\n    if (!enabled) return\n    const controller = new AbortController()\n    const { signal } = controller\n    let timer: ReturnType<typeof setTimeout> | undefined\n    const run = async () => {\n      if (signal.aborted) return\n      setState((prev) =>\n        prev.isFetching ? prev : { ...prev, isFetching: true }\n      )\n      try {\n        const data = await latest.current(signal)\n        if (signal.aborted) return\n        setState({ key, data, error: null, isFetching: false })\n      } catch (cause) {\n        if (signal.aborted) return\n        const error = cause instanceof Error ? cause : new Error(String(cause))\n        setState((prev) => ({ ...prev, error, isFetching: false }))\n      }\n      timer = setTimeout(run, interval)\n    }\n    void Promise.resolve().then(run)\n    return () => {\n      controller.abort()\n      clearTimeout(timer)\n    }\n  }, [enabled, interval, key])\n\n  return {\n    data: state.data,\n    error: state.error,\n    isFetching: enabled && state.isFetching,\n  }\n}\n"
+        },
+        "js": {
+          "path": "registry/hooks/use-polling.js",
+          "content": "import * as React from \"react\"\nexport function usePolling(poll, interval, key) {\n  const latest = React.useRef(poll)\n  React.useEffect(() => {\n    latest.current = poll\n  }, [poll])\n  const enabled = interval !== null && Number.isFinite(interval) && interval > 0\n  const [state, setState] = React.useState({\n    key,\n    data: undefined,\n    error: null,\n    isFetching: enabled,\n  })\n  if (state.key !== key)\n    setState({ key, data: undefined, error: null, isFetching: enabled })\n  React.useEffect(() => {\n    if (!enabled) return\n    const controller = new AbortController()\n    const { signal } = controller\n    let timer\n    const run = async () => {\n      if (signal.aborted) return\n      setState((prev) =>\n        prev.isFetching ? prev : { ...prev, isFetching: true }\n      )\n      try {\n        const data = await latest.current(signal)\n        if (signal.aborted) return\n        setState({ key, data, error: null, isFetching: false })\n      } catch (cause) {\n        if (signal.aborted) return\n        const error = cause instanceof Error ? cause : new Error(String(cause))\n        setState((prev) => ({ ...prev, error, isFetching: false }))\n      }\n      timer = setTimeout(run, interval)\n    }\n    void Promise.resolve().then(run)\n    return () => {\n      controller.abort()\n      clearTimeout(timer)\n    }\n  }, [enabled, interval, key])\n  return {\n    data: state.data,\n    error: state.error,\n    isFetching: enabled && state.isFetching,\n  }\n}\n"
+        }
+      }
+    }
+  ]
+}

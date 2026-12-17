@@ -49,8 +49,9 @@ describe("useMutationObserver", () => {
 
     expect(callback).toHaveBeenCalledTimes(1)
 
+    const before = disconnect.mock.calls.length
     unmount()
 
-    expect(disconnect).toHaveBeenCalledTimes(1)
+    expect(disconnect).toHaveBeenCalledTimes(before + 1)
   })
 })

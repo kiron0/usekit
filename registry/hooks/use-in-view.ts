@@ -12,12 +12,15 @@ export default function useInView(
   const [isInView, setIsInView] = React.useState(false)
 
   React.useEffect(() => {
-    if (!ref.current) return
+    if (!ref.current || typeof IntersectionObserver === "undefined") return
 
     const currentElement = ref.current
 
     const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
+      ([entry]) =>
+        setIsInView(
+          !!entry?.isIntersecting && (entry.intersectionRatio ?? 1) >= threshold
+        ),
       { threshold, rootMargin }
     )
 

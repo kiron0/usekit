@@ -125,4 +125,24 @@ describe("useTaskQueue", () => {
 
     await expect(firstPromise).resolves.toBe("done")
   })
+
+  it("keeps running tasks in the limit after cancellation and drains on capacity changes", async () => {
+    const { result, rerender } = renderHook(
+      (concurrency: number) => useTaskQueue({ concurrency }),
+      { initialProps: 1 }
+    )
+    const pending = createDeferred<void>()
+    const next = vi.fn(async () => 2)
+    const first = result.current.enqueue(() => pending.promise)
+    await flushQueue()
+    result.current.cancelAll()
+    const second = result.current.enqueue(next)
+    await flushQueue()
+    expect(next).not.toHaveBeenCalled()
+    rerender(2)
+    await flushQueue()
+    expect(next).toHaveBeenCalledTimes(1)
+    pending.resolve()
+    await Promise.all([first, second])
+  })
 })

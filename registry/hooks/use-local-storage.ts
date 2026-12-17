@@ -6,62 +6,70 @@ export function useLocalStorage<T>(
   key: string,
   initialValue: T | (() => T)
 ): [T, (value: SetStateAction<T>) => void] {
-  const [storedValue, setStoredValue] = React.useState<T>(() => {
-    if (typeof window === "undefined") {
-      return typeof initialValue === "function"
+  const fallback = React.useCallback(
+    () =>
+      typeof initialValue === "function"
         ? (initialValue as () => T)()
-        : initialValue
-    }
-    try {
-      const item = window.localStorage.getItem(key)
-      return item
-        ? JSON.parse(item)
-        : typeof initialValue === "function"
-          ? (initialValue as () => T)()
-          : initialValue
-    } catch (error) {
-      console.error(`Error reading localStorage key "${key}":`, error)
-      return typeof initialValue === "function"
-        ? (initialValue as () => T)()
-        : initialValue
-    }
-  })
-
-  React.useEffect(() => {
+        : initialValue,
+    [initialValue]
+  )
+  const read = () => {
     if (typeof window !== "undefined") {
       try {
-        window.localStorage.setItem(key, JSON.stringify(storedValue))
+        const raw = window.localStorage.getItem(key)
+        if (raw !== null)
+          return { key, value: JSON.parse(raw) as T, write: false }
+        return { key, value: fallback(), write: true }
       } catch (error) {
-        console.error(`Error setting localStorage key "${key}":`, error)
+        console.error("Error reading localStorage", key, error)
       }
     }
-  }, [key, storedValue])
+    return { key, value: fallback(), write: false }
+  }
+  const [state, setState] = React.useState(read)
+  if (state.key !== key) setState(read())
 
-  const handleStorageChange = React.useCallback(
-    (event: StorageEvent) => {
-      if (event.key === key) {
-        try {
-          const newValue = event.newValue
-            ? JSON.parse(event.newValue)
-            : typeof initialValue === "function"
-              ? (initialValue as () => T)()
-              : initialValue
-          setStoredValue(newValue)
-        } catch (error) {
-          console.error(
-            `Error parsing new localStorage value for key "${key}":`,
-            error
-          )
-        }
-      }
+  const setValue = React.useCallback(
+    (next: SetStateAction<T>) => {
+      setState((prev) => {
+        if (prev.key !== key) return prev
+        const value =
+          typeof next === "function"
+            ? (next as (value: T) => T)(prev.value)
+            : next
+        return { key, value, write: true }
+      })
     },
-    [key, initialValue]
+    [key]
   )
 
   React.useEffect(() => {
-    window.addEventListener("storage", handleStorageChange)
-    return () => window.removeEventListener("storage", handleStorageChange)
-  }, [handleStorageChange])
+    if (!state.write) return
+    try {
+      window.localStorage.setItem(state.key, JSON.stringify(state.value))
+    } catch (error) {
+      console.error("Error writing localStorage", state.key, error)
+    }
+  }, [state])
 
-  return [storedValue, setStoredValue]
+  React.useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== key) return
+      try {
+        if (event.storageArea && event.storageArea !== window.localStorage)
+          return
+        const value =
+          event.newValue === null
+            ? fallback()
+            : (JSON.parse(event.newValue) as T)
+        setState({ key, value, write: false })
+      } catch (error) {
+        console.error("Error parsing localStorage", key, error)
+      }
+    }
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
+  }, [key, fallback])
+
+  return [state.value, setValue]
 }

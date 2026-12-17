@@ -1,28 +1,18 @@
 import * as React from "react"
 
 export function useDomReady(callback: () => void): void {
+  const called = React.useRef(false)
   React.useEffect(() => {
-    if (typeof document === "undefined") return
-
-    if (
-      document.readyState === "interactive" ||
-      document.readyState === "complete"
-    ) {
+    if (called.current) return
+    const handleReady = () => {
+      called.current = true
       callback()
-      return
-    } else {
-      const handleReady = () => {
-        if (
-          document.readyState === "interactive" ||
-          document.readyState === "complete"
-        ) {
-          callback()
-          document.removeEventListener("DOMContentLoaded", handleReady)
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", handleReady)
-      return () => document.removeEventListener("DOMContentLoaded", handleReady)
     }
+    if (document.readyState !== "loading") {
+      handleReady()
+      return
+    }
+    document.addEventListener("DOMContentLoaded", handleReady, { once: true })
+    return () => document.removeEventListener("DOMContentLoaded", handleReady)
   }, [callback])
 }

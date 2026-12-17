@@ -12,6 +12,7 @@ export function useIntersectionObserver<T extends Element>(
 ): IntersectionObserverEntry | undefined {
   const [entry, setEntry] = React.useState<IntersectionObserverEntry>()
 
+  const thresholdKey = JSON.stringify(threshold)
   const updateEntry = ([entry]: IntersectionObserverEntry[]): void => {
     setEntry(entry)
   }
@@ -23,7 +24,7 @@ export function useIntersectionObserver<T extends Element>(
     if (!node || !isSupported) return
 
     const observer = new IntersectionObserver(updateEntry, {
-      threshold,
+      threshold: JSON.parse(thresholdKey),
       root,
       rootMargin,
     })
@@ -31,7 +32,7 @@ export function useIntersectionObserver<T extends Element>(
     observer.observe(node)
 
     return () => observer.disconnect()
-  }, [elementRef, threshold, root, rootMargin])
+  }, [elementRef, thresholdKey, root, rootMargin])
 
   return entry
 }

@@ -1,0 +1,77 @@
+---
+title: useObjectURL
+description: Preview a local file and automatically release its object URL when the file changes or the component unmounts.
+---
+
+<ComponentPreview name="use-object-url-demo" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-object-url
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps>
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource name="use-object-url" />
+      <Step>Update the import paths to match your project.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useState } from "react"
+
+import { useObjectURL } from "@/hooks/use-object-url"
+
+export function AttachmentPreview() {
+  const [file, setFile] = useState<File | null>(null)
+  const url = useObjectURL(file)
+
+  return (
+    <>
+      <input
+        type="file"
+        aria-label="Attachment"
+        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+      />
+      {url && (
+        <a href={url} download={file?.name}>
+          Download a copy
+        </a>
+      )}
+    </>
+  )
+}
+```
+
+Keep the original file in state. Reusing that file keeps its URL stable. Selecting another file, clearing the input or unmounting the component revokes the previous URL. Upload the file itself if you need a permanent link.
+
+## API Reference
+
+### Parameters
+
+| Name   | Type                        | Description                                       | Default Value | Optional |
+| ------ | --------------------------- | ------------------------------------------------- | ------------- | -------- |
+| `blob` | `Blob \| null \| undefined` | A file or blob. Pass `null` to clear the preview. | —             | No       |
+
+### Return Values
+
+| Name  | Type             | Description                                                                 |
+| ----- | ---------------- | --------------------------------------------------------------------------- |
+| `url` | `string \| null` | A temporary URL, or `null` before mounting, when empty or when unsupported. |

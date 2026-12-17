@@ -2418,6 +2418,84 @@ export const Index: Record<string, any> = {
     ),
     source: "",
   },
+  "use-debounced-value": {
+    name: "use-debounced-value",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-debounced-value.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-debounced-value-demo")
+    ),
+    source: "",
+  },
+  "use-object-url": {
+    name: "use-object-url",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-object-url.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-object-url-demo")
+    ),
+    source: "",
+  },
+  "use-before-unload": {
+    name: "use-before-unload",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-before-unload.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-before-unload-demo")
+    ),
+    source: "",
+  },
+  "use-polling": {
+    name: "use-polling",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-polling.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(() => import("registry/examples/use-polling-demo")),
+    source: "",
+  },
+  "use-scroll-into-view": {
+    name: "use-scroll-into-view",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-scroll-into-view.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-scroll-into-view-demo")
+    ),
+    source: "",
+  },
   "use-copy-to-clipboard-demo": {
     name: "use-copy-to-clipboard-demo",
     type: "registry:example",
@@ -4463,6 +4541,86 @@ export const Index: Record<string, any> = {
     ],
     component: React.lazy(
       () => import("registry/examples/use-permission-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-debounced-value-demo": {
+    name: "use-debounced-value-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-debounced-value-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-debounced-value-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-object-url-demo": {
+    name: "use-object-url-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-object-url-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-object-url-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-before-unload-demo": {
+    name: "use-before-unload-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-before-unload-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-before-unload-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-polling-demo": {
+    name: "use-polling-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-polling-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-polling-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-scroll-into-view-demo": {
+    name: "use-scroll-into-view-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-scroll-into-view-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-scroll-into-view-demo.tsx")
     ),
     source: "",
   },

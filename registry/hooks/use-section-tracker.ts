@@ -30,15 +30,18 @@ export function useSectionTracker(
   >({})
 
   React.useEffect(() => {
-    if (!isBrowser()) return
+    if (!isBrowser() || typeof IntersectionObserver === "undefined") return
     if (!sections.length) return
 
     const elementToId = new Map<Element, string>()
     const visibility = visibilityRef.current
+    const ids = new Set(sections.map((section) => section.id))
+    for (const id of Object.keys(visibility))
+      if (!ids.has(id)) delete visibility[id]
 
     const observer = new IntersectionObserver(
       (entries) => {
-        let nextActive = activeSection
+        let nextActive: string | null = null
         let bestTop = Number.POSITIVE_INFINITY
 
         for (const entry of entries) {
@@ -52,7 +55,7 @@ export function useSectionTracker(
         }
 
         for (const [id, state] of Object.entries(visibility)) {
-          if (state.ratio <= threshold) continue
+          if (state.ratio <= 0 || state.ratio < threshold) continue
           const top = state.top
           if (top < 0 || top > window.innerHeight) continue
           if (top < bestTop) {
@@ -61,9 +64,7 @@ export function useSectionTracker(
           }
         }
 
-        if (nextActive !== activeSection) {
-          setActiveSection(nextActive ?? null)
-        }
+        if (nextActive !== null) setActiveSection(nextActive)
       },
       {
         root: null,
@@ -82,8 +83,11 @@ export function useSectionTracker(
     return () => {
       observer.disconnect()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeSection, rootMargin, threshold])
+  }, [sections, rootMargin, threshold])
 
-  return { activeSection }
+  return {
+    activeSection: sections.some((section) => section.id === activeSection)
+      ? activeSection
+      : null,
+  }
 }

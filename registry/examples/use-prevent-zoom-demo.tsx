@@ -164,9 +164,7 @@ export default function UsePreventZoomDemo() {
   return (
     <div className="space-y-4">
       <div className="space-y-2 text-center sm:space-y-4">
-        <h1 className="text-base font-semibold">
-          usePreventZoom Hook Demo
-        </h1>
+        <h1 className="text-base font-semibold">usePreventZoom Hook Demo</h1>
         <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
           Zoom is <strong>disabled globally</strong>, but you can enable it for
           specific sections. Hover over enabled sections to zoom normally.

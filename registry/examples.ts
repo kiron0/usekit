@@ -1292,4 +1292,54 @@ export const hooksExamples: Registry["items"] = [
       },
     ],
   },
+  {
+    name: "use-debounced-value-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-debounced-value-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-object-url-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-object-url-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-before-unload-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-before-unload-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-polling-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-polling-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-scroll-into-view-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-scroll-into-view-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
 ]

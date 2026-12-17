@@ -32,4 +32,14 @@ describe("useQueue", () => {
     expect(result.current.queue).toEqual([])
     expect(result.current.size).toBe(0)
   })
+
+  it("returns the removed values even when several updates are batched", () => {
+    const { result } = renderHook(() => useQueue([1, 2]))
+    act(() => {
+      result.current.add(3)
+      expect(result.current.remove()).toBe(1)
+      expect(result.current.remove()).toBe(2)
+    })
+    expect(result.current.queue).toEqual([3])
+  })
 })

@@ -19,16 +19,17 @@ export function useMeasure(): [(node: Element | null) => void, Dimensions] {
       previousObserver.current = null
     }
 
-    if (node) {
+    if (node && typeof ResizeObserver !== "undefined") {
       const observer = new ResizeObserver(([entry]) => {
-        if (entry?.borderBoxSize && entry.borderBoxSize.length > 0) {
-          const { inlineSize: width, blockSize: height } =
-            entry.borderBoxSize[0]
-          setDimensions({ width, height })
-        } else if (entry.contentRect) {
-          const { width, height } = entry.contentRect
-          setDimensions({ width, height })
-        }
+        if (!entry || previousObserver.current !== observer) return
+        const box = entry.borderBoxSize?.[0]
+        const width = box?.inlineSize ?? entry.contentRect.width
+        const height = box?.blockSize ?? entry.contentRect.height
+        setDimensions((prev) =>
+          prev.width === width && prev.height === height
+            ? prev
+            : { width, height }
+        )
       })
 
       observer.observe(node)

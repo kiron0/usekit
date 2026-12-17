@@ -47,4 +47,15 @@ describe("useCookieStorage", () => {
 
     expect(result.current[0]).toBe("abc")
   })
+
+  it("switches keys before applying functional updates", () => {
+    document.cookie = "two=7; path=/"
+    const { result, rerender } = renderHook(
+      (key: string) => useCookieStorage(key, 1),
+      { initialProps: "one" }
+    )
+    rerender("two")
+    act(() => result.current[1]((n) => n + 1))
+    expect(result.current[0]).toBe(8)
+  })
 })

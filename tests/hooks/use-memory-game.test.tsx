@@ -35,4 +35,17 @@ describe("useMemoryGame", () => {
     expect(result.current.isGameComplete).toBe(true)
     expect(result.current.cards.every((card) => card.isMatched)).toBe(true)
   })
+
+  it("cancels a pending match when restarting", () => {
+    vi.useFakeTimers()
+    const { result } = renderHook(() => useMemoryGame(["A"]))
+    act(() => result.current.startGame())
+    for (const card of result.current.cards)
+      act(() => result.current.flipCard(card.id))
+    act(() => {
+      result.current.startGame()
+      vi.advanceTimersByTime(800)
+    })
+    expect(result.current.matches).toBe(0)
+  })
 })

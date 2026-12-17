@@ -54,4 +54,20 @@ describe("useNetworkQuality", () => {
     )
     expect(result.current.error).toBeNull()
   })
+
+  it("skips overlapping probes and aborts the active one when disabled", async () => {
+    const mock = vi.fn().mockImplementation(() => new Promise(() => {}))
+    globalThis.fetch = mock
+    const { rerender } = renderHook(
+      (enabled: boolean) => useNetworkQuality({ enabled, sampleInterval: 0 }),
+      { initialProps: true }
+    )
+    await waitFor(() => expect(mock).toHaveBeenCalledTimes(1))
+    act(() => {
+      window.dispatchEvent(new Event("online"))
+    })
+    expect(mock).toHaveBeenCalledTimes(1)
+    rerender(false)
+    expect(mock.mock.calls[0][1].signal.aborted).toBe(true)
+  })
 })

@@ -15,6 +15,7 @@ class ReactiveMap<K, V> extends Map<K, V> {
   }
 
   set(key: K, value: V): this {
+    if (this.has(key) && Object.is(this.get(key), value)) return this
     super.set(key, value)
     this.reRender()
     return this
@@ -22,11 +23,12 @@ class ReactiveMap<K, V> extends Map<K, V> {
 
   delete(key: K): boolean {
     const result = super.delete(key)
-    this.reRender()
+    if (result) this.reRender()
     return result
   }
 
   clear(): void {
+    if (this.size === 0) return
     super.clear()
     this.reRender()
   }

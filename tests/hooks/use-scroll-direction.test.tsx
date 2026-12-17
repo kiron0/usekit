@@ -77,4 +77,16 @@ describe("useScrollDirection", () => {
 
     expect(result.current).toBe("up")
   })
+
+  it("starts measuring at the existing scroll offset", () => {
+    window.scrollY = 300
+    const { result } = renderHook(() =>
+      useScrollDirection({ initialDirection: "down" })
+    )
+    act(() => {
+      window.scrollY = 290
+      window.dispatchEvent(new Event("scroll"))
+    })
+    expect(result.current).toBe("up")
+  })
 })

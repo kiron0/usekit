@@ -1,0 +1,68 @@
+---
+title: useBeforeUnload
+description: Ask the browser to warn users before they close or reload a tab with unsaved edits.
+---
+
+<ComponentPreview name="use-before-unload-demo" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-before-unload
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps>
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource name="use-before-unload" />
+      <Step>Update the import paths to match your project.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useState } from "react"
+
+import { useBeforeUnload } from "@/hooks/use-before-unload"
+
+export function Editor({ savedText }: { savedText: string }) {
+  const [draft, setDraft] = useState(savedText)
+  useBeforeUnload(draft !== savedText)
+
+  return (
+    <textarea
+      aria-label="Draft"
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+    />
+  )
+}
+```
+
+The browser controls the message and may suppress the prompt, especially before a user interacts with the page. Client-side route changes can bypass this event. Pair the warning with [draft autosave](/docs/hooks/use-form-autosave) when losing work would be costly.
+
+## API Reference
+
+### Parameters
+
+| Name      | Type      | Description                                    | Default Value | Optional |
+| --------- | --------- | ---------------------------------------------- | ------------- | -------- |
+| `enabled` | `boolean` | Attach the listener while changes are pending. | —             | No       |
+
+### Return Values
+
+This hook does not return a value.

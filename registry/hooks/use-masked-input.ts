@@ -44,20 +44,27 @@ export function useMaskedInput(
     [tokens, placeholderChar]
   )
 
+  const callbacks = React.useRef({ onAccept, onComplete })
   React.useEffect(() => {
+    callbacks.current = { onAccept, onComplete }
+  }, [onAccept, onComplete])
+
+  React.useEffect(() => {
+    let frame: number | undefined
     const input = ref.current
     if (!input) return
 
     const commitValue = (incoming: string) => {
       const masked = applyMask(incoming)
       input.value = masked.value
-      requestAnimationFrame(() => {
+      if (frame !== undefined) cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
         const caret = masked.value.length
         input.setSelectionRange(caret, caret)
       })
-      onAccept?.(masked.raw)
+      callbacks.current.onAccept?.(masked.raw)
       if (masked.complete) {
-        onComplete?.(masked.raw)
+        callbacks.current.onComplete?.(masked.raw)
       }
     }
 
@@ -77,10 +84,11 @@ export function useMaskedInput(
     input.addEventListener("paste", handlePaste)
 
     return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame)
       input.removeEventListener("input", handleInput)
       input.removeEventListener("paste", handlePaste)
     }
-  }, [ref, applyMask, onAccept, onComplete])
+  }, [ref, applyMask])
 
   return {
     mask: (value: string) => applyMask(value).value,

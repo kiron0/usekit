@@ -15,7 +15,10 @@ describe("useUnmount", () => {
       }
     )
 
+    first.mockClear()
     rerender({ callback: second })
+    expect(first).not.toHaveBeenCalled()
+    expect(second).not.toHaveBeenCalled()
     unmount()
 
     expect(first).not.toHaveBeenCalled()

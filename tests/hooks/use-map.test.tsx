@@ -28,4 +28,13 @@ describe("useMap", () => {
     })
     expect(Array.from(result.current.entries())).toEqual([])
   })
+
+  it("skips renders for unchanged entries and missing keys", () => {
+    const { result } = renderHook(() => ({ map: useMap([["a", 1]]) }))
+    const before = result.current
+    act(() => {
+      result.current.map.set("a", 1).delete("b")
+    })
+    expect(result.current).toBe(before)
+  })
 })

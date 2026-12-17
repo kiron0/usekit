@@ -10,11 +10,11 @@
       "variants": {
         "ts": {
           "path": "registry/hooks/use-update-effect.ts",
-          "content": "import * as React from \"react\"\n\nexport function useUpdateEffect(\n  callback: () => void,\n  dependencies: any[]\n): void {\n  const isFirstRender = React.useRef(true)\n\n  React.useEffect(() => {\n    if (isFirstRender.current) {\n      isFirstRender.current = false\n      return\n    }\n    callback()\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, dependencies)\n}\n"
+          "content": "import * as React from \"react\"\n\nexport function useUpdateEffect(\n  callback: React.EffectCallback,\n  dependencies: any[]\n): void {\n  const isFirstRender = React.useRef(true)\n\n  React.useEffect(\n    () => () => {\n      isFirstRender.current = true\n    },\n    []\n  )\n\n  React.useEffect(() => {\n    if (isFirstRender.current) {\n      isFirstRender.current = false\n      return\n    }\n    return callback()\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, dependencies)\n}\n"
         },
         "js": {
           "path": "registry/hooks/use-update-effect.js",
-          "content": "import * as React from \"react\"\nexport function useUpdateEffect(callback, dependencies) {\n  const isFirstRender = React.useRef(true)\n  React.useEffect(() => {\n    if (isFirstRender.current) {\n      isFirstRender.current = false\n      return\n    }\n    callback()\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, dependencies)\n}\n"
+          "content": "import * as React from \"react\"\nexport function useUpdateEffect(callback, dependencies) {\n  const isFirstRender = React.useRef(true)\n  React.useEffect(\n    () => () => {\n      isFirstRender.current = true\n    },\n    []\n  )\n  React.useEffect(() => {\n    if (isFirstRender.current) {\n      isFirstRender.current = false\n      return\n    }\n    return callback()\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, dependencies)\n}\n"
         }
       }
     }

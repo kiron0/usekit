@@ -78,4 +78,15 @@ describe("useGeolocation", () => {
 
     expect(window.alert).toHaveBeenCalledTimes(1)
   })
+
+  it("distinguishes an unsupported browser from a permission denial", async () => {
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: undefined,
+    })
+    const { result } = renderHook(() => useGeolocation())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    expect(result.current.permissionDenied).toBe(false)
+    expect(result.current.error?.message).toMatch(/not supported/)
+  })
 })

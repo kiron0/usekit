@@ -13,29 +13,38 @@ export function useInfiniteScroll({
   hasMore,
   threshold = 0.1,
 }: Options) {
-  const observerRef = React.useRef<IntersectionObserver | null>(null)
+  const load = React.useRef(onLoadMore)
+  React.useEffect(() => {
+    load.current = onLoadMore
+  }, [onLoadMore])
   const triggerRef = React.useRef<HTMLDivElement | null>(null)
 
   const handleIntersection = React.useCallback(
     (entries: IntersectionObserverEntry[]) => {
       const [entry] = entries
-      if (entry.isIntersecting && !isLoading && hasMore) {
-        onLoadMore()
+      if (
+        entry?.isIntersecting &&
+        (entry.intersectionRatio ?? 1) >= threshold &&
+        !isLoading &&
+        hasMore
+      ) {
+        load.current()
       }
     },
-    [onLoadMore, isLoading, hasMore]
+    [isLoading, hasMore, threshold]
   )
 
   React.useEffect(() => {
-    if (!triggerRef.current) return
+    if (!triggerRef.current || typeof IntersectionObserver === "undefined")
+      return
 
-    observerRef.current = new IntersectionObserver(handleIntersection, {
+    const observer = new IntersectionObserver(handleIntersection, {
       threshold,
     })
-    observerRef.current.observe(triggerRef.current)
+    observer.observe(triggerRef.current)
 
     return () => {
-      observerRef.current?.disconnect()
+      observer.disconnect()
     }
   }, [handleIntersection, threshold])
 

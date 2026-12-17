@@ -14,34 +14,30 @@ type SetStepCallbackType = (step: number | ((step: number) => number)) => void
 export function useStep(maxStep: number): [number, Actions] {
   const [currentStep, setCurrentStep] = React.useState(1)
 
-  const canGoToNextStep = currentStep + 1 <= maxStep
-  const canGoToPrevStep = currentStep - 1 > 0
+  const limit = Number.isFinite(maxStep) ? Math.max(1, Math.floor(maxStep)) : 1
+  if (currentStep > limit) setCurrentStep(limit)
+  const canGoToNextStep = currentStep < limit
+  const canGoToPrevStep = currentStep > 1
 
   const setStep = React.useCallback<SetStepCallbackType>(
     (step) => {
-      const newStep = step instanceof Function ? step(currentStep) : step
-
-      if (newStep >= 1 && newStep <= maxStep) {
-        setCurrentStep(newStep)
-        return
-      }
-
-      throw new Error("Step not valid")
+      setCurrentStep((prev) => {
+        const next = typeof step === "function" ? step(prev) : step
+        if (!Number.isInteger(next) || next < 1 || next > limit)
+          throw new Error("Step not valid")
+        return next
+      })
     },
-    [maxStep, currentStep]
+    [limit]
   )
 
   const goToNextStep = React.useCallback(() => {
-    if (canGoToNextStep) {
-      setCurrentStep((step) => step + 1)
-    }
-  }, [canGoToNextStep])
+    setCurrentStep((step) => Math.min(limit, step + 1))
+  }, [limit])
 
   const goToPrevStep = React.useCallback(() => {
-    if (canGoToPrevStep) {
-      setCurrentStep((step) => step - 1)
-    }
-  }, [canGoToPrevStep])
+    setCurrentStep((step) => Math.max(1, step - 1))
+  }, [])
 
   const reset = React.useCallback(() => {
     setCurrentStep(1)

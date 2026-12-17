@@ -11,23 +11,29 @@ const LAST_PROMPT_KEY = "usekit:pwa-install:last-prompt"
 function isStandaloneDisplay(): boolean {
   if (typeof window === "undefined") return false
   return (
-    window.matchMedia?.("(display-mode: standalone)")?.matches ??
+    window.matchMedia?.("(display-mode: standalone)")?.matches ||
     (window.navigator as any)?.standalone === true
   )
 }
 
 function readPromptCount(): number {
   if (typeof window === "undefined") return 0
-  const raw = window.localStorage.getItem(PROMPT_COUNT_KEY)
-  const parsed = Number(raw)
-  return Number.isFinite(parsed) ? parsed : 0
+  try {
+    const raw = window.localStorage.getItem(PROMPT_COUNT_KEY)
+    const parsed = Number(raw)
+    return Number.isFinite(parsed) ? parsed : 0
+  } catch {
+    return 0
+  }
 }
 
 function incrementPromptCount(): number {
   if (typeof window === "undefined") return 0
   const next = readPromptCount() + 1
-  window.localStorage.setItem(PROMPT_COUNT_KEY, String(next))
-  window.localStorage.setItem(LAST_PROMPT_KEY, String(Date.now()))
+  try {
+    window.localStorage.setItem(PROMPT_COUNT_KEY, String(next))
+    window.localStorage.setItem(LAST_PROMPT_KEY, String(Date.now()))
+  } catch {}
   return next
 }
 
@@ -42,7 +48,7 @@ export function usePWAInstall(): UsePWAInstallReturn {
   const [deferredPrompt, setDeferredPrompt] =
     React.useState<BeforeInstallPromptEvent | null>(null)
   const [canInstall, setCanInstall] = React.useState(false)
-  const [isInstalled, setIsInstalled] = React.useState(isStandaloneDisplay())
+  const [isInstalled, setIsInstalled] = React.useState(isStandaloneDisplay)
   const [promptCount, setPromptCount] = React.useState(readPromptCount)
 
   React.useEffect(() => {

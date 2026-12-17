@@ -1,13 +1,13 @@
 import * as React from "react"
 
 export function useDefault<T>(initialState: T, defaultState: T) {
-  const [state, setState] = React.useState<T>(initialState)
+  const [state, setState] = React.useState<T>(() => initialState)
 
-  const setDefaultState = (newState: T | null) => {
+  const setDefaultState = (newState: T | null | undefined) => {
     if (newState === null || newState === undefined) {
-      setState(defaultState)
+      setState(() => defaultState)
     } else {
-      setState(newState)
+      setState(() => newState)
     }
   }
 

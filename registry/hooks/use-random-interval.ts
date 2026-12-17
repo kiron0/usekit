@@ -33,6 +33,7 @@ export function useRandomInterval(
       if (!isMounted.current) return
 
       savedCallback.current()
+      if (!isMounted.current) return
 
       const nextTick = () => {
         timeoutId.current = window.setTimeout(

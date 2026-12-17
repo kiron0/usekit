@@ -1,0 +1,22 @@
+{
+  "$schema": "https://usekit.vercel.app/schema/registry-item.json",
+  "name": "use-debounced-value",
+  "type": "registry:hook",
+  "title": "Use Debounced Value",
+  "description": "Wait for typing to pause before filtering a list or sending a search request.",
+  "files": [
+    {
+      "type": "registry:hook",
+      "variants": {
+        "ts": {
+          "path": "registry/hooks/use-debounced-value.ts",
+          "content": "import * as React from \"react\"\n\nexport function useDebouncedValue<T>(value: T, delay = 300): T {\n  const [settled, setSettled] = React.useState(() => value)\n\n  React.useEffect(() => {\n    if (Object.is(value, settled)) return\n    const timer = setTimeout(() => setSettled(() => value), Math.max(0, delay))\n    return () => clearTimeout(timer)\n  }, [value, delay, settled])\n\n  return settled\n}\n"
+        },
+        "js": {
+          "path": "registry/hooks/use-debounced-value.js",
+          "content": "import * as React from \"react\"\nexport function useDebouncedValue(value, delay = 300) {\n  const [settled, setSettled] = React.useState(() => value)\n  React.useEffect(() => {\n    if (Object.is(value, settled)) return\n    const timer = setTimeout(() => setSettled(() => value), Math.max(0, delay))\n    return () => clearTimeout(timer)\n  }, [value, delay, settled])\n  return settled\n}\n"
+        }
+      }
+    }
+  ]
+}

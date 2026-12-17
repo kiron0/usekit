@@ -148,21 +148,27 @@ export const useLocation = (): LocationState => {
     const applyState = (trigger: string) => {
       setLocationState(buildState(trigger))
     }
+    let timer: ReturnType<typeof setTimeout>
     const handleChange = (trigger: string) => {
-      setTimeout(() => applyState(trigger), 0)
+      clearTimeout(timer)
+      timer = setTimeout(() => applyState(trigger), 0)
     }
 
     applyState("load")
 
+    const handleHashChange = () => handleChange("hashchange")
     const handlePopState = () => handleChange("popstate")
     const handlePushState = () => handleChange("pushstate")
     const handleReplaceState = () => handleChange("replacestate")
 
+    on(window, "hashchange", handleHashChange)
     on(window, "popstate", handlePopState)
     on(window, "pushstate", handlePushState)
     on(window, "replacestate", handleReplaceState)
 
     return () => {
+      clearTimeout(timer)
+      off(window, "hashchange", handleHashChange)
       off(window, "popstate", handlePopState)
       off(window, "pushstate", handlePushState)
       off(window, "replacestate", handleReplaceState)

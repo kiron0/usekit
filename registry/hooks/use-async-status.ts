@@ -28,8 +28,10 @@ export function useAsyncStatus<TArgs extends unknown[], TData, TError>(
     state: "idle",
   })
 
+  const latest = React.useRef(0)
   const trigger = React.useCallback(
     async (...args: TArgs) => {
+      const id = ++latest.current
       if (typeof asyncFn !== "function") {
         console.error("useAsyncStatus: asyncFn is not a function")
         setStatus({
@@ -42,6 +44,7 @@ export function useAsyncStatus<TArgs extends unknown[], TData, TError>(
       try {
         setStatus({ state: "loading" })
         const result = await asyncFn(...args)
+        if (id !== latest.current) return
 
         if ("error" in result) {
           setStatus({ state: "error", error: result.error })
@@ -49,6 +52,7 @@ export function useAsyncStatus<TArgs extends unknown[], TData, TError>(
           setStatus({ state: "success", data: result.data })
         }
       } catch (error) {
+        if (id !== latest.current) return
         const normalizedError =
           error instanceof Error ? error.message : String(error)
         setStatus({ state: "error", error: normalizedError as TError })
@@ -60,13 +64,11 @@ export function useAsyncStatus<TArgs extends unknown[], TData, TError>(
   const data = React.useMemo(() => {
     switch (status.state) {
       case "loading":
-        return options?.loading || null
+        return options?.loading ?? null
       case "success":
-        return options?.success?.(status.data) || null
+        return options?.success?.(status.data) ?? null
       case "error":
-        const errorContent =
-          typeof status.error === "string" ? status.error : String(status.error)
-        return options?.error?.(errorContent as TError) || null
+        return options?.error?.(status.error) ?? null
       default:
         return null
     }

@@ -91,7 +91,9 @@ export default function UseSnakeGameDemo() {
 
         {isGameOver && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/80 backdrop-blur-sm">
-            <p className="text-base font-semibold text-destructive">Game Over</p>
+            <p className="text-base font-semibold text-destructive">
+              Game Over
+            </p>
             <Button size="lg" variant="destructive" onClick={resetGame}>
               Restart
             </Button>

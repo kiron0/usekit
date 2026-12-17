@@ -8,6 +8,7 @@ interface QueuedAction<T> {
 
 export function useOptimisticQueue<T>() {
   const [queue, setQueue] = React.useState<QueuedAction<T>[]>([])
+  const rollbacks = React.useRef(new Map<string, () => void>())
   const baseId = React.useId()
   const counterRef = React.useRef(0)
 
@@ -19,6 +20,7 @@ export function useOptimisticQueue<T>() {
   const enqueue = React.useCallback(
     (action: T, rollback?: () => void) => {
       const id = generateId()
+      if (rollback) rollbacks.current.set(id, rollback)
       setQueue((prev) => [...prev, { id, action, rollback }])
       return id
     },
@@ -26,24 +28,25 @@ export function useOptimisticQueue<T>() {
   )
 
   const confirm = React.useCallback((id: string) => {
+    rollbacks.current.delete(id)
     setQueue((prev) => prev.filter((item) => item.id !== id))
   }, [])
 
-  const rollback = React.useCallback((id: string) => {
-    setQueue((prev) => {
-      const item = prev.find((item) => item.id === id)
-      if (item?.rollback) {
-        try {
-          item.rollback()
-        } catch (error) {
-          console.error("Error executing rollback:", error)
-        }
+  const rollback = React.useCallback(
+    (id: string) => {
+      const undo = rollbacks.current.get(id)
+      confirm(id)
+      try {
+        undo?.()
+      } catch (error) {
+        console.error("Error executing rollback:", error)
       }
-      return prev.filter((item) => item.id !== id)
-    })
-  }, [])
+    },
+    [confirm]
+  )
 
   const clear = React.useCallback(() => {
+    rollbacks.current.clear()
     setQueue([])
   }, [])
 

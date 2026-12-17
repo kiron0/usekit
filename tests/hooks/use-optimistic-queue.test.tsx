@@ -66,4 +66,18 @@ describe("useOptimisticQueue", () => {
     expect(rollbackSpy).toHaveBeenCalledTimes(1)
     expect(result.current.size).toBe(0)
   })
+
+  it("executes rollback once even with batched updates in Strict Mode", () => {
+    const undo = vi.fn()
+    const { result } = renderHook(() => useOptimisticQueue<string>(), {
+      reactStrictMode: true,
+    })
+    act(() => {
+      const id = result.current.enqueue("save", undo)
+      result.current.rollback(id)
+      result.current.rollback(id)
+    })
+    expect(undo).toHaveBeenCalledTimes(1)
+    expect(result.current.size).toBe(0)
+  })
 })

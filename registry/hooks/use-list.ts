@@ -21,7 +21,11 @@ export function useList<T>(defaultList: T[] = []): [T[], ListActions<T>] {
   }, [])
 
   const removeAt = React.useCallback((index: number) => {
-    setList((l) => [...l.slice(0, index), ...l.slice(index + 1)])
+    setList((l) =>
+      !Number.isInteger(index) || index < 0 || index >= l.length
+        ? l
+        : [...l.slice(0, index), ...l.slice(index + 1)]
+    )
   }, [])
 
   const insertAt = React.useCallback((index: number, element: T) => {
@@ -29,7 +33,18 @@ export function useList<T>(defaultList: T[] = []): [T[], ListActions<T>] {
   }, [])
 
   const updateAt = React.useCallback((index: number, element: T) => {
-    setList((l) => l.map((e, i) => (i === index ? element : e)))
+    setList((l) => {
+      if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= l.length ||
+        Object.is(l[index], element)
+      )
+        return l
+      const next = l.slice()
+      next[index] = element
+      return next
+    })
   }, [])
 
   const clear = React.useCallback(() => setList([]), [])

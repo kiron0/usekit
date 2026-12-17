@@ -21,6 +21,7 @@ describe("useDependencyGraph", () => {
 
     const output = result.current.getInspectorOutput()
 
+    expect(output.metrics.minDependencies).toBe(1)
     expect(output.metrics.totalNodes).toBeGreaterThanOrEqual(4)
     expect(output.metrics.totalEdges).toBeGreaterThanOrEqual(3)
     expect(output.metrics.hooks).toBeGreaterThanOrEqual(1)

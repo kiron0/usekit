@@ -15,69 +15,50 @@ interface QueuedTask<T> {
   priority: number
   resolve: (value: T) => void
   reject: (error: unknown) => void
-  id: symbol
 }
 
 export function useTaskQueue(options: UseTaskQueueOptions) {
-  const { concurrency } = options
+  const concurrency = Number.isFinite(options.concurrency)
+    ? Math.max(1, Math.floor(options.concurrency))
+    : 1
+  const limit = React.useRef(concurrency)
   const queueRef = React.useRef<QueuedTask<unknown>[]>([])
-  const runningRef = React.useRef<Set<symbol>>(new Set())
-  const isProcessingRef = React.useRef(false)
+  const running = React.useRef(0)
 
-  const processQueue = React.useCallback(
-    function processQueue() {
-      if (isProcessingRef.current) return
-      isProcessingRef.current = true
+  const processQueue = React.useCallback(function processQueue() {
+    while (running.current < limit.current && queueRef.current.length) {
+      const { task, resolve, reject } = queueRef.current.shift()!
+      running.current++
+      Promise.resolve()
+        .then(task)
+        .then(resolve, reject)
+        .finally(() => {
+          running.current--
+          processQueue()
+        })
+    }
+  }, [])
 
-      queueRef.current.sort((a, b) => b.priority - a.priority)
-
-      while (
-        runningRef.current.size < concurrency &&
-        queueRef.current.length > 0
-      ) {
-        const queuedTask = queueRef.current.shift()
-        if (!queuedTask) break
-
-        const { task, resolve, reject, id } = queuedTask
-        runningRef.current.add(id)
-
-        Promise.resolve()
-          .then(() => task())
-          .then((result) => {
-            runningRef.current.delete(id)
-            resolve(result)
-            setTimeout(() => {
-              isProcessingRef.current = false
-              processQueue()
-            }, 0)
-          })
-          .catch((error) => {
-            runningRef.current.delete(id)
-            reject(error)
-            setTimeout(() => {
-              isProcessingRef.current = false
-              processQueue()
-            }, 0)
-          })
-      }
-
-      isProcessingRef.current = false
-    },
-    [concurrency]
-  )
+  React.useEffect(() => {
+    limit.current = concurrency
+    processQueue()
+  }, [concurrency, processQueue])
 
   const enqueue = React.useCallback(
     <T>(task: Task<T>, options: EnqueueOptions = {}): Promise<T> => {
       return new Promise<T>((resolve, reject) => {
-        const id = Symbol()
         const priority = options.priority ?? 0
 
-        queueRef.current.push({
+        const queue = queueRef.current
+        const index =
+          queue.length && queue[queue.length - 1].priority < priority
+            ? queue.findIndex((item) => item.priority < priority)
+            : queue.length
+        queue.splice(index, 0, {
           task: task as Task<unknown>,
           priority,
           resolve: resolve as (value: unknown) => void,
           reject,
-          id,
         })
 
         processQueue()
@@ -91,7 +72,6 @@ export function useTaskQueue(options: UseTaskQueueOptions) {
       queuedTask.reject(new Error("Task queue cancelled"))
     })
     queueRef.current = []
-    runningRef.current.clear()
   }, [])
 
   return {

@@ -18,56 +18,32 @@ export function useSubmitLock(
   const { initialLocked = false, autoUnlockDelay } = options
 
   const [locked, setLocked] = React.useState(initialLocked)
-  const autoUnlockTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
-
-  const lock = React.useCallback(() => {
-    setLocked(true)
-
-    if (autoUnlockTimeoutRef.current) {
-      clearTimeout(autoUnlockTimeoutRef.current)
-    }
-
-    if (autoUnlockDelay !== undefined && autoUnlockDelay > 0) {
-      autoUnlockTimeoutRef.current = setTimeout(() => {
-        setLocked(false)
-      }, autoUnlockDelay)
-    }
-  }, [autoUnlockDelay])
+  const current = React.useRef(initialLocked)
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
 
   const unlock = React.useCallback(() => {
+    clearTimeout(timer.current)
+    current.current = false
     setLocked(false)
-
-    if (autoUnlockTimeoutRef.current) {
-      clearTimeout(autoUnlockTimeoutRef.current)
-      autoUnlockTimeoutRef.current = null
-    }
   }, [])
+
+  const lock = React.useCallback(() => {
+    clearTimeout(timer.current)
+    current.current = true
+    setLocked(true)
+    if (autoUnlockDelay !== undefined && autoUnlockDelay > 0) {
+      timer.current = setTimeout(unlock, autoUnlockDelay)
+    }
+  }, [autoUnlockDelay, unlock])
 
   const toggle = React.useCallback(() => {
-    setLocked((prev) => {
-      const newLocked = !prev
+    if (current.current) unlock()
+    else lock()
+  }, [lock, unlock])
 
-      if (autoUnlockTimeoutRef.current) {
-        clearTimeout(autoUnlockTimeoutRef.current)
-      }
-
-      if (newLocked && autoUnlockDelay !== undefined && autoUnlockDelay > 0) {
-        autoUnlockTimeoutRef.current = setTimeout(() => {
-          setLocked(false)
-        }, autoUnlockDelay)
-      }
-
-      return newLocked
-    })
-  }, [autoUnlockDelay])
-
-  React.useEffect(() => {
-    return () => {
-      if (autoUnlockTimeoutRef.current) {
-        clearTimeout(autoUnlockTimeoutRef.current)
-      }
-    }
-  }, [])
+  React.useEffect(() => () => clearTimeout(timer.current), [])
 
   return {
     locked,

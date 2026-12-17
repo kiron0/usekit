@@ -47,8 +47,9 @@ describe("useIdleCallback", () => {
     expect(result.current.isSupported).toBe(true)
     expect(result.current.isPending).toBe(true)
 
+    expect(entries.size).toBe(1)
     act(() => {
-      entries.get(1)?.callback({
+      Array.from(entries.values())[0].callback({
         didTimeout: false,
         timeRemaining: () => 12,
       })

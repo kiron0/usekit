@@ -1,7 +1,7 @@
 import * as React from "react"
 
 export function useThrottle<T>(value: T, interval: number = 500): T {
-  const [throttledValue, setThrottledValue] = React.useState(value)
+  const [throttledValue, setThrottledValue] = React.useState(() => value)
   const lastUpdated = React.useRef<number | null>(null)
   const timeoutId = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -10,7 +10,7 @@ export function useThrottle<T>(value: T, interval: number = 500): T {
 
     if (lastUpdated.current === null || now >= lastUpdated.current + interval) {
       lastUpdated.current = now
-      setThrottledValue(value)
+      setThrottledValue(() => value)
     } else {
       const remainingTime = lastUpdated.current + interval - now
 
@@ -20,7 +20,7 @@ export function useThrottle<T>(value: T, interval: number = 500): T {
 
       timeoutId.current = setTimeout(() => {
         lastUpdated.current = Date.now()
-        setThrottledValue(value)
+        setThrottledValue(() => value)
       }, remainingTime)
     }
 

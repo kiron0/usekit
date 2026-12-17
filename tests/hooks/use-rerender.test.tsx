@@ -1,5 +1,5 @@
 import * as React from "react"
-import { act, renderHook } from "@testing-library/react"
+import { act, getConfig, renderHook } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { useRerender } from "../../registry/hooks/use-rerender"
@@ -16,12 +16,12 @@ describe("useRerender", () => {
       }
     })
 
-    expect(result.current.count).toBe(1)
+    expect(result.current.count).toBe(getConfig().reactStrictMode ? 2 : 1)
 
     act(() => {
       result.current.rerender()
     })
 
-    expect(result.current.count).toBe(2)
+    expect(result.current.count).toBe(getConfig().reactStrictMode ? 4 : 2)
   })
 })

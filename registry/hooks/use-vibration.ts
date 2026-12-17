@@ -27,6 +27,18 @@ export function useVibration(
 
   const [isVibrating, setIsVibrating] = React.useState(false)
 
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
+  const active = React.useRef(false)
+  React.useEffect(
+    () => () => {
+      clearTimeout(timer.current)
+      if (active.current) navigator.vibrate(0)
+    },
+    []
+  )
+
   const vibrate = React.useCallback(
     (pattern: Pattern = defaultPattern) => {
       if (!isSupported) return
@@ -38,15 +50,21 @@ export function useVibration(
             ? pattern
             : defaultPattern
 
-        navigator.vibrate(
+        const accepted = navigator.vibrate(
           options.loop
             ? Array(100).fill(normalizedPattern).flat()
             : normalizedPattern
         )
 
+        if (accepted === false) return
+        clearTimeout(timer.current)
+        active.current = true
         if (!options.loop) {
-          setTimeout(
-            () => setIsVibrating(false),
+          timer.current = setTimeout(
+            () => {
+              active.current = false
+              setIsVibrating(false)
+            },
             Array.isArray(normalizedPattern)
               ? normalizedPattern.reduce((a, b) => a + b, 0)
               : normalizedPattern
@@ -64,6 +82,8 @@ export function useVibration(
   const stop = React.useCallback(() => {
     if (!isSupported) return
 
+    clearTimeout(timer.current)
+    active.current = false
     navigator.vibrate(0)
     setIsVibrating(false)
   }, [isSupported])

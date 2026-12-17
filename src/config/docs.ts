@@ -850,6 +850,36 @@ export const docsConfig: DocsConfig = {
           label: "New",
         },
         {
+          title: "useDebouncedValue",
+          href: "/docs/hooks/use-debounced-value",
+          items: [],
+          label: "New",
+        },
+        {
+          title: "useObjectURL",
+          href: "/docs/hooks/use-object-url",
+          items: [],
+          label: "New",
+        },
+        {
+          title: "useBeforeUnload",
+          href: "/docs/hooks/use-before-unload",
+          items: [],
+          label: "New",
+        },
+        {
+          title: "usePolling",
+          href: "/docs/hooks/use-polling",
+          items: [],
+          label: "New",
+        },
+        {
+          title: "useScrollIntoView",
+          href: "/docs/hooks/use-scroll-into-view",
+          items: [],
+          label: "New",
+        },
+        {
           title: "usePermission",
           href: "/docs/hooks/use-permission",
           items: [],

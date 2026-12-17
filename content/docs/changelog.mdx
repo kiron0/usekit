@@ -5,6 +5,15 @@ description: Track new hooks, uselab CLI releases, and breaking changes in useKi
 
 ## Latest updates
 
+### Hook updates (Unreleased)
+
+- [useDebouncedValue](/docs/hooks/use-debounced-value) delays search and filter updates until typing pauses. [usePolling](/docs/hooks/use-polling) waits for each request to finish before scheduling the next one.
+- [useObjectURL](/docs/hooks/use-object-url) cleans up local file previews. [useBeforeUnload](/docs/hooks/use-before-unload) requests a browser warning while edits are pending.
+- [useScrollIntoView](/docs/hooks/use-scroll-into-view) is now available through the CLI.
+- [useFetch](/docs/hooks/use-fetch) separates cached GET responses by request options and respects caller cancellation. Local and session storage hooks reload values when the key changes.
+- [useProgressiveUpload](/docs/hooks/use-progressive-upload) cancels pending retries on pause and can resume in memory with persistence disabled. Each upload keeps fixed chunk boundaries.
+- [useContinuousRetry](/docs/hooks/use-continuous-retry) keeps the retry count across inline callback changes. [useDebounceCallback](/docs/hooks/use-debounce-callback) keeps scheduled calls across rerenders with equivalent options.
+
 ### uselab 2.0.0 (Latest)
 
 Released December 17, 2026 on [npm](https://www.npmjs.com/package/uselab/v/2.0.0).

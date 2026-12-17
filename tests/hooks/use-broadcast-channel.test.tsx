@@ -93,7 +93,9 @@ describe("useBroadcastChannel", () => {
       useBroadcastChannel<string>("errors", { onMessageError })
     )
 
-    const channel = MockBroadcastChannel.instances[0]
+    const [channel] = MockBroadcastChannel.instances.filter(
+      (instance) => !instance.closed
+    )
 
     act(() => {
       channel.emitError()

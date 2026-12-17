@@ -9,72 +9,45 @@ export function useContinuousRetry(
   interval: number = 100,
   options?: Options
 ): boolean {
-  const [success, setSuccess] = React.useState<{
-    callback: typeof callback
-    interval: number
-    maxRetries?: number
-  } | null>(null)
-  const callbackRef = React.useRef(callback)
-  const intervalRef = React.useRef(interval)
-  const optionsRef = React.useRef(options)
-  const retryCountRef = React.useRef(0)
-  const timeoutIdRef = React.useRef(0)
-  const isMountedRef = React.useRef(false)
+  const maxRetries = options?.maxRetries
+  const [success, setSuccess] = React.useState(false)
+  const [previous, setPrevious] = React.useState({ interval, maxRetries })
+  if (
+    !Object.is(previous.interval, interval) ||
+    !Object.is(previous.maxRetries, maxRetries)
+  ) {
+    setPrevious({ interval, maxRetries })
+    setSuccess(false)
+  }
 
+  const callbackRef = React.useRef(callback)
   React.useEffect(() => {
     callbackRef.current = callback
-    intervalRef.current = interval
-    optionsRef.current = options
-  })
+  }, [callback])
 
   React.useEffect(() => {
-    isMountedRef.current = true
-    retryCountRef.current = 0
     let cancelled = false
-
+    let retries = 0
     const execute = async () => {
-      if (cancelled || !isMountedRef.current) return
-
       try {
-        const result = callbackRef.current()
-        const resolved = result instanceof Promise ? await result : result
-
-        if (resolved) {
-          if (!cancelled)
-            setSuccess({ callback, interval, maxRetries: options?.maxRetries })
-        } else {
-          scheduleRetry()
+        if (await callbackRef.current()) {
+          if (!cancelled) setSuccess(true)
+          return
         }
       } catch (error) {
-        console.error("Retry callback failed:", error)
-        scheduleRetry()
+        if (!cancelled) console.error("Retry callback failed:", error)
       }
-    }
-
-    const scheduleRetry = () => {
-      if (cancelled || !isMountedRef.current) return
-
-      const maxRetries = optionsRef.current?.maxRetries
-      if (maxRetries !== undefined && retryCountRef.current >= maxRetries) {
+      if (cancelled || (maxRetries !== undefined && retries >= maxRetries))
         return
-      }
-
-      retryCountRef.current += 1
-      timeoutIdRef.current = window.setTimeout(execute, intervalRef.current)
+      retries++
+      timer = setTimeout(execute, interval)
     }
-
-    timeoutIdRef.current = window.setTimeout(execute, intervalRef.current)
-
+    let timer = setTimeout(execute, interval)
     return () => {
       cancelled = true
-      isMountedRef.current = false
-      window.clearTimeout(timeoutIdRef.current)
+      clearTimeout(timer)
     }
-  }, [callback, interval, options?.maxRetries])
+  }, [interval, maxRetries])
 
-  return (
-    success?.callback === callback &&
-    success.interval === interval &&
-    success.maxRetries === options?.maxRetries
-  )
+  return success
 }

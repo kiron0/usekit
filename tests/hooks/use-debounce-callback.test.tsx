@@ -65,4 +65,23 @@ describe("useDebounceCallback", () => {
     expect(flushedValue).toBe("GAMMA")
     expect(result.current.isPending()).toBe(false)
   })
+
+  it("keeps the original deadline and latest callback across rerenders", () => {
+    const spy = vi.fn()
+    const { result, rerender } = renderHook(
+      (label: string) =>
+        useDebounceCallback(() => spy(label), 100, { trailing: true }),
+      { initialProps: "old" }
+    )
+    act(() => {
+      result.current()
+      vi.advanceTimersByTime(60)
+    })
+    rerender("new")
+    act(() => {
+      vi.advanceTimersByTime(40)
+    })
+    expect(spy).toHaveBeenCalledWith("new")
+    expect(result.current.isPending()).toBe(false)
+  })
 })

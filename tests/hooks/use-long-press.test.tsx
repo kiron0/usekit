@@ -63,4 +63,18 @@ describe("useLongPress", () => {
     expect(callback).not.toHaveBeenCalled()
     expect(onCancel).toHaveBeenCalledWith(endEvent)
   })
+
+  it("clears pending gestures on touch cancellation or unmount", () => {
+    const callback = vi.fn()
+    const { result, unmount } = renderHook(() => useLongPress(callback))
+    act(() => {
+      result.current.onTouchStart({ type: "touchstart" } as React.TouchEvent)
+      result.current.onTouchCancel({ type: "touchcancel" } as React.TouchEvent)
+      vi.advanceTimersByTime(500)
+      result.current.onMouseDown({ type: "mousedown" } as React.MouseEvent)
+    })
+    unmount()
+    vi.runAllTimers()
+    expect(callback).not.toHaveBeenCalled()
+  })
 })

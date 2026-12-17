@@ -19,22 +19,26 @@ export type DebouncedState<T extends (...args: any) => ReturnType<T>> = ((
   ControlFunctions<ReturnType<T>>
 
 function createDebounced<T extends (...args: any) => ReturnType<T>>(
-  func: T,
+  callback: T,
   delay: number,
-  options?: DebounceOptions
+  leading: boolean,
+  trailing: boolean,
+  maxWait?: number
 ) {
   let pending = false
   const debouncedFuncInstance = debounce(
     (...args: Parameters<T>) => {
       pending = false
-      return func(...args)
+      return callback(...args)
     },
     delay,
-    options
+    maxWait === undefined
+      ? { leading, trailing }
+      : { leading, trailing, maxWait }
   )
 
   const wrappedFunc: DebouncedState<T> = (...args: Parameters<T>) => {
-    pending = true
+    pending = trailing
     return debouncedFuncInstance(...args)
   }
 
@@ -55,14 +59,27 @@ function createDebounced<T extends (...args: any) => ReturnType<T>>(
   return wrappedFunc
 }
 
+function useLatestCallback<T extends (...args: any) => ReturnType<T>>(func: T) {
+  const latest = React.useRef(func)
+  React.useEffect(() => {
+    latest.current = func
+  }, [func])
+  return React.useCallback(
+    (...args: Parameters<T>) => latest.current(...args),
+    []
+  ) as T
+}
+
 export function useDebounceCallback<T extends (...args: any) => ReturnType<T>>(
   func: T,
   delay = 500,
   options?: DebounceOptions
 ): DebouncedState<T> {
+  const callback = useLatestCallback(func)
+  const { leading = false, trailing = true, maxWait } = options ?? {}
   const debounced = React.useMemo(
-    () => createDebounced(func, delay, options),
-    [func, delay, options]
+    () => createDebounced(callback, delay, leading, trailing, maxWait),
+    [callback, delay, leading, trailing, maxWait]
   )
   React.useEffect(() => debounced.cancel, [debounced])
   return debounced

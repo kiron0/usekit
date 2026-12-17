@@ -46,9 +46,11 @@ export function useGeolocation(options?: PositionOptions): GeolocationState & {
   })
 
   const optionsRef = React.useRef(options)
-  const isMounted = React.useRef(true)
+  const requestId = React.useRef<symbol | null>(null)
 
   const requestGeolocation = React.useCallback(async () => {
+    const id = Symbol()
+    requestId.current = id
     setState((prev) => ({
       ...prev,
       loading: true,
@@ -58,7 +60,7 @@ export function useGeolocation(options?: PositionOptions): GeolocationState & {
 
     try {
       const position = await requestUserLocation(optionsRef.current)
-      if (isMounted.current) {
+      if (requestId.current === id) {
         setState({
           loading: false,
           accuracy: position.coords.accuracy,
@@ -74,10 +76,9 @@ export function useGeolocation(options?: PositionOptions): GeolocationState & {
         })
       }
     } catch (error) {
-      if (isMounted.current) {
+      if (requestId.current === id) {
         const isPermissionDenied =
-          (error as GeolocationPositionError).code ===
-          (error as GeolocationPositionError).PERMISSION_DENIED
+          (error as GeolocationPositionError)?.code === 1
 
         setState((prev) => ({
           ...prev,
@@ -104,11 +105,10 @@ export function useGeolocation(options?: PositionOptions): GeolocationState & {
   }, [options])
 
   React.useEffect(() => {
-    isMounted.current = true
     requestGeolocation()
 
     return () => {
-      isMounted.current = false
+      requestId.current = null
     }
   }, [requestGeolocation])
 

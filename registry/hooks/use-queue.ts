@@ -3,23 +3,21 @@ import * as React from "react"
 export function useQueue<T>(initialValue: T[] = []) {
   const [queue, setQueue] = React.useState<T[]>(initialValue)
 
+  const items = React.useRef(queue)
   const add = React.useCallback((element: T) => {
-    setQueue((q) => [...q, element])
+    items.current = [...items.current, element]
+    setQueue(items.current)
   }, [])
-
   const remove = React.useCallback(() => {
-    let removedElement: T | undefined
-
-    setQueue(([first, ...rest]) => {
-      removedElement = first
-      return rest
-    })
-
-    return removedElement
+    if (!items.current.length) return
+    const [first, ...rest] = items.current
+    items.current = rest
+    setQueue(rest)
+    return first
   }, [])
-
   const clear = React.useCallback(() => {
-    setQueue([])
+    items.current = []
+    setQueue(items.current)
   }, [])
 
   return {

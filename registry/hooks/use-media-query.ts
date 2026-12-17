@@ -4,7 +4,10 @@ export function useMediaQuery(query: string): boolean {
   const getServerSnapshot = React.useCallback(() => false, [])
 
   const mediaQueryList = React.useMemo(() => {
-    if (typeof window === "undefined") {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
       return null
     }
     return window.matchMedia(query)

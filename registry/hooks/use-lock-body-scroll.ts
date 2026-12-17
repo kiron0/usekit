@@ -6,7 +6,7 @@ let originalBodyOverflow = ""
 export function useLockBodyScroll() {
   React.useLayoutEffect((): (() => void) => {
     if (bodyScrollLockCount === 0) {
-      originalBodyOverflow = window.getComputedStyle(document.body).overflow
+      originalBodyOverflow = document.body.style.overflow
       document.body.style.overflow = "hidden"
     }
 

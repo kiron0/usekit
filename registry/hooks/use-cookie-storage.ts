@@ -81,6 +81,11 @@ export function useCookieStorage<T>(
     const cookieValue = getCookie<T>(key)
     return cookieValue !== null ? cookieValue : initial
   })
+  const [previousKey, setPreviousKey] = React.useState(key)
+  if (previousKey !== key) {
+    setPreviousKey(key)
+    setStoredValue(getCookie<T>(key) ?? initial)
+  }
   const storedValueRef = React.useRef(storedValue)
 
   const updateCookie = React.useCallback(
@@ -108,7 +113,7 @@ export function useCookieStorage<T>(
     setStoredValue(initial)
   }, [key, options, initial])
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     storedValueRef.current = storedValue
   }, [storedValue])
 

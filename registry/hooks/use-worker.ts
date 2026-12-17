@@ -13,23 +13,43 @@ export function useWorker<T>(workerScript: string): Return<T> {
   const [isRunning, setIsRunning] = React.useState(false)
   const workerRef = React.useRef<Worker | null>(null)
 
+  const [previousScript, setPreviousScript] = React.useState(workerScript)
+  if (previousScript !== workerScript) {
+    setPreviousScript(workerScript)
+    setIsRunning(false)
+    setResult(null)
+    setError(null)
+  }
+
   React.useEffect(() => {
-    workerRef.current = new Worker(workerScript)
-    workerRef.current.onmessage = (e: MessageEvent) => {
+    const worker = new Worker(workerScript)
+    workerRef.current = worker
+    worker.onmessage = (e: MessageEvent) => {
       setResult(e.data)
       setIsRunning(false)
     }
-    workerRef.current.onerror = (e: ErrorEvent) => {
+    worker.onerror = (e: ErrorEvent) => {
       setError(new Error(e.message))
       setIsRunning(false)
     }
-    return () => workerRef.current?.terminate()
+    return () => {
+      worker.onmessage = null
+      worker.onerror = null
+      worker.terminate()
+      workerRef.current = null
+    }
   }, [workerScript])
 
   const run = React.useCallback((data: any) => {
     if (workerRef.current) {
-      setIsRunning(true)
-      workerRef.current.postMessage(data)
+      try {
+        setError(null)
+        setIsRunning(true)
+        workerRef.current.postMessage(data)
+      } catch (error) {
+        setIsRunning(false)
+        setError(error instanceof Error ? error : new Error(String(error)))
+      }
     }
   }, [])
 

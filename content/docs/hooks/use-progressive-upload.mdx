@@ -1,6 +1,6 @@
 ---
 title: useProgressiveUpload
-description: Chunked upload that adapts chunk size on poor networks and resumes on reconnect for large file uploads on flaky mobile networks.
+description: Upload large files in chunks with retries, pause controls and resumable progress.
 ---
 
 <ComponentPreview name="use-progressive-upload-demo" showFullScreen />
@@ -102,7 +102,7 @@ export function Component() {
 
 - The hook generates a unique file ID based on file name, size, and last modified date
 - Upload state is cleared automatically when upload completes successfully
-- Chunk size adaptation happens gradually (75% decrease, 25% increase) to avoid sudden changes
+- The chunk size stays fixed for each file so the server can reassemble it by index.
 - The hook uses `AbortController` for proper cleanup on unmount or cancellation
 - For production use, ensure your server endpoint properly handles chunked uploads and can reassemble files
 
@@ -110,7 +110,7 @@ export function Component() {
 
 ### Adaptive Chunk Sizing
 
-The hook automatically adjusts chunk size based on network performance:
+When you omit `chunkSize`, the hook uses the last completed upload to choose a size for the next upload in the same component.
 
 - **Decreases chunk size** when failure rate > 30% or upload speed < 50KB/s
 - **Increases chunk size** when failure rate < 10% and upload speed > 200KB/s
@@ -120,11 +120,11 @@ The hook automatically adjusts chunk size based on network performance:
 
 - Upload state is persisted to localStorage (if `persistState: true`)
 - On resume, only remaining chunks are uploaded
-- Automatically handles network reconnection scenarios
+- Call `resume()` when connectivity returns. Use a distinct `storageKey` for each concurrent upload.
 
 ### Error Handling
 
-- Automatic retry with exponential backoff
+- Automatic retries wait an extra `retryDelay` for each failed attempt.
 - Configurable retry attempts and delays
 - Error state exposed for UI feedback
 
