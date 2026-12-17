@@ -1,6 +1,6 @@
 ---
 title: uselab
-description: Command-line tool for installing UseKit hooks into React projects, browsing the registry, and building hook JSON from a local registry file.
+description: Find and install useKit hooks, automate installs, work offline, and build a local registry with the uselab CLI.
 ---
 
 ## Installation
@@ -19,7 +19,7 @@ To use the shorter `uselab` command, install or update the CLI globally.
 npm install -g uselab@latest
 ```
 
-Run `uselab --version` to check your global installation. If you use 1.x, review the [upgrade guide](#upgrading-to-20) before updating your scripts.
+Run `uselab --version` to check your global installation. If you use 1.x, review the [upgrade guide](#upgrading-to-20) before updating your scripts. See the [changelog](/docs/changelog#latest-updates) for the full release notes.
 
 ## Quick Start
 
@@ -53,6 +53,8 @@ Check your Node.js version and any scripts that run `add` before upgrading.
 - **Hook destinations** must be subdirectories of the project. Check both `uselab.json` and `--path` for symlinks, hidden directories or `node_modules`. The CLI rejects these paths.
 - **Remote hooks** require a direct HTTPS URL without credentials or redirects.
 - **Dependencies** must use registry package names with optional tags or simple versions, such as `react@^19.0.0`. The CLI asks the package manager to skip install scripts. Review any required build steps before running them separately.
+- **Private registries** may need a configuration change. The CLI forwards selected environment variables to the package manager. Check [package manager setup](#package-managers-and-private-registries) if your registry uses a custom token variable.
+- **Registry authors** should use a dedicated output directory. Review the [build checks](#registry-build-checks) before regenerating existing JSON files.
 
 See [registry caching and offline use](#registry-caching-and-offline-use) to prepare for working without a connection.
 
@@ -127,7 +129,15 @@ Review local edits before using `--overwrite`. The CLI leaves identical files al
 npx uselab@latest add use-network-status --overwrite
 ```
 
-For unattended installs, use both flags only when you intend to approve packages and replace changed files.
+**Install packages without prompting**
+
+For example, `use-debounce-callback` declares `lodash.debounce` and its TypeScript types. Use `--yes` to approve package installation in CI. The command fails if it would replace a changed hook file.
+
+```bash
+npx uselab@latest add use-debounce-callback --yes
+```
+
+Use both flags only when you intend to approve packages and replace changed files.
 
 ```bash
 npx uselab@latest add use-counter --yes --overwrite
@@ -200,12 +210,25 @@ npx uselab@latest add use-network-status --overwrite --cwd ./project
 #### How installation works
 
 - Run `add` without arguments to see usage examples.
-- The CLI detects your project's language and selects the matching variant when available. It removes a leading `"use client"` directive in projects without Next.js.
+- The CLI checks TypeScript and JavaScript configuration files first, then scans source files, including `.mts`, `.cts`, `.mjs` and `.cjs`. If it finds neither, it checks for a `typescript` dependency and otherwise defaults to JavaScript.
+- The CLI selects the matching variant when available and removes a leading `"use client"` directive in projects without Next.js.
 - The CLI resolves `registryDependencies` by name from useKit, including those declared in local or remote hook JSON.
 
-The CLI checks for conflicting file contents and package versions before writing a hook. It uses the `packageManager` field in `package.json`, then checks lockfiles for npm, Yarn, pnpm or Bun. It defaults to npm.
+#### Package managers and private registries
 
-If an install fails, the CLI attempts to restore the hook files, the local `package.json` and the selected package manager's lockfiles. Changes to `node_modules`, package caches and parent workspaces may remain. When adding several hooks, the CLI continues with the next hook and exits with a nonzero status if any hook failed.
+The CLI checks the `packageManager` field in `package.json`, then looks for npm, Yarn, pnpm or Bun lockfiles. It defaults to npm. Install the selected package manager on your system `PATH` outside the project. The CLI excludes project directories and `node_modules/.bin` when looking for the executable.
+
+For private packages, use your package manager's registry configuration or one of the supported token variables, `NPM_TOKEN`, `NODE_AUTH_TOKEN` or `YARN_NPM_AUTH_TOKEN`. The CLI forwards selected system, proxy, registry and toolchain settings. If authentication fails in CI, check whether your configuration references a custom environment variable that the CLI omits.
+
+Run `add` only in projects you trust. Package managers can load project configuration and plugins even when install scripts are disabled.
+
+#### Failed installs and rollback
+
+The CLI checks for conflicting file contents and package versions before writing a hook. If installation fails, it attempts to restore the hook files, the local `package.json` and the selected package manager's lockfiles.
+
+- If you edit a hook after the CLI writes it, rollback skips that file and prints its path. Review the file before retrying.
+- Avoid editing `package.json` or lockfiles during installation. Changes to `node_modules`, package caches and parent workspaces may remain.
+- When adding several hooks, the CLI continues after a failed hook and exits with a nonzero status. Earlier successful installs stay in place.
 
 ---
 
@@ -324,12 +347,12 @@ npx uselab@latest view use-counter use-toggle --format json
 
 #### Output Format
 
-The default `code` format shows dependencies, file paths, up to 20 lines of source and the install command. For hooks with both variants, it labels the paths `[ts]` and `[js]` and previews TypeScript first.
+The default `code` format shows dependencies, file paths, a source preview and the install command. The preview shows up to 20 lines and truncates lines longer than 1,000 characters. For hooks with both variants, it labels the paths `[ts]` and `[js]` and previews TypeScript first.
 
 Use `--format json` for full source and metadata. If a hook fails to load, the command reports the error on stderr and exits with a nonzero status.
 
 - For a single hook, the CLI prints the hook object on success.
-- For multiple names, it prints an array of the hooks it loaded, even if only one succeeded.
+- For multiple names, it prints an array of the hooks it loaded, even if only one succeeded. Large results stream in chunks. Parse the complete array after the command finishes.
 - If you omit the names or every lookup fails, it prints `[]`.
 
 ---
@@ -542,22 +565,45 @@ npx uselab@latest build [options]
 | `-o, --output <path>`   | Directory where `{hook-name}.json` files are written         | Yes                             |
 | `-c, --cwd <path>`      | Working directory for resolving paths                        | No (default: current directory) |
 
-#### Examples
+#### Build a local hook
+
+If your project contains `src/use-counter.ts`, save this as `registry.json` in the project root.
+
+```json
+{
+  "name": "my-hooks",
+  "homepage": "https://example.com",
+  "items": [
+    {
+      "name": "use-counter",
+      "type": "registry:hook",
+      "files": [{ "type": "registry:hook", "path": "src/use-counter.ts" }]
+    }
+  ]
+}
+```
 
 ```bash
 npx uselab@latest build --registry registry.json --output dist/hooks
 ```
 
+The CLI writes `dist/hooks/use-counter.json` with embedded TypeScript and JavaScript variants. Each variant includes its source in `content`. The output sets `$schema` to `https://usekit.vercel.app/schema/registry-item.json`.
+
+In the generated JavaScript, relative imports, re-exports, dynamic imports and CommonJS `require()` calls use the corresponding JavaScript extensions. For example, `require("./utils.cts")` becomes `require("./utils.cjs")`.
+
+To build from another directory, specify the project root with `--cwd`.
+
 ```bash
-npx uselab@latest build -r registry.json -o dist --cwd /path/to/project
+npx uselab@latest build -r registry.json -o dist/hooks --cwd /path/to/project
 ```
 
-#### Behavior
+#### Registry build checks
 
-- Use kebab-case item names and keep source files inside the working directory.
-- `build` rejects duplicate names and symlinks. Keep the registry and output paths inside the project. Generated JavaScript rewrites relative imports and exports such as `./utils.ts` to `./utils.js`.
-- The CLI warns and skips items with missing or empty `files` arrays.
-- Each `{name}.json` file includes the source in `content` for each file or variant. The CLI sets `$schema` to `https://usekit.vercel.app/schema/registry-item.json`.
+- **Names and paths.** Use unique kebab-case names. Keep the registry, sources and output directory inside the project. Avoid symlinks, hidden directories and `node_modules`. The CLI rejects hard-linked sources and invalid UTF-8.
+- **File limits.** The limit is 1 MiB per source or generated JavaScript file and 4 MiB per registry or hook JSON file. The CLI warns and skips items with missing or empty `files` arrays.
+- **Existing output.** Use a dedicated output directory. To replace existing JSON, the CLI checks that the item name and type match and that the file contains a `files` array. It protects project metadata such as `package.json`, `tsconfig.json` and `uselab.json`.
+
+The CLI stages all outputs before replacing any files. A missing source or TypeScript conversion error leaves the previous build intact. Each file replacement is atomic, but a filesystem error during the final step can leave a mix of old and new files.
 
 ---
 
@@ -639,7 +685,9 @@ npx uselab@latest add useToggle
 
 ### 2. URL Hooks
 
-Review the source and dependencies before installing from a remote URL or local file. Registry responses and hook JSON files are limited to 4 MiB each, and each installed source file is limited to 1 MiB.
+Review the source and dependencies before installing from a remote URL or local file. Registry responses and hook JSON files are limited to 4 MiB each. The 1 MiB source file limit applies before the CLI removes any `"use client"` directive.
+
+Keep secrets out of command arguments. The CLI redacts HTTP and HTTPS URLs and filters terminal control characters in error messages, but your shell may still record the original command.
 
 ```bash
 npx uselab@latest add https://example.com/hooks/use-custom.json
@@ -707,6 +755,16 @@ USELAB_OFFLINE=1 uselab add use-battery
 ```
 
 Offline installs fail if a required registry file is missing or the hook declares package dependencies. The CLI never caches local JSON files or direct URLs.
+
+### Troubleshoot cache misses
+
+An online command can succeed even when the CLI cannot write the cache. Before disconnecting, test the cached hook without installing it.
+
+```bash
+USELAB_OFFLINE=1 uselab view use-battery
+```
+
+If the check fails, confirm that `USELAB_NO_CACHE` is unset and that both commands use the same cache directory. The CLI skips symlinked `uselab` or `v1` cache directories and hard-linked cache files. On macOS and Linux, the cache directories and files must belong to your user and disallow group and other users from writing. Run `view` online again after correcting the cache settings.
 
 ## Available Hooks
 
