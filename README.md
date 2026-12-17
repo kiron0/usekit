@@ -1,22 +1,47 @@
-# <img src="./public/icon.svg" alt="" width="32" height="32" /> useKit
+<p align="center">
+  <a href="https://usekit.kiron.dev">
+    <img src="./public/icon.svg" width="80" height="80" alt="useKit home" />
+  </a>
+</p>
 
-useKit is a collection of React hooks in TypeScript and JavaScript. Copy a hook into your project and edit it alongside the components that use it.
+<h1 align="center">useKit</h1>
 
-[Browse the hooks](https://usekit.kiron.dev/docs/hooks) · [CLI guide](https://usekit.kiron.dev/docs/cli)
+<p align="center">
+  <strong>160+ React hooks you can copy, customize, and ship.</strong><br />
+  Choose TypeScript or JavaScript and keep the source in your project.
+</p>
 
-## Debounce a search input
+<p align="center">
+  <a href="https://usekit.kiron.dev/docs/hooks"><strong>Browse hooks →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://usekit.kiron.dev/docs/installation">Installation</a>
+  &nbsp;·&nbsp;
+  <a href="https://usekit.kiron.dev/docs/cli">CLI guide</a>
+  &nbsp;·&nbsp;
+  <a href="https://usekit.kiron.dev/docs/changelog">Changelog</a>
+</p>
 
-The search field updates on every keystroke. Type `count` and pause for 300 ms, and the results narrow to `useCountdown` and `useCounter`.
+## Quick start
 
-Run this command from your React project root to add the hook to `src/hooks`.
+Add `useDebouncedValue` to your React project to filter search results after the user pauses typing.
 
 ```sh
 npx uselab@latest add use-debounced-value --path src/hooks
 ```
 
-You can also [copy the source](./registry/hooks/use-debounced-value.ts) to `src/hooks/use-debounced-value.ts` by hand.
+Or [copy the source](./registry/hooks/use-debounced-value.ts) into `src/hooks/use-debounced-value.ts`.
 
-Save the component below as `src/HookSearch.tsx`. Bind the input to `text` so it stays responsive. Use the delayed `query` to filter the list.
+```tsx
+const [text, setText] = useState("")
+const query = useDebouncedValue(text, 300)
+```
+
+[Try the live demo](https://usekit.kiron.dev/docs/hooks/use-debounced-value) or expand the example below.
+
+<details>
+<summary><strong>Build a debounced search field</strong></summary>
+
+Save this component as `src/HookSearch.tsx`. Type `count` and pause for 300 ms. The input updates immediately, then the results narrow to `useCountdown` and `useCounter`.
 
 ```tsx
 "use client"
@@ -51,7 +76,9 @@ export function HookSearch() {
 }
 ```
 
-[Try the live demo](https://usekit.kiron.dev/docs/hooks/use-debounced-value). To cancel a scheduled search or run it immediately, use [useDebounceCallback](https://usekit.kiron.dev/docs/hooks/use-debounce-callback).
+To cancel a scheduled search or run it immediately, use [useDebounceCallback](https://usekit.kiron.dev/docs/hooks/use-debounce-callback).
+
+</details>
 
 ## Find a hook
 
@@ -69,9 +96,7 @@ Some hooks use other hooks or npm packages. Preview the source and dependencies 
 npx uselab@latest view use-debounce-callback
 ```
 
-## Documentation
-
-[Installation](https://usekit.kiron.dev/docs/installation) · [Hook source](./registry/hooks) · [Examples](./registry/examples) · [Changelog](https://usekit.kiron.dev/docs/changelog)
+[Explore the hook source](./registry/hooks) · [Browse examples](./registry/examples)
 
 ## Contributing
 
