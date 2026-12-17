@@ -34,6 +34,7 @@ export function useDevMenu(options: Options = {}): Return {
     if (!enabled || typeof document === "undefined") return
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (typeof event.key !== "string") return
       const target = event.target as HTMLElement
       if (
         target.isContentEditable ||

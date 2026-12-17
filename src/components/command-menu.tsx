@@ -152,7 +152,7 @@ export function CommandMenu() {
         return
 
       if (
-        (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) ||
+        ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) ||
         e.key === "/"
       ) {
         e.preventDefault()

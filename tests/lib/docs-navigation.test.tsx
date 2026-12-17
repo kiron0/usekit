@@ -31,6 +31,10 @@ it("switches light and dark by click or D, leaving typing and browser shortcuts 
   )
   const root = document.documentElement
   expect(root.classList.contains("light")).toBe(true)
+  expect(fireEvent(document, new Event("keydown", { cancelable: true }))).toBe(
+    true
+  )
+  expect(localStorage.getItem("theme")).toBeNull()
   fireEvent.click(screen.getByRole("button", { name: "Toggle theme" }))
   expect(root.classList.contains("dark")).toBe(true)
   fireEvent.keyDown(screen.getByRole("textbox"), { key: "d" })
