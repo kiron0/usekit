@@ -1,16 +1,32 @@
 ---
 title: Changelog
-description: Track new hooks, improvements, and other updates to useKit.
+description: Track new hooks, uselab CLI releases, and breaking changes in useKit.
 ---
 
 ## Latest updates
+
+### uselab 2.0.0 (Latest)
+
+**Breaking changes** affect Node.js support and unattended installs. Use Node.js 22.18 or later in the 22.x line, or 24.11 or newer. The `--yes` flag now approves package installs only. To replace changed files, confirm interactively or pass `--overwrite`. Identical files stay untouched.
+
+- **Installation** requires a hooks directory inside the project. Remote hooks need direct HTTPS URLs without credentials or redirects. The CLI asks the package manager to skip install scripts and attempts to restore local files if installation fails.
+- **Offline use** is available with `USELAB_OFFLINE=1`. The CLI checks registry files against SHA-256 hashes and caches verified downloads. [Prepare the cache before going offline](/docs/cli#registry-caching-and-offline-use).
+- **Scripts** can use `search --format json`. Both `list` and `search` now print only JSON in this mode and return `[]` for empty pages. For multiple hook names, `view --format json` always returns an array, even if only one lookup succeeds.
+- **Batch installs** continue after a failed hook and exit with a nonzero status.
+- **Registry builds** reject duplicate names and symlinks and update relative TypeScript import paths in generated JavaScript.
+
+Review the [2.0 upgrade guide](/docs/cli#upgrading-to-20) before updating your scripts.
+
+### uselab 1.1.0 (July 30, 2026)
+
+`view --format json` now combines successful results into a single JSON document. One result produces an object and multiple results produce an array. Failed lookups set a nonzero exit status. [See the CLI examples](/docs/cli#view---preview-hook-details).
+
+`build` now requires kebab-case item names and rejects source paths that resolve outside the working directory. `add` checks for symlinks that would write files outside the hooks directory.
 
 <ChangelogNewHooks />
 
 ## How the changelog works
 
-- **New hooks**: Whenever a new hook is added to useKit, it will be listed here and tagged as **New** in the Docs sidebar.
-- **Improvements**: Significant API or documentation improvements to existing hooks will be noted here.
-- **Breaking changes**: Any changes that require code updates in your apps will be clearly called out in future entries.
+New hooks appear here and carry a **New** label in the Docs sidebar. Release notes cover hook and CLI improvements and flag breaking changes that may require updates to your app or scripts.
 
-You can always browse the full hooks collection at `/docs/hooks` and use this page to see what’s changed between visits.
+Browse the [full hooks collection](/docs/hooks).

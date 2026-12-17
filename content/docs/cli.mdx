@@ -5,47 +5,62 @@ description: Command-line tool for installing UseKit hooks into React projects, 
 
 ## Installation
 
-Requires **Node.js 20+** (see the [uselab](https://www.npmjs.com/package/uselab) package `engines` field).
+The latest release, [uselab 2.0.0](https://www.npmjs.com/package/uselab), requires **Node.js 22.18 or later in the 22.x line, or 24.11 or newer**.
 
-```bash
-npm install -g uselab
-```
-
-Or run directly without installation:
+Run the CLI without installing it globally.
 
 ```bash
 npx uselab@latest --help
 ```
 
+To use the shorter `uselab` command, install or update the CLI globally.
+
+```bash
+npm install -g uselab@latest
+```
+
+Run `uselab --version` to check your global installation. If you use 1.x, review the [upgrade guide](#upgrading-to-20) before updating your scripts.
+
 ## Quick Start
 
-1. **Initialize your project:**
+From the directory containing your React project's `package.json`, run `init` to save your hooks directory in `uselab.json`.
 
-   ```bash
-   npx uselab@latest init
-   ```
+```bash
+npx uselab@latest init
+```
 
-2. **Install a hook:**
+Find a hook, preview its source and dependencies, then add it to your project.
 
-   ```bash
-   npx uselab@latest add use-network-status
-   ```
+```bash
+npx uselab@latest search network
+```
 
-3. **View available hooks:**
+```bash
+npx uselab@latest view use-network-status
+```
 
-   ```bash
-   npx uselab@latest list
-   ```
+```bash
+npx uselab@latest add use-network-status
+```
 
-**Commands at a glance:** `add` (install hooks), `init` (project config), `view` (inspect before install), `list` / `search` (discover hooks), `build` (compile a local registry JSON into per-hook JSON files for publishing or tooling).
+## Upgrading to 2.0
 
----
+Check your Node.js version and any scripts that run `add` before upgrading.
+
+- **Node.js** must be 22.18 or later in the 22.x line, or 24.11 or newer.
+- **Existing files** need separate approval. In 1.x, `--yes` can overwrite local edits. In 2.0, it only approves package installs. If files differ, confirm interactively or pass `--overwrite`. With `--yes` or without a terminal, the command fails on a conflict unless you pass `--overwrite`.
+- **JSON output** has changed for scripts. `list --format json` now writes only JSON to stdout. For multiple hook names, `view --format json` always returns an array, even if only one lookup succeeds. Check the exit status for failed lookups.
+- **Hook destinations** must be subdirectories of the project. Check both `uselab.json` and `--path` for symlinks, hidden directories or `node_modules`. The CLI rejects these paths.
+- **Remote hooks** require a direct HTTPS URL without credentials or redirects.
+- **Dependencies** must use registry package names with optional tags or simple versions, such as `react@^19.0.0`. The CLI asks the package manager to skip install scripts. Review any required build steps before running them separately.
+
+See [registry caching and offline use](#registry-caching-and-offline-use) to prepare for working without a connection.
 
 ## Commands
 
 ### `add` - Install Hooks
 
-Install one or more hooks from the registry, URL, or local file path.
+Install one or more hooks by registry name, direct HTTPS URL or local JSON file path.
 
 #### Syntax
 
@@ -59,7 +74,7 @@ npx uselab@latest add [options] [hooks...]
   - **Registry names:** Accepts kebab-case or camelCase format
     - Examples: `use-network-status`, `useToggle`, `useCounter`
 
-  - **URLs:** Full URL to a hook JSON file
+  - **URLs:** Direct HTTPS URL to a hook JSON file without credentials or redirects
     - Examples: `https://example.com/hooks/use-custom.json`
 
   - **Local paths:** Relative or absolute path to a local hook JSON file
@@ -67,16 +82,16 @@ npx uselab@latest add [options] [hooks...]
 
 #### Options
 
-| Option              | Description                                                         | Default           |
-| ------------------- | ------------------------------------------------------------------- | ----------------- |
-| `-y, --yes`         | Skip confirmation prompts. Implies `--overwrite` when files exist   | `false`           |
-| `--overwrite`       | Overwrite existing hook files if they already exist                 | `false`           |
-| `--js`              | Install the JavaScript variant when the hook defines TS/JS variants | Auto-detect       |
-| `--ts`              | Install the TypeScript variant                                      | Auto-detect       |
-| `-c, --cwd <path>`  | Working directory for resolving package.json and hooks directory    | Current directory |
-| `-p, --path <path>` | Custom installation path (overrides hooks config)                   | Uses config       |
+| Option              | Description                                                            | Default           |
+| ------------------- | ---------------------------------------------------------------------- | ----------------- |
+| `-y, --yes`         | Approve package installs only. Changed files require separate approval | `false`           |
+| `--overwrite`       | Allow the CLI to replace existing hook files                           | `false`           |
+| `--js`              | Install the JavaScript variant when the hook defines TS/JS variants    | Auto-detect       |
+| `--ts`              | Install the TypeScript variant                                         | Auto-detect       |
+| `-c, --cwd <path>`  | Working directory for resolving package.json and hooks directory       | Current directory |
+| `-p, --path <path>` | Custom installation path (overrides hooks config)                      | Uses config       |
 
-Do not pass `--js` and `--ts` together; the CLI will error if both are set.
+Omit both flags for automatic language detection. Passing `--js` and `--ts` together causes an error.
 
 #### Examples
 
@@ -104,24 +119,18 @@ npx uselab@latest add use-counter use-toggle use-network-status
 npx uselab@latest add useBattery useCounter useToggle
 ```
 
-**Skip confirmation prompts:**
+**Replace an existing hook**
 
-```bash
-npx uselab@latest add use-counter --yes
-```
-
-```bash
-npx uselab@latest add use-toggle -y
-```
-
-**Overwrite existing files:**
+Review local edits before using `--overwrite`. The CLI leaves identical files alone and checks for changes in shared dependencies too.
 
 ```bash
 npx uselab@latest add use-network-status --overwrite
 ```
 
+For unattended installs, use both flags only when you intend to approve packages and replace changed files.
+
 ```bash
-npx uselab@latest add use-counter --overwrite --yes
+npx uselab@latest add use-counter --yes --overwrite
 ```
 
 **Specify working directory:**
@@ -181,20 +190,22 @@ npx uselab@latest add /absolute/path/to/hook.json
 **Combined options:**
 
 ```bash
-npx uselab@latest add use-counter use-toggle --yes --path src/hooks
+npx uselab@latest add use-counter use-toggle --ts --path src/hooks
 ```
 
 ```bash
 npx uselab@latest add use-network-status --overwrite --cwd ./project
 ```
 
-#### Notes
+#### How installation works
 
-- URLs and local paths must point to valid JSON files matching the registry hook format
-- Multiple hooks are installed sequentially with progress tracking
-- Running `add` without arguments displays usage instructions and examples
-- The `--yes` flag automatically overwrites existing files without prompting
-- For registry hooks with TypeScript and JavaScript variants, the CLI chooses a variant from your project by default; use `--js` or `--ts` to override
+- Run `add` without arguments to see usage examples.
+- The CLI detects your project's language and selects the matching variant when available. It removes a leading `"use client"` directive in projects without Next.js.
+- The CLI resolves `registryDependencies` by name from useKit, including those declared in local or remote hook JSON.
+
+The CLI checks for conflicting file contents and package versions before writing a hook. It uses the `packageManager` field in `package.json`, then checks lockfiles for npm, Yarn, pnpm or Bun. It defaults to npm.
+
+If an install fails, the CLI attempts to restore the hook files, the local `package.json` and the selected package manager's lockfiles. Changes to `node_modules`, package caches and parent workspaces may remain. When adding several hooks, the CLI continues with the next hook and exits with a nonzero status if any hook failed.
 
 ---
 
@@ -259,7 +270,7 @@ npx uselab@latest view [options] [hooks...]
 #### Arguments
 
 - `[hooks...]` - Hook name(s) to view (space-separated, optional)
-  - Shows usage help if omitted
+  - Shows usage help if omitted in the default format
 
   - Accepts kebab-case or camelCase format
 
@@ -313,17 +324,13 @@ npx uselab@latest view use-counter use-toggle --format json
 
 #### Output Format
 
-**Code format (default):**
+The default `code` format shows dependencies, file paths, up to 20 lines of source and the install command. For hooks with both variants, it labels the paths `[ts]` and `[js]` and previews TypeScript first.
 
-- Human-readable format with syntax highlighting
-- Shows code preview, dependencies, dev dependencies, registry dependencies (when present), and file paths (including `[ts]` / `[js]` labels for variant hooks)
-- Displays installation instructions
+Use `--format json` for full source and metadata. If a hook fails to load, the command reports the error on stderr and exits with a nonzero status.
 
-**JSON format:**
-
-- Complete hook data as JSON
-- Includes all hook metadata and file contents
-- Useful for programmatic access or integration
+- For a single hook, the CLI prints the hook object on success.
+- For multiple names, it prints an array of the hooks it loaded, even if only one succeeded.
+- If you omit the names or every lookup fails, it prints `[]`.
 
 ---
 
@@ -349,7 +356,7 @@ npx uselab@latest list [options]
 
 #### Examples
 
-**List all hooks:**
+**List the first 100 hooks:**
 
 ```bash
 npx uselab@latest list
@@ -451,17 +458,17 @@ npx uselab@latest list -q counter --skip-limit --format json
 
 **JSON format:**
 
-- Array of hook objects with only essential fields:
+With `--format json`, the CLI writes only an array of hook summaries to stdout. An empty page returns `[]`.
 
-  ```json
-  [
-    {
-      "name": "use-network-status",
-      "title": "Use Network Status",
-      "description": "Monitor network status..."
-    }
-  ]
-  ```
+```json
+[
+  {
+    "name": "use-network-status",
+    "title": "Use Network Status",
+    "description": "Monitor network status..."
+  }
+]
+```
 
 ---
 
@@ -487,102 +494,39 @@ npx uselab@latest search [options] [query]
 | `-l, --limit <number>`  | Maximum number of results to display                       | `100`            |
 | `-o, --offset <number>` | Number of results to skip for pagination                   | `0`              |
 | `--skip-limit`          | Ignore pagination and show all results                     | `false`          |
+| `--format <format>`     | Choose `table` or `json`                                   | `table`          |
 
 #### Examples
-
-**Search all hooks:**
-
-```bash
-npx uselab@latest search
-```
-
-**Search with query:**
 
 ```bash
 npx uselab@latest search network
 ```
 
 ```bash
-npx uselab@latest search -q network
-```
-
-```bash
-npx uselab@latest search --query "state management"
-```
-
-**Limit search results:**
-
-```bash
-npx uselab@latest search --limit 10
-```
-
-```bash
-npx uselab@latest search -l 20
-```
-
-```bash
-npx uselab@latest search network --limit 5
-```
-
-**Pagination:**
-
-```bash
-npx uselab@latest search --offset 10
-```
-
-```bash
-npx uselab@latest search --limit 20 --offset 10
-```
-
-```bash
-npx uselab@latest search network -l 10 -o 5
-```
-
-**Filter with pagination:**
-
-```bash
-npx uselab@latest search --query network --limit 20 --offset 10
-```
-
-```bash
-npx uselab@latest search -q "state" -l 15 -o 0
-```
-
-**Show all results (ignore pagination):**
-
-```bash
-npx uselab@latest search --skip-limit
-```
-
-```bash
-npx uselab@latest search network --skip-limit
-```
-
-```bash
 npx uselab@latest search -q "state management" --skip-limit
 ```
 
-**Combined options:**
-
 ```bash
-npx uselab@latest search --query network --limit 20 --offset 10
-```
-
-```bash
-npx uselab@latest search -q counter --skip-limit
+npx uselab@latest search network --limit 5 --offset 5
 ```
 
 #### Differences from `list`
 
-- Both match hooks by substring on name, title, and description; if nothing matches, both can show a short list of **similar** hook names (ranked for typos)
-- `list` supports `--format json`; `search` is interactive table output only
-- `search` accepts an optional positional query (`search network`) as well as `-q` / `--query`
+Only `search` accepts a positional query. Both commands match substrings in names, titles and descriptions, ignoring case. If nothing matches, they can suggest up to 10 similar hook names.
+
+Both commands support `--format json` and return `[]` for an empty page.
+
+```bash
+npx uselab@latest search network --format json
+```
+
+Both commands require integers for pagination. The minimum `--limit` is 1 and the minimum `--offset` is 0. Use `--skip-limit` to ignore both.
 
 ---
 
 ### `build` - Build registry hook JSON
 
-For registry authors: read a **registry JSON** file (with an `items` array), load each hook’s source files from disk, embed file contents, and emit one JSON file per hook under an output directory. TypeScript sources are transpiled to JavaScript when building `ts`/`js` **variants** (using the TypeScript compiler API).
+For registry authors, `build` reads a local registry JSON file with `name`, `homepage` and `items` fields. It embeds the source files in one JSON file per hook. It uses Babel to generate JavaScript variants from TypeScript.
 
 #### Syntax
 
@@ -610,9 +554,10 @@ npx uselab@latest build -r registry.json -o dist --cwd /path/to/project
 
 #### Behavior
 
-- Skips items that have no `files` array (with a warning)
-- Writes each built hook as `{name}.json` with embedded `files` (including `variants` with `content` when applicable)
-- Sets `$schema` to `https://usekit.vercel.app/schema/registry-item.json` on each output file
+- Use kebab-case item names and keep source files inside the working directory.
+- `build` rejects duplicate names and symlinks. Keep the registry and output paths inside the project. Generated JavaScript rewrites relative imports and exports such as `./utils.ts` to `./utils.js`.
+- The CLI warns and skips items with missing or empty `files` arrays.
+- Each `{name}.json` file includes the source in `content` for each file or variant. The CLI sets `$schema` to `https://usekit.vercel.app/schema/registry-item.json`.
 
 ---
 
@@ -694,7 +639,7 @@ npx uselab@latest add useToggle
 
 ### 2. URL Hooks
 
-Install hooks from a remote URL:
+Review the source and dependencies before installing from a remote URL or local file. Registry responses and hook JSON files are limited to 4 MiB each, and each installed source file is limited to 1 MiB.
 
 ```bash
 npx uselab@latest add https://example.com/hooks/use-custom.json
@@ -708,7 +653,7 @@ npx uselab@latest add https://cdn.example.com/hooks/use-utils.json
 
 - URL must point to a valid JSON file
 - JSON must match the registry hook format
-- File must be accessible via HTTP/HTTPS
+- Use a direct HTTPS address. The CLI rejects HTTP, embedded credentials and redirects.
 
 ### 3. Local File Hooks
 
@@ -734,6 +679,35 @@ npx uselab@latest add /absolute/path/to/hook.json
 
 ---
 
+## Registry caching and offline use
+
+Each online command that uses the registry checks the [useKit manifest](/registry/v1/manifest.json) once. The index, hooks and registry dependencies come from the same release. New hooks become available on the next online command without a CLI upgrade.
+
+The CLI verifies SHA-256 checksums for downloads and cached files. If a download fails or its checksum differs, the CLI retries against the GitHub commit in the manifest. If the manifest is unreachable, the CLI uses the last cached manifest. With an empty cache, it resolves useKit's `main` branch once and reads the checksums and files from that commit.
+
+| Setting             | Effect                                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `XDG_CACHE_HOME`    | With an absolute path, the cache lives under `$XDG_CACHE_HOME/uselab/v1`. The default is `~/.cache/uselab/v1`. |
+| `USELAB_NO_CACHE=1` | Skip reading and writing the disk cache.                                                                       |
+| `USELAB_OFFLINE=1`  | Use only cached registry data and local JSON files. Block direct URLs and package installs.                    |
+
+### Prepare for offline use
+
+Install the CLI globally while online so you can run `uselab` without downloading it through `npx`. Then cache the registry data you need. `list` caches the index for browsing. `view` caches the named hook. Run `view` for each registry dependency as well.
+
+```bash
+uselab list --skip-limit
+uselab view use-battery
+```
+
+You can then install the cached hook offline.
+
+```bash
+USELAB_OFFLINE=1 uselab add use-battery
+```
+
+Offline installs fail if a required registry file is missing or the hook declares package dependencies. The CLI never caches local JSON files or direct URLs.
+
 ## Available Hooks
 
 Visit [hooks](/docs/hooks) to browse all available hooks.
@@ -743,7 +717,7 @@ You can also use the CLI to explore:
 List all hooks
 
 ```bash
-npx uselab@latest list
+npx uselab@latest list --skip-limit
 ```
 
 Search for hooks
