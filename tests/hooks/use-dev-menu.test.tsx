@@ -9,6 +9,13 @@ describe("useDevMenu", () => {
       useDevMenu({ shortcut: ["Control", "Shift", "D"] })
     )
 
+    const missingKey = new Event("keydown", { cancelable: true })
+    act(() => {
+      document.dispatchEvent(missingKey)
+    })
+    expect(missingKey.defaultPrevented).toBe(false)
+    expect(result.current.isOpen).toBe(false)
+
     const event = new KeyboardEvent("keydown", {
       key: "d",
       ctrlKey: true,

@@ -30,18 +30,23 @@ export function useBreakpoint(
   const [currentBreakpoint, setCurrentBreakpoint] =
     React.useState<BreakpointKey | null>(null)
 
+  const {
+    sm,
+    md,
+    lg,
+    xl,
+    "2xl": xxl,
+  } = { ...defaultBreakpoints, ...breakpoints }
   React.useEffect(() => {
-    const mergedBreakpoints = { ...defaultBreakpoints, ...breakpoints }
-
     const updateBreakpoint = () => {
       const width = window.innerWidth
       let bp: BreakpointKey | null = null
 
-      if (width >= mergedBreakpoints["2xl"]) bp = "2xl"
-      else if (width >= mergedBreakpoints.xl) bp = "xl"
-      else if (width >= mergedBreakpoints.lg) bp = "lg"
-      else if (width >= mergedBreakpoints.md) bp = "md"
-      else if (width >= mergedBreakpoints.sm) bp = "sm"
+      if (width >= xxl) bp = "2xl"
+      else if (width >= xl) bp = "xl"
+      else if (width >= lg) bp = "lg"
+      else if (width >= md) bp = "md"
+      else if (width >= sm) bp = "sm"
 
       setCurrentBreakpoint(bp)
     }
@@ -50,7 +55,7 @@ export function useBreakpoint(
     window.addEventListener("resize", updateBreakpoint)
 
     return () => window.removeEventListener("resize", updateBreakpoint)
-  }, [breakpoints])
+  }, [sm, md, lg, xl, xxl])
 
   const isAbove = (breakpoint: BreakpointKey): boolean => {
     if (!currentBreakpoint) return false

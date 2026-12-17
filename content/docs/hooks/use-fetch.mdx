@@ -73,6 +73,8 @@ export function Component() {
 }
 ```
 
+Each request uses the abort signal supplied when it starts. Replacing only the signal leaves the current request running. Keep binary bodies such as blobs and streams stable across renders because a new reference starts a new request.
+
 ## API Reference
 
 ### Parameters
@@ -84,10 +86,10 @@ export function Component() {
 
 ### Options
 
-| Name             | Type                         | Description                                                                          | Default Value | Optional |
-| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------ | ------------- | -------- |
-| `cache`          | `boolean`                    | Whether to cache successful responses per URL for the lifetime of the hook instance. | —             | Yes      |
-| `...RequestInit` | `Omit<RequestInit, "cache">` | Any standard fetch option such as `method`, `headers` or `body`.                     | —             | Yes      |
+| Name             | Type                         | Description                                                                         | Default Value | Optional |
+| ---------------- | ---------------------------- | ----------------------------------------------------------------------------------- | ------------- | -------- |
+| `cache`          | `boolean`                    | Cache successful GET responses by URL and request options for the life of the hook. | —             | Yes      |
+| `...RequestInit` | `Omit<RequestInit, "cache">` | Any standard fetch option such as `method`, `headers` or `body`.                    | —             | Yes      |
 
 ### Return Values
 

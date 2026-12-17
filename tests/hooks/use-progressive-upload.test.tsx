@@ -126,4 +126,50 @@ describe("useProgressiveUpload", () => {
     expect(result.current.progress).toBe(100)
     expect(localStorage.getItem("upload-resume-test")).toBeNull()
   })
+
+  it("resumes in memory without touching persisted state and reports completion once", async () => {
+    const file = new File(["abcd"], "demo.txt")
+    const mock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal("fetch", mock)
+    localStorage.setItem("other", "unrelated")
+    const onProgress = vi.fn((value: number) => {
+      if (value === 50) result.current.pause()
+    })
+    const { result } = renderHook(() =>
+      useProgressiveUpload(file, {
+        endpoint: "/upload",
+        chunkSize: 2,
+        persistState: false,
+        storageKey: "other",
+        onProgress,
+      })
+    )
+    await act(async () => result.current.start())
+    expect(result.current.isPaused).toBe(true)
+    expect(result.current.error).toBeNull()
+    await act(async () => result.current.start())
+    expect(
+      mock.mock.calls.map(([, args]) => args.body.get("chunkIndex"))
+    ).toEqual(["0", "1"])
+    expect(onProgress.mock.calls).toEqual([[50], [100]])
+    expect(localStorage.getItem("other")).toBe("unrelated")
+  })
+  it("aborts the retry delay on pause without reporting an upload error", async () => {
+    vi.useFakeTimers()
+    const file = new File(["a"], "demo.txt")
+    const mock = vi.fn().mockRejectedValue(new Error("offline"))
+    vi.stubGlobal("fetch", mock)
+    const { result } = renderHook(() =>
+      useProgressiveUpload(file, { endpoint: "/upload" })
+    )
+    await act(async () => {
+      const pending = result.current.start()
+      await vi.advanceTimersByTimeAsync(10)
+      result.current.pause()
+      await pending
+    })
+    expect(mock).toHaveBeenCalledTimes(1)
+    expect(result.current.error).toBeNull()
+    expect(result.current.isUploading).toBe(false)
+  })
 })

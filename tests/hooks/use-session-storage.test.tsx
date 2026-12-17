@@ -47,4 +47,44 @@ describe("useSessionStorage", () => {
     expect(result.current[0]).toBe("abc")
     expect(window.sessionStorage.getItem("draft")).toBe(JSON.stringify("abc"))
   })
+
+  it("reads a new key without copying the previous value or echoing external removals", () => {
+    const storage = window.sessionStorage
+    storage.setItem("second", "42")
+    const { result, rerender } = renderHook(
+      (key: string) => useSessionStorage(key, 0),
+      { initialProps: "first" }
+    )
+    act(() => result.current[1](5))
+    rerender("second")
+    expect(result.current[0]).toBe(42)
+    expect(storage.getItem("second")).toBe("42")
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: "second",
+          newValue: "99",
+          storageArea: window.localStorage,
+        })
+      )
+    })
+    expect(result.current[0]).toBe(42)
+    act(() => {
+      storage.clear()
+      window.dispatchEvent(
+        new StorageEvent("storage", { key: null, storageArea: storage })
+      )
+    })
+    expect(result.current[0]).toBe(0)
+    expect(storage.getItem("second")).toBeNull()
+  })
+
+  it("persists the draft even when its editor closes in the same action", () => {
+    const { result, unmount } = renderHook(() => useSessionStorage("draft", ""))
+    act(() => {
+      result.current[1]("saved")
+      unmount()
+    })
+    expect(sessionStorage.getItem("draft")).toBe(JSON.stringify("saved"))
+  })
 })

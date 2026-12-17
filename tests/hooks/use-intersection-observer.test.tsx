@@ -52,8 +52,19 @@ describe("useIntersectionObserver", () => {
 
     expect(result.current).toBe(entry)
 
+    const before = disconnect.mock.calls.length
     unmount()
 
-    expect(disconnect).toHaveBeenCalledTimes(1)
+    expect(disconnect).toHaveBeenCalledTimes(before + 1)
+  })
+
+  it("keeps the observer for equal inline threshold lists", () => {
+    const ref = { current: document.createElement("div") }
+    const { rerender } = renderHook(() =>
+      useIntersectionObserver(ref, { threshold: [0, 0.5, 1] })
+    )
+    const count = observe.mock.calls.length
+    rerender()
+    expect(observe).toHaveBeenCalledTimes(count)
   })
 })

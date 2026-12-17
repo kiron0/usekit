@@ -24,4 +24,18 @@ describe("useUpdateEffect", () => {
     rerender({ value: 3 })
     expect(callback).toHaveBeenCalledTimes(2)
   })
+
+  it("skips Strict Mode effect replay and cleans up on change and unmount", () => {
+    const cleanup = vi.fn()
+    const effect = vi.fn(() => cleanup)
+    const { rerender, unmount } = renderHook(
+      (n: number) => useUpdateEffect(effect, [n]),
+      { initialProps: 0, reactStrictMode: true }
+    )
+    expect(effect).not.toHaveBeenCalled()
+    rerender(1)
+    rerender(2)
+    unmount()
+    expect(cleanup).toHaveBeenCalledTimes(2)
+  })
 })

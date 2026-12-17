@@ -11,7 +11,8 @@ export function useIntervalWhen(
   { ms, when, startImmediately = false }: Options
 ): () => void {
   const savedCb = React.useRef(cb)
-  const intervalId = React.useRef<NodeJS.Timeout | null>(null)
+  const intervalId = React.useRef<ReturnType<typeof setInterval> | null>(null)
+  const started = React.useRef(false)
 
   React.useEffect(() => {
     savedCb.current = cb
@@ -19,14 +20,16 @@ export function useIntervalWhen(
 
   React.useEffect(() => {
     if (when) {
-      if (startImmediately) {
+      if (startImmediately && !started.current) {
         savedCb.current()
       }
 
+      started.current = startImmediately
       intervalId.current = setInterval(() => {
         savedCb.current()
       }, ms)
     } else {
+      started.current = false
       if (intervalId.current) {
         clearInterval(intervalId.current)
         intervalId.current = null

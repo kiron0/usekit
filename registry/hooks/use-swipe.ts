@@ -63,17 +63,22 @@ export const useSwipe = ({ onSwipe, threshold = 50 }: Options) => {
     [onMove]
   )
 
-  const onMouseUp = React.useCallback(
-    function onMouseUp() {
-      onEnd()
-      window.removeEventListener("mousemove", onMouseMove)
-      window.removeEventListener("mouseup", onMouseUp)
-    },
-    [onEnd, onMouseMove]
-  )
+  const cleanup = React.useRef<(() => void) | undefined>(undefined)
+  const onMouseUp = React.useCallback(() => {
+    cleanup.current?.()
+    onEnd()
+  }, [onEnd])
+
+  React.useEffect(() => () => cleanup.current?.(), [])
 
   const onMouseDown = React.useCallback(
     (e: React.MouseEvent) => {
+      cleanup.current?.()
+      cleanup.current = () => {
+        window.removeEventListener("mousemove", onMouseMove)
+        window.removeEventListener("mouseup", onMouseUp)
+        cleanup.current = undefined
+      }
       onStart(e.clientX, e.clientY)
       window.addEventListener("mousemove", onMouseMove)
       window.addEventListener("mouseup", onMouseUp)

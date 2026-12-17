@@ -29,4 +29,20 @@ describe("useThrottle", () => {
 
     expect(result.current).toBe("b")
   })
+
+  it("preserves function values without invoking them", () => {
+    const first = vi.fn(),
+      second = vi.fn()
+    const { result, rerender } = renderHook(
+      (fn: () => void) => useThrottle(fn, 50),
+      { initialProps: first }
+    )
+    rerender(second)
+    act(() => {
+      vi.advanceTimersByTime(50)
+    })
+    expect(result.current).toBe(second)
+    expect(first).not.toHaveBeenCalled()
+    expect(second).not.toHaveBeenCalled()
+  })
 })

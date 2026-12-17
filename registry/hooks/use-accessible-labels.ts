@@ -69,9 +69,14 @@ export function useAccessibleLabels(
 
   const missingLabel = !labelText && !labelledBy
 
+  const warned = React.useRef<string | null>(null)
   React.useEffect(() => {
-    if (!isDev || !warn) return
-    if (missingLabel) {
+    if (!isDev || !warn || !missingLabel) {
+      warned.current = null
+      return
+    }
+    if (warned.current !== generatedId) {
+      warned.current = generatedId
       console.warn(
         `[useAccessibleLabels] Missing label or labelledBy for control "${generatedId}". Provide a label, labelledBy, or fallback text to ensure accessibility.`
       )

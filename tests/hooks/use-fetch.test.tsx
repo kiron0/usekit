@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react"
+import { act, renderHook, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { useFetch } from "../../registry/hooks/use-fetch"
@@ -85,5 +85,51 @@ describe("useFetch", () => {
 
     expect(result.current.data).toBeUndefined()
     expect(result.current.error?.message).toBe("HTTP error! Status: 500")
+  })
+
+  it("isolates cached results by headers and clears previous data while loading", async () => {
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => ({
+      ok: true,
+      json: async () => new Headers(init.headers).get("x-user"),
+    }))
+    vi.stubGlobal("fetch", fetchMock)
+    const { result, rerender } = renderHook(
+      (user: string) =>
+        useFetch("/profile", { cache: true, headers: { "x-user": user } }),
+      { initialProps: "a" }
+    )
+    await waitFor(() => expect(result.current.data).toBe("a"))
+    rerender("b")
+    expect(result.current.loading).toBe(true)
+    expect(result.current.data).toBeUndefined()
+    await waitFor(() => expect(result.current.data).toBe("b"))
+    rerender("a")
+    await waitFor(() => expect(result.current.data).toBe("a"))
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it("honors caller cancellation even if the transport is still pending", async () => {
+    const controller = new AbortController()
+    const mock = vi.fn(() => new Promise(() => {}))
+    vi.stubGlobal("fetch", mock)
+    const { result } = renderHook(() =>
+      useFetch("/slow", { signal: controller.signal })
+    )
+    await waitFor(() => expect(mock).toHaveBeenCalled())
+    act(() => controller.abort())
+    expect(result.current.loading).toBe(false)
+    expect(result.current.error?.name).toBe("AbortError")
+  })
+
+  it("does not repeat a request when an inline cancellation signal is recreated", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 204 })
+    vi.stubGlobal("fetch", fetchMock)
+    const { result, rerender } = renderHook(() =>
+      useFetch("/empty", { signal: new AbortController().signal })
+    )
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    rerender()
+    expect(result.current.error).toBeUndefined()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

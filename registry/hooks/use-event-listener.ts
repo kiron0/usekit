@@ -67,7 +67,7 @@ function useEventListener<
   const signal = typeof options === "boolean" ? undefined : options?.signal
 
   React.useEffect(() => {
-    const targetElement: T | Window = element?.current ?? window
+    const targetElement = element ? element.current : window
 
     if (!targetElement?.addEventListener) {
       return

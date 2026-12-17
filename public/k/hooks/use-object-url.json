@@ -1,0 +1,22 @@
+{
+  "$schema": "https://usekit.vercel.app/schema/registry-item.json",
+  "name": "use-object-url",
+  "type": "registry:hook",
+  "title": "Use Object URL",
+  "description": "Preview a local file and automatically release its object URL when the file changes or the component unmounts.",
+  "files": [
+    {
+      "type": "registry:hook",
+      "variants": {
+        "ts": {
+          "path": "registry/hooks/use-object-url.ts",
+          "content": "import * as React from \"react\"\n\nfunction createPreview(blob: Blob | null | undefined) {\n  let url: string | null = null\n  return {\n    getSnapshot: () => url,\n    subscribe: (notify: () => void) => {\n      if (!blob || typeof URL.createObjectURL !== \"function\") return () => {}\n      const created = URL.createObjectURL(blob)\n      url = created\n      notify()\n      return () => {\n        URL.revokeObjectURL(created)\n        url = null\n      }\n    },\n  }\n}\n\nexport function useObjectURL(blob: Blob | null | undefined): string | null {\n  const preview = React.useMemo(() => createPreview(blob), [blob])\n  return React.useSyncExternalStore(\n    preview.subscribe,\n    preview.getSnapshot,\n    () => null\n  )\n}\n"
+        },
+        "js": {
+          "path": "registry/hooks/use-object-url.js",
+          "content": "import * as React from \"react\"\nfunction createPreview(blob) {\n  let url = null\n  return {\n    getSnapshot: () => url,\n    subscribe: (notify) => {\n      if (!blob || typeof URL.createObjectURL !== \"function\") return () => {}\n      const created = URL.createObjectURL(blob)\n      url = created\n      notify()\n      return () => {\n        URL.revokeObjectURL(created)\n        url = null\n      }\n    },\n  }\n}\nexport function useObjectURL(blob) {\n  const preview = React.useMemo(() => createPreview(blob), [blob])\n  return React.useSyncExternalStore(\n    preview.subscribe,\n    preview.getSnapshot,\n    () => null\n  )\n}\n"
+        }
+      }
+    }
+  ]
+}

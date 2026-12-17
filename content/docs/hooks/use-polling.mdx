@@ -1,0 +1,84 @@
+---
+title: usePolling
+description: Refresh async data on a schedule without overlapping requests, and cancel pending work when the resource changes.
+---
+
+<ComponentPreview name="use-polling-demo" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-polling
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps>
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource name="use-polling" />
+      <Step>Update the import paths to match your project.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useState } from "react"
+
+import { usePolling } from "@/hooks/use-polling"
+
+export function JobStatus({ id }: { id: string }) {
+  const [paused, setPaused] = useState(false)
+  const { data, error } = usePolling(
+    async (signal) => {
+      const res = await fetch(`/api/jobs/${encodeURIComponent(id)}`, { signal })
+      if (!res.ok) throw new Error("Could not load the job")
+      return (await res.json()) as { status: string }
+    },
+    paused ? null : 5000,
+    id
+  )
+
+  return (
+    <>
+      <p>{data?.status ?? "Waiting for status"}</p>
+      {error && <p role="alert">{error.message}</p>}
+      <button onClick={() => setPaused((p) => !p)}>
+        {paused ? "Resume" : "Pause"}
+      </button>
+    </>
+  )
+}
+```
+
+The first attempt starts immediately. The next waits for the current promise to settle, even on failure. An inline callback can change without resetting the timer. Pausing, changing the interval or switching keys aborts the previous schedule and ignores late results.
+
+## API Reference
+
+### Parameters
+
+| Name       | Type                                  | Description                                                                                     | Default Value | Optional |
+| ---------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------- | -------- |
+| `poll`     | `(signal: AbortSignal) => Promise<T>` | Async task. Forward the signal to cancel in-flight work.                                        | —             | No       |
+| `interval` | `number \| null`                      | Milliseconds to wait after each attempt. A null, nonpositive or nonfinite value pauses polling. | —             | No       |
+| `key`      | `string`                              | Optional resource identifier. Changing it clears old data and restarts the schedule.            | —             | Yes      |
+
+### Return Values
+
+| Name         | Type             | Description                                 |
+| ------------ | ---------------- | ------------------------------------------- |
+| `data`       | `T \| undefined` | Last successful result for the current key. |
+| `error`      | `Error \| null`  | Most recent failure, cleared on success.    |
+| `isFetching` | `boolean`        | Whether an attempt is in progress.          |

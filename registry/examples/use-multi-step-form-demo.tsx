@@ -185,7 +185,9 @@ export default function UseMultiStepFormDemo() {
 
         {currentStep === 3 && (
           <>
-            <h2 className="text-base font-semibold">Notification Preferences</h2>
+            <h2 className="text-base font-semibold">
+              Notification Preferences
+            </h2>
             <div className="flex items-center gap-2">
               <Checkbox
                 id="notifications"

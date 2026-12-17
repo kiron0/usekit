@@ -1,0 +1,22 @@
+{
+  "$schema": "https://usekit.vercel.app/schema/registry-item.json",
+  "name": "use-scroll-into-view",
+  "type": "registry:hook",
+  "title": "Use Scroll Into View",
+  "description": "Scroll a target element into view on demand or when it mounts.",
+  "files": [
+    {
+      "type": "registry:hook",
+      "variants": {
+        "ts": {
+          "path": "registry/hooks/use-scroll-into-view.ts",
+          "content": "import * as React from \"react\"\n\ninterface Options extends ScrollIntoViewOptions {\n  behavior?: ScrollBehavior\n  block?: ScrollLogicalPosition\n  inline?: ScrollLogicalPosition\n  autoScrollOnMount?: boolean\n}\n\nexport function useScrollIntoView<T extends HTMLElement>(options?: Options) {\n  const ref = React.useRef<T>(null)\n  const latest = React.useRef(options)\n  React.useLayoutEffect(() => {\n    latest.current = options\n  }, [options])\n  const pending = React.useRef(\n    new Map<ReturnType<typeof setTimeout>, () => void>()\n  )\n  React.useEffect(() => {\n    const timers = pending.current\n    return () => {\n      for (const [timer, resolve] of timers) {\n        clearTimeout(timer)\n        resolve()\n      }\n      timers.clear()\n    }\n  }, [])\n\n  const scroll = React.useCallback((customOptions?: Partial<Options>) => {\n    ref.current?.scrollIntoView({\n      behavior: \"smooth\",\n      block: \"start\",\n      ...latest.current,\n      ...customOptions,\n    })\n  }, [])\n\n  const scrollAsync = React.useCallback(\n    async (customOptions?: Partial<Options>) => {\n      return new Promise<void>((resolve) => {\n        if (!ref.current) return resolve()\n\n        scroll(customOptions)\n        const timer = setTimeout(() => {\n          pending.current.delete(timer)\n          resolve()\n        }, 500)\n        pending.current.set(timer, resolve)\n      })\n    },\n    [scroll]\n  )\n\n  React.useEffect(() => {\n    if (options?.autoScrollOnMount) {\n      scroll()\n    }\n  }, [scroll, options?.autoScrollOnMount])\n\n  return {\n    ref,\n    scroll,\n    scrollAsync,\n  }\n}\n"
+        },
+        "js": {
+          "path": "registry/hooks/use-scroll-into-view.js",
+          "content": "import * as React from \"react\"\nexport function useScrollIntoView(options) {\n  const ref = React.useRef(null)\n  const latest = React.useRef(options)\n  React.useLayoutEffect(() => {\n    latest.current = options\n  }, [options])\n  const pending = React.useRef(new Map())\n  React.useEffect(() => {\n    const timers = pending.current\n    return () => {\n      for (const [timer, resolve] of timers) {\n        clearTimeout(timer)\n        resolve()\n      }\n      timers.clear()\n    }\n  }, [])\n  const scroll = React.useCallback((customOptions) => {\n    ref.current?.scrollIntoView({\n      behavior: \"smooth\",\n      block: \"start\",\n      ...latest.current,\n      ...customOptions,\n    })\n  }, [])\n  const scrollAsync = React.useCallback(\n    async (customOptions) => {\n      return new Promise((resolve) => {\n        if (!ref.current) return resolve()\n        scroll(customOptions)\n        const timer = setTimeout(() => {\n          pending.current.delete(timer)\n          resolve()\n        }, 500)\n        pending.current.set(timer, resolve)\n      })\n    },\n    [scroll]\n  )\n  React.useEffect(() => {\n    if (options?.autoScrollOnMount) {\n      scroll()\n    }\n  }, [scroll, options?.autoScrollOnMount])\n  return {\n    ref,\n    scroll,\n    scrollAsync,\n  }\n}\n"
+        }
+      }
+    }
+  ]
+}

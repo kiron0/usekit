@@ -1622,7 +1622,7 @@ export const hooks: Registry["items"] = [
     name: "use-progressive-upload",
     title: "Use Progressive Upload",
     description:
-      "Chunked upload that adapts chunk size on poor networks and resumes on reconnect for large file uploads on flaky mobile networks.",
+      "Upload large files in chunks with retries, pause controls and resumable progress.",
     type: "registry:hook",
     files: [
       {
@@ -2067,6 +2067,54 @@ export const hooks: Registry["items"] = [
         path: "registry/hooks/use-permission.ts",
         type: "registry:hook",
       },
+    ],
+  },
+  {
+    name: "use-debounced-value",
+    title: "Use Debounced Value",
+    description:
+      "Wait for typing to pause before filtering a list or sending a search request.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-debounced-value.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-object-url",
+    title: "Use Object URL",
+    description:
+      "Preview a local file and automatically release its object URL when the file changes or the component unmounts.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-object-url.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-before-unload",
+    title: "Use Before Unload",
+    description:
+      "Ask the browser to warn users before they close or reload a tab with unsaved edits.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-before-unload.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-polling",
+    title: "Use Polling",
+    description:
+      "Refresh async data on a schedule without overlapping requests, and cancel pending work when the resource changes.",
+    type: "registry:hook",
+    files: [{ path: "registry/hooks/use-polling.ts", type: "registry:hook" }],
+  },
+  {
+    name: "use-scroll-into-view",
+    title: "Use Scroll Into View",
+    description:
+      "Scroll a target element into view on demand or when it mounts.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-scroll-into-view.ts", type: "registry:hook" },
     ],
   },
 ]

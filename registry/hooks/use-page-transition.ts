@@ -159,38 +159,31 @@ export function usePageTransition(
       endTransition()
     }
 
-    const handlePopState = () => {
+    let frame: number | undefined
+    const handleHistory = () => {
       startTransition()
-      window.requestAnimationFrame(endTransition)
-    }
-
-    const handlePushState = () => {
-      startTransition()
-      window.requestAnimationFrame(endTransition)
-    }
-
-    const handleReplaceState = () => {
-      startTransition()
-      window.requestAnimationFrame(endTransition)
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(endTransition)
     }
 
     document.addEventListener("visibilitychange", handleVisibility)
     window.addEventListener("beforeunload", handleBeforeUnload)
     window.addEventListener("pagehide", handlePageHide)
     window.addEventListener("pageshow", handlePageShow)
-    window.addEventListener("popstate", handlePopState)
-    window.addEventListener("pushstate", handlePushState)
-    window.addEventListener("replacestate", handleReplaceState)
+    window.addEventListener("popstate", handleHistory)
+    window.addEventListener("pushstate", handleHistory)
+    window.addEventListener("replacestate", handleHistory)
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibility)
       window.removeEventListener("beforeunload", handleBeforeUnload)
       window.removeEventListener("pagehide", handlePageHide)
       window.removeEventListener("pageshow", handlePageShow)
-      window.removeEventListener("popstate", handlePopState)
-      window.removeEventListener("pushstate", handlePushState)
-      window.removeEventListener("replacestate", handleReplaceState)
+      window.removeEventListener("popstate", handleHistory)
+      window.removeEventListener("pushstate", handleHistory)
+      window.removeEventListener("replacestate", handleHistory)
 
+      if (frame !== undefined) window.cancelAnimationFrame(frame)
       clearTimer()
     }
   }, [clearTimer, endTransition, startTransition])

@@ -36,4 +36,15 @@ describe("useVibration", () => {
 
     expect(navigator.vibrate).toHaveBeenCalledWith(0)
   })
+
+  it("does not stop a new pattern when the previous timer expires", () => {
+    const { result } = renderHook(() => useVibration())
+    act(() => {
+      result.current.vibrate(100)
+      vi.advanceTimersByTime(50)
+      result.current.vibrate(200)
+      vi.advanceTimersByTime(50)
+    })
+    expect(result.current.isVibrating).toBe(true)
+  })
 })

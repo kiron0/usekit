@@ -18,10 +18,16 @@ export function useMemoryGame(values: string[]) {
   const [matches, setMatches] = React.useState(0)
   const [isStarted, setIsStarted] = React.useState(false)
 
+  const pending = React.useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  )
+  React.useEffect(() => () => clearTimeout(pending.current), [])
+
   const shuffle: ShuffleFunction = (arr) =>
     [...arr].sort(() => Math.random() - 0.5)
 
   const initializeGame = React.useCallback(() => {
+    clearTimeout(pending.current)
     const doubled = values.flatMap((value) => [
       { id: Math.random(), value, isFlipped: false, isMatched: false },
       { id: Math.random(), value, isFlipped: false, isMatched: false },
@@ -49,12 +55,14 @@ export function useMemoryGame(values: string[]) {
 
     if (newFlipped.length === 2) {
       setIsLocked(true)
-      setTimeout(() => {
+      pending.current = setTimeout(() => {
         const [first, second] = newFlipped
         if (first.value === second.value) {
           setCards((prev) =>
             prev.map((card) =>
-              card.value === first.value ? { ...card, isMatched: true } : card
+              card.id === first.id || card.id === second.id
+                ? { ...card, isMatched: true }
+                : card
             )
           )
           setMatches((prev) => prev + 1)
@@ -76,6 +84,7 @@ export function useMemoryGame(values: string[]) {
   const startGame = () => initializeGame()
 
   const resetGame = () => {
+    clearTimeout(pending.current)
     setCards([])
     setFlippedCards([])
     setIsLocked(false)

@@ -1,0 +1,79 @@
+---
+title: useDebouncedValue
+description: Wait for typing to pause before filtering a list or sending a search request.
+---
+
+<ComponentPreview name="use-debounced-value-demo" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-debounced-value
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps>
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource name="use-debounced-value" />
+      <Step>Update the import paths to match your project.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useMemo, useState } from "react"
+
+import { useDebouncedValue } from "@/hooks/use-debounced-value"
+
+export function ProductSearch({ names }: { names: string[] }) {
+  const [text, setText] = useState("")
+  const query = useDebouncedValue(text, 300)
+  const matches = useMemo(
+    () =>
+      names.filter((name) => name.toLowerCase().includes(query.toLowerCase())),
+    [names, query]
+  )
+
+  return (
+    <>
+      <input
+        aria-label="Search"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <p>{matches.length} results</p>
+    </>
+  )
+}
+```
+
+Keep the input bound to the immediate state so typing stays responsive. Each change restarts the timer. For objects and arrays, keep the reference stable until their contents change.
+
+## API Reference
+
+### Parameters
+
+| Name    | Type     | Description                                         | Default Value | Optional |
+| ------- | -------- | --------------------------------------------------- | ------------- | -------- |
+| `value` | `T`      | Value to watch. React compares it with `Object.is`. | —             | No       |
+| `delay` | `number` | Quiet period in milliseconds. Defaults to 300.      | `300`         | Yes      |
+
+### Return Values
+
+| Name      | Type | Description                                                      |
+| --------- | ---- | ---------------------------------------------------------------- |
+| `settled` | `T`  | The initial input, followed by the latest value after the delay. |

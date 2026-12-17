@@ -8,8 +8,10 @@ export function useSafeState<T>(
 
   const isMounted = React.useRef(true)
 
-  const componentName = React.useRef(
-    new Error().stack?.split("\n")[2]?.match(/at (\w+)/)?.[1] ||
+  const [componentName] = React.useState(
+    () =>
+      (logUnmountedUpdates &&
+        new Error().stack?.split("\n")[2]?.match(/at (\w+)/)?.[1]) ||
       "UnknownComponent"
   )
 
@@ -28,12 +30,12 @@ export function useSafeState<T>(
         unsafeSetState(value)
       } else if (logUnmountedUpdates) {
         console.warn(
-          `Attempted to update state on unmounted component ${componentName.current}. ` +
+          `Attempted to update state on unmounted component ${componentName}. ` +
             `This is a no-op, but indicates a memory leak in your application.`
         )
       }
     },
-    [logUnmountedUpdates]
+    [logUnmountedUpdates, componentName]
   )
 
   return [state, safeSetState]

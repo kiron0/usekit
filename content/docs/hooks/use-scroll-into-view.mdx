@@ -1,0 +1,74 @@
+---
+title: useScrollIntoView
+description: Scroll a target element into view on demand or when it mounts.
+---
+
+<ComponentPreview name="use-scroll-into-view-demo" />
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-scroll-into-view
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps>
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource name="use-scroll-into-view" />
+      <Step>Update the import paths to match your project.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useScrollIntoView } from "@/hooks/use-scroll-into-view"
+
+export function OrderSummary() {
+  const { ref, scroll } = useScrollIntoView<HTMLHeadingElement>({
+    block: "center",
+  })
+
+  return (
+    <>
+      <button onClick={() => scroll()}>Jump to total</button>
+      <div style={{ minHeight: "100vh" }}>Order details</div>
+      <h2 ref={ref}>Order total</h2>
+    </>
+  )
+}
+```
+
+The delay in `scrollAsync` is an estimate. Use the native `scrollend` event when you need to know the exact moment scrolling finishes.
+
+## API Reference
+
+### Parameters
+
+| Name                        | Type                    | Description                                            | Default Value | Optional |
+| --------------------------- | ----------------------- | ------------------------------------------------------ | ------------- | -------- |
+| `options.behavior`          | `ScrollBehavior`        | Animation preference. Defaults to `"smooth"`.          | `"smooth"`    | Yes      |
+| `options.block`             | `ScrollLogicalPosition` | Vertical alignment. Defaults to `"start"`.             | `"start"`     | Yes      |
+| `options.inline`            | `ScrollLogicalPosition` | Horizontal alignment. Defaults to the browser setting. | `"nearest"`   | Yes      |
+| `options.autoScrollOnMount` | `boolean`               | Scroll when the target mounts. Defaults to `false`.    | `false`       | Yes      |
+
+### Return Values
+
+| Name          | Type                                                 | Description                                                                                |
+| ------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `ref`         | `React.RefObject<T \| null>`                         | Attach to the destination element.                                                         |
+| `scroll`      | `(options?: ScrollIntoViewOptions) => void`          | Scroll with optional overrides.                                                            |
+| `scrollAsync` | `(options?: ScrollIntoViewOptions) => Promise<void>` | Scroll and wait 500 ms. Resolves early if the target is missing or the component unmounts. |

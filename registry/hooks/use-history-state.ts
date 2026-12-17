@@ -9,7 +9,9 @@ export function useHistoryState<T extends object = object>(
     future: [] as T[],
   })
 
-  const [history, setHistory] = React.useState(initialObject(initialPresent))
+  const [history, setHistory] = React.useState(() =>
+    initialObject(initialPresent)
+  )
 
   const set = React.useCallback((newPresent: T) => {
     setHistory((current) => ({

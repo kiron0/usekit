@@ -33,6 +33,10 @@ afterEach(() => {
 
 it("opens search from the keyboard and selects the requested hook after an empty search", () => {
   render(<CommandMenu />)
+  expect(fireEvent(document, new Event("keydown", { cancelable: true }))).toBe(
+    true
+  )
+  expect(screen.queryByRole("dialog")).toBeNull()
   fireEvent.keyDown(document, { key: "k", ctrlKey: true })
   const input = screen.getByRole("combobox", { name: "Search documentation" })
   expect(document.activeElement).toBe(input)

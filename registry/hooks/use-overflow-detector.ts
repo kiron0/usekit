@@ -24,7 +24,11 @@ export function useOverflowDetector(): UseOverflowDetectorReturn {
     const vertical = element.scrollHeight > element.clientHeight
     const any = horizontal || vertical
 
-    setHasOverflow({ horizontal, vertical, any })
+    setHasOverflow((prev) =>
+      prev.horizontal === horizontal && prev.vertical === vertical
+        ? prev
+        : { horizontal, vertical, any }
+    )
   }, [])
 
   const ref = React.useCallback(
@@ -38,6 +42,7 @@ export function useOverflowDetector(): UseOverflowDetectorReturn {
 
       if (node) {
         checkOverflow(node)
+        if (typeof ResizeObserver === "undefined") return
 
         const observer = new ResizeObserver(() => {
           if (elementRef.current) {

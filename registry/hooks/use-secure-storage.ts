@@ -134,7 +134,9 @@ export function useSecureStorage<T>(
         const key = await cache.get(serverKeyEndpoint)
         if (key) return key
         cache.delete(serverKeyEndpoint)
-        console.warn("useSecureStorage: server key unavailable, using local key")
+        console.warn(
+          "useSecureStorage: server key unavailable, using local key"
+        )
       }
 
       if (rotateKeyFn) {
@@ -229,8 +231,7 @@ export function useSecureStorage<T>(
 
   const setValue = React.useCallback(
     async (next: SetStateAction<T>) => {
-      const resolved =
-        next instanceof Function ? next(valueRef.current) : next
+      const resolved = next instanceof Function ? next(valueRef.current) : next
       const { ttl } = optionsRef.current
       const nextExpiresAt = ttl ? Date.now() + ttl : undefined
       const writeId = ++writeIdRef.current

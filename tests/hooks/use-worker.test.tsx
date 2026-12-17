@@ -53,4 +53,30 @@ describe("useWorker", () => {
     expect(result.current.error?.message).toBe("boom")
     expect(result.current.isRunning).toBe(false)
   })
+
+  it("resets pending status on script changes and handles postMessage errors", () => {
+    class WorkerWithError extends MockWorker {
+      static latest: MockWorker
+      constructor(script: string) {
+        super(script)
+        WorkerWithError.latest = this
+      }
+    }
+    vi.stubGlobal("Worker", WorkerWithError)
+    const { result, rerender } = renderHook(
+      (script: string) => useWorker(script),
+      { initialProps: "a.js" }
+    )
+    act(() => result.current.run(1))
+    rerender("b.js")
+    expect(result.current.isRunning).toBe(false)
+    WorkerWithError.latest.postMessage.mockImplementationOnce(() => {
+      throw new Error("Cannot clone")
+    })
+    act(() => result.current.run(2))
+    expect(result.current.isRunning).toBe(false)
+    expect(result.current.error?.message).toBe("Cannot clone")
+    act(() => result.current.run(3))
+    expect(result.current.error).toBeNull()
+  })
 })

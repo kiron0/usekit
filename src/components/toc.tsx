@@ -40,6 +40,7 @@ function useActiveItem(itemIds: string[]) {
   const [activeId, setActiveId] = React.useState<string | null>(null)
 
   React.useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -58,14 +59,7 @@ function useActiveItem(itemIds: string[]) {
       }
     })
 
-    return () => {
-      itemIds?.forEach((id) => {
-        const element = document.getElementById(id)
-        if (element) {
-          observer.unobserve(element)
-        }
-      })
-    }
+    return () => observer.disconnect()
   }, [itemIds])
 
   return activeId

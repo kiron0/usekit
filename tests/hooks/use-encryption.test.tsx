@@ -28,7 +28,10 @@ describe("useEncryption", () => {
 
   it("returns false for a wrong secret or tampered cipher text", async () => {
     const { result } = renderHook(() => useEncryption())
-    const encrypted = (await result.current.encrypt("value", "secret")) as string
+    const encrypted = (await result.current.encrypt(
+      "value",
+      "secret"
+    )) as string
     const tampered =
       encrypted.slice(0, -2) + (encrypted.at(-2) === "A" ? "B" : "A") + "="
 

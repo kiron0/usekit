@@ -11,7 +11,7 @@ export function useTimeOfDay(): TimeOfDay {
     return "night"
   }, [])
 
-  const [timeOfDay, setTimeOfDay] = React.useState<TimeOfDay>(getTimeOfDay())
+  const [timeOfDay, setTimeOfDay] = React.useState<TimeOfDay>(getTimeOfDay)
 
   React.useEffect(() => {
     const updateTimeOfDay = () => setTimeOfDay(getTimeOfDay())

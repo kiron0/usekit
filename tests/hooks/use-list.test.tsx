@@ -27,4 +27,10 @@ describe("useList", () => {
     act(() => result.current[1].clear())
     expect(result.current[0]).toEqual([])
   })
+
+  it("leaves the list unchanged for invalid removal indices", () => {
+    const { result } = renderHook(() => useList(["a", "b"]))
+    act(() => result.current[1].removeAt(-1))
+    expect(result.current[0]).toEqual(["a", "b"])
+  })
 })

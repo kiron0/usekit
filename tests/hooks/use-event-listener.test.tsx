@@ -31,4 +31,15 @@ describe("useEventListener", () => {
     expect(second).toHaveBeenCalledTimes(1)
     expect(first).toHaveBeenCalledTimes(1)
   })
+
+  it("does not listen globally while the target ref is empty", () => {
+    const click = vi.fn()
+    renderHook(() =>
+      useEventListener("click", click, {
+        current: null,
+      } as React.RefObject<HTMLButtonElement | null>)
+    )
+    window.dispatchEvent(new MouseEvent("click"))
+    expect(click).not.toHaveBeenCalled()
+  })
 })

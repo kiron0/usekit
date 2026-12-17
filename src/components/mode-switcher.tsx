@@ -16,7 +16,7 @@ export function ModeSwitcher() {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (
-        event.key.toLowerCase() !== "d" ||
+        (event.key !== "d" && event.key !== "D") ||
         event.defaultPrevented ||
         event.repeat ||
         event.isComposing ||

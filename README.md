@@ -1,94 +1,109 @@
-<h1 align="center">
-useKit
-</h1>
+<p align="center">
+  <a href="https://usekit.kiron.dev">
+    <img src="./public/icon.svg" width="80" height="80" alt="useKit home" />
+  </a>
+</p>
+
+<h1 align="center">useKit</h1>
 
 <p align="center">
-  <b>A collection of reusable React hooks you can copy and paste into your apps.</b><br/>
-  <i>Production-ready, TypeScript-supported, zero-dependency, and instantly integrable.</i>
+  <strong>160+ React hooks you can copy, customize, and ship.</strong><br />
+  Choose TypeScript or JavaScript and keep the source in your project.
 </p>
 
 <p align="center">
-  <a href="https://github.com/kiron0/usekit"><img src="https://img.shields.io/github/stars/kiron0/usekit?style=flat-square" alt="GitHub stars" /></a>
-  <a href="https://github.com/kiron0/usekit"><img src="https://img.shields.io/github/forks/kiron0/usekit?style=flat-square" alt="GitHub forks" /></a>
-  <a href="https://github.com/kiron0/usekit/issues"><img src="https://img.shields.io/github/issues/kiron0/usekit?style=flat-square" alt="GitHub issues" /></a>
-  <a href="https://twitter.com/hashtagkiron"><img src="https://img.shields.io/twitter/follow/hashtagkiron?style=flat-square" alt="Follow on Twitter" /></a>
+  <a href="https://usekit.kiron.dev/docs/hooks"><strong>Browse hooks →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://usekit.kiron.dev/docs/installation">Installation</a>
+  &nbsp;·&nbsp;
+  <a href="https://usekit.kiron.dev/docs/cli">CLI guide</a>
+  &nbsp;·&nbsp;
+  <a href="https://usekit.kiron.dev/docs/changelog">Changelog</a>
 </p>
 
----
+## Quick start
 
-## 🚀 Why useKit?
+Add `useDebouncedValue` to your React project to filter search results after the user pauses typing.
 
-- **Reusable Solutions**: Carefully crafted hooks for common development needs
-- **Individual hooks** come with their own list of required packages and related hooks.
-- **Production-Ready**: TypeScript supported and thoroughly tested patterns
-- **Installation options** include copying the source or using the CLI.
-- **Community-Driven**: Built for developers, by developers
+```sh
+npx uselab@latest add use-debounced-value --path src/hooks
+```
 
----
-
-## ✨ Features
-
-- **State Management**: Simplify complex state logic
-- **UI Interactions**: Handle animations, gestures, and UI states
-- **Network Operations**: Manage API calls and data fetching
-- **Browser APIs**: Wrap browser functionality in a React way
-- **Utilities**: Common solutions for daily development challenges
-
----
-
-## 🛠️ Quick Start
-
-### Method 1: Copy-Paste
-
-1. **Browse the collection** at [useKit Docs](https://usekit.kiron.dev/docs/hooks)
-2. **Copy** the hook that solves your problem
-3. **Paste** into your project's hooks directory
-4. **Customize** as needed for your specific use case
+Or [copy the source](./registry/hooks/use-debounced-value.ts) into `src/hooks/use-debounced-value.ts`.
 
 ```tsx
-import { useLocalStorage } from "@/hooks/use-local-storage"
+const [text, setText] = useState("")
+const query = useDebouncedValue(text, 300)
+```
 
-function DemoComponent() {
-  const [token, setToken] = useLocalStorage("authToken", "")
-  return <input value={token} onChange={(e) => setToken(e.target.value)} />
+[Try the live demo](https://usekit.kiron.dev/docs/hooks/use-debounced-value) or expand the example below.
+
+<details>
+<summary><strong>Build a debounced search field</strong></summary>
+
+Save this component as `src/HookSearch.tsx`. Type `count` and pause for 300 ms. The input updates immediately, then the results narrow to `useCountdown` and `useCounter`.
+
+```tsx
+"use client"
+
+import { useMemo, useState } from "react"
+
+import { useDebouncedValue } from "./hooks/use-debounced-value"
+
+const hooks = ["useCountdown", "useCounter", "useObjectURL", "usePolling"]
+
+export function HookSearch() {
+  const [text, setText] = useState("")
+  const query = useDebouncedValue(text, 300).trim().toLowerCase()
+  const matches = useMemo(
+    () => hooks.filter((name) => name.toLowerCase().includes(query)),
+    [query]
+  )
+
+  return (
+    <>
+      <label>
+        Search hooks
+        <input
+          type="search"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+        />
+      </label>
+      <p role="status">{matches.join(", ") || "No matching hooks"}</p>
+    </>
+  )
 }
 ```
 
-### Method 2: Using uselab CLI (Recommended)
+To cancel a scheduled search or run it immediately, use [useDebounceCallback](https://usekit.kiron.dev/docs/hooks/use-debounce-callback).
 
-```bash
-npx uselab@latest add [hookName]
+</details>
+
+## Find a hook
+
+| What you’re building                          | Hook                                                                         |
+| --------------------------------------------- | ---------------------------------------------------------------------------- |
+| An editor with undo and redo                  | [useHistoryState](https://usekit.kiron.dev/docs/hooks/use-history-state)     |
+| A form that restores unfinished drafts        | [useFormAutosave](https://usekit.kiron.dev/docs/hooks/use-form-autosave)     |
+| An image preview before upload                | [useObjectURL](https://usekit.kiron.dev/docs/hooks/use-object-url)           |
+| A status page that checks on a background job | [usePolling](https://usekit.kiron.dev/docs/hooks/use-polling)                |
+| A feed that loads more items as you scroll    | [useInfiniteScroll](https://usekit.kiron.dev/docs/hooks/use-infinite-scroll) |
+
+Some hooks use other hooks or npm packages. Preview the source and dependencies before adding one.
+
+```sh
+npx uselab@latest view use-debounce-callback
 ```
 
-Replace `[hookName]` with the name of the hook you want to add (e.g., `use-local-storage`).
+[Explore the hook source](./registry/hooks) · [Browse examples](./registry/examples)
 
----
+## Contributing
 
-## 📚 Documentation
+[Open an issue](https://github.com/kiron0/usekit/issues/new) to report a bug or suggest a hook. For bugs, include a small reproduction and what you expected to happen.
 
-- [Introduction](https://usekit.kiron.dev/docs)
-- [Installation](https://usekit.kiron.dev/docs/installation)
-- [Hooks List](https://usekit.kiron.dev/docs/hooks)
-- [Development](https://usekit.kiron.dev/docs/development)
+See the [contributing guide](./CONTRIBUTING.md) for local setup and tests. The [new hook checklist](./NEW_HOOK_STEPS.md) covers the registry, demo, and docs.
 
----
+## License
 
-## 🤝 Community
-
-- **Request a Feature:** [Open a feature request](https://github.com/kiron0/useKit/issues/new?labels=enhancement&template=feature_request.md)
-- **Report a Bug:** [Report a bug](https://github.com/kiron0/useKit/issues/new?labels=bug&template=bug_report.md)
-- **GitHub Issues:** [View all issues](https://github.com/kiron0/useKit/issues)
-- **Discussions:** [Join the discussion](https://github.com/kiron0/useKit/discussions)
-- **Contributing Guide:** See [CONTRIBUTING.md](./CONTRIBUTING.md)
-
----
-
-## 👤 Author
-
-- **Author:** [Toufiq Hasan Kiron](https://kiron.dev) ([Twitter](https://twitter.com/hashtagkiron), [GitHub](https://github.com/kiron0))
-
----
-
-## We welcome your ideas, feedback, and contributions! Star ⭐ the repo to support the project.
-
-## Happy Coding! 🚀
+[MIT](./LICENSE) © [Toufiq Hasan Kiron](https://kiron.dev)

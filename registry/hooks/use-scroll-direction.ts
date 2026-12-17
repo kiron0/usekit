@@ -14,21 +14,22 @@ export function useScrollDirection({
   target = typeof window !== "undefined" ? window : null,
 }: Options = {}) {
   const [direction, setDirection] = React.useState<Direction>(initialDirection)
-  const lastScrollY = React.useRef(0)
 
   React.useEffect(() => {
     const element = target === window ? window : target
     if (!element) return
 
+    const readY = () =>
+      "scrollY" in element ? element.scrollY : element.scrollTop
+    let lastScrollY = readY()
     const handleScroll = () => {
-      const currentY =
-        target === window ? window.scrollY : (target as HTMLElement).scrollTop
+      const currentY = readY()
 
-      const diff = currentY - lastScrollY.current
+      const diff = currentY - lastScrollY
 
       if (Math.abs(diff) > threshold) {
         setDirection(diff > 0 ? "down" : "up")
-        lastScrollY.current = currentY
+        lastScrollY = currentY
       }
     }
 

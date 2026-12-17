@@ -54,8 +54,6 @@ interface DependencyTracker {
 
 const dependencyStore = new Map<string, DependencyNode>()
 const dependencyEdges: DependencyEdge[] = []
-const componentRegistry = new Map<string, string>()
-let edgeCounter = 0
 
 function generateNodeId(name: string, type: DependencyNode["type"]): string {
   return `${type}:${name}:${Date.now()}:${Math.random().toString(36).substr(2, 9)}`
@@ -71,7 +69,6 @@ function createTracker(): DependencyTracker {
         ...edge,
         weight: edge.weight ?? 1,
       })
-      edgeCounter++
     },
     getGraph: (): DependencyGraph => {
       return {
@@ -95,13 +92,21 @@ function createTracker(): DependencyTracker {
       const stores = nodes.filter((n) => n.type === "store").length
       const contexts = nodes.filter((n) => n.type === "context").length
 
-      const dependencyCounts = nodes.map((node) => {
-        return edges.filter((e) => e.from === node.id || e.to === node.id)
-          .length
-      })
-
-      const maxDependencies = Math.max(...dependencyCounts, 0)
-      const minDependencies = Math.min(...dependencyCounts, 0)
+      const neighbors = new Map(nodes.map((node) => [node.id, [] as string[]]))
+      for (const { from, to } of edges) {
+        neighbors.get(from)?.push(to)
+        if (from !== to) neighbors.get(to)?.push(from)
+      }
+      const dependencyCounts = nodes.map(
+        (node) => neighbors.get(node.id)!.length
+      )
+      const maxDependencies = dependencyCounts.reduce(
+        (a, b) => Math.max(a, b),
+        0
+      )
+      const minDependencies = dependencyCounts.length
+        ? dependencyCounts.reduce((a, b) => Math.min(a, b))
+        : 0
       const avgDependencies =
         dependencyCounts.length > 0
           ? dependencyCounts.reduce((a, b) => a + b, 0) /
@@ -126,30 +131,18 @@ function createTracker(): DependencyTracker {
         const clusterNodes: string[] = [node.id]
         visited.add(node.id)
 
-        const findConnected = (nodeId: string) => {
-          edges.forEach((edge) => {
-            const connectedId =
-              edge.from === nodeId
-                ? edge.to
-                : edge.to === nodeId
-                  ? edge.from
-                  : null
-            if (connectedId && !visited.has(connectedId)) {
-              visited.add(connectedId)
-              clusterNodes.push(connectedId)
-              findConnected(connectedId)
-            }
-          })
+        let clusterDeps = 0
+        for (const id of clusterNodes) {
+          const adjacent = neighbors.get(id) ?? []
+          clusterDeps += adjacent.length
+          for (const neighbor of adjacent) {
+            if (visited.has(neighbor)) continue
+            visited.add(neighbor)
+            clusterNodes.push(neighbor)
+          }
         }
 
-        findConnected(node.id)
-
         if (clusterNodes.length > 1) {
-          const clusterDeps = clusterNodes.reduce((acc, nid) => {
-            return (
-              acc + edges.filter((e) => e.from === nid || e.to === nid).length
-            )
-          }, 0)
           const clusterScore =
             clusterDeps / (clusterNodes.length * (clusterNodes.length - 1))
 
@@ -231,8 +224,6 @@ function createTracker(): DependencyTracker {
     clear: () => {
       dependencyStore.clear()
       dependencyEdges.length = 0
-      componentRegistry.clear()
-      edgeCounter = 0
     },
   }
 }
@@ -268,6 +259,7 @@ export function useDependencyGraph(
 ): UseDependencyGraphReturn {
   const { componentName, filePath } = options
 
+  const instanceId = React.useId()
   const componentIdRef = React.useRef<string | null>(null)
   const registeredHooksRef = React.useRef<Set<string>>(new Set())
 
@@ -300,7 +292,7 @@ export function useDependencyGraph(
   }, [componentName])
 
   React.useEffect(() => {
-    const componentId = generateNodeId(detectedName, "component")
+    const componentId = "component:" + detectedName + ":" + instanceId
     componentIdRef.current = componentId
 
     globalTracker.registerNode({
@@ -312,9 +304,7 @@ export function useDependencyGraph(
         mountedAt: Date.now(),
       },
     })
-
-    return () => {}
-  }, [detectedName, filePath])
+  }, [detectedName, filePath, instanceId])
 
   const registerDependency = React.useCallback(
     (

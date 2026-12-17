@@ -38,4 +38,14 @@ describe("useSwipe", () => {
 
     expect(onSwipe).toHaveBeenCalledWith("up")
   })
+
+  it("drops mouse gestures on unmount", () => {
+    const onSwipe = vi.fn()
+    const { result, unmount } = renderHook(() => useSwipe({ onSwipe }))
+    result.current.onMouseDown({ clientX: 0, clientY: 0 } as React.MouseEvent)
+    unmount()
+    window.dispatchEvent(new MouseEvent("mousemove", { clientX: 80 }))
+    window.dispatchEvent(new MouseEvent("mouseup"))
+    expect(onSwipe).not.toHaveBeenCalled()
+  })
 })

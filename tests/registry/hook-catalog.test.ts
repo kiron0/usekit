@@ -8,7 +8,7 @@ import registryItemSchema from "../../registry/schema"
 
 const rootDir = process.cwd()
 const importedHookModules = import.meta.glob<Record<string, unknown>>(
-  "../../registry/hooks/*.ts",
+  "../../registry/hooks/*.{ts,tsx}",
   {
     eager: true,
   }
@@ -18,8 +18,8 @@ const hookFiles = fs
   .filter((file) => file.endsWith(".ts") || file.endsWith(".tsx"))
 
 describe("registry hook catalog", () => {
-  it("loads every non-TSX hook module successfully", () => {
-    expect(Object.keys(importedHookModules).length).toBeGreaterThan(0)
+  it("loads every hook module successfully", () => {
+    expect(Object.keys(importedHookModules)).toHaveLength(hookFiles.length)
 
     for (const [modulePath, moduleExports] of Object.entries(
       importedHookModules
@@ -31,6 +31,9 @@ describe("registry hook catalog", () => {
 
   it("keeps every hook source file present and non-empty", () => {
     expect(hookFiles.length).toBeGreaterThanOrEqual(155)
+    expect(hooks.map((item) => item.name).sort()).toEqual(
+      hookFiles.map((file) => file.replace(/\.tsx?$/, "")).sort()
+    )
 
     for (const file of hookFiles) {
       const content = fs.readFileSync(

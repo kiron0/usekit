@@ -46,7 +46,8 @@ export function useWindowScroll(): [ScrollState, ScrollToFunction] {
     if (typeof window === "undefined") return
 
     const handleScroll = () => {
-      setState({ x: window.scrollX, y: window.scrollY })
+      const { scrollX: x, scrollY: y } = window
+      setState((prev) => (prev.x === x && prev.y === y ? prev : { x, y }))
     }
 
     handleScroll()

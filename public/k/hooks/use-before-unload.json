@@ -1,0 +1,22 @@
+{
+  "$schema": "https://usekit.vercel.app/schema/registry-item.json",
+  "name": "use-before-unload",
+  "type": "registry:hook",
+  "title": "Use Before Unload",
+  "description": "Ask the browser to warn users before they close or reload a tab with unsaved edits.",
+  "files": [
+    {
+      "type": "registry:hook",
+      "variants": {
+        "ts": {
+          "path": "registry/hooks/use-before-unload.ts",
+          "content": "import * as React from \"react\"\n\nexport function useBeforeUnload(enabled: boolean): void {\n  React.useEffect(() => {\n    if (!enabled) return\n    const warn = (event: BeforeUnloadEvent) => {\n      event.preventDefault()\n      event.returnValue = true\n    }\n    window.addEventListener(\"beforeunload\", warn)\n    return () => window.removeEventListener(\"beforeunload\", warn)\n  }, [enabled])\n}\n"
+        },
+        "js": {
+          "path": "registry/hooks/use-before-unload.js",
+          "content": "import * as React from \"react\"\nexport function useBeforeUnload(enabled) {\n  React.useEffect(() => {\n    if (!enabled) return\n    const warn = (event) => {\n      event.preventDefault()\n      event.returnValue = true\n    }\n    window.addEventListener(\"beforeunload\", warn)\n    return () => window.removeEventListener(\"beforeunload\", warn)\n  }, [enabled])\n}\n"
+        }
+      }
+    }
+  ]
+}

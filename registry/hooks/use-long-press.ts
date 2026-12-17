@@ -19,12 +19,15 @@ export function useLongPress(
   onMouseUp: (event: React.MouseEvent) => void
   onMouseLeave: (event: React.MouseEvent) => void
   onTouchStart: (event: React.TouchEvent) => void
+  onTouchCancel: (event: React.TouchEvent) => void
   onTouchEnd: (event: React.TouchEvent) => void
 } {
   const { threshold = 400, onStart, onFinish, onCancel } = options
   const isLongPressActive = React.useRef(false)
   const isPressed = React.useRef(false)
   const timerId = React.useRef<number>(0)
+
+  React.useEffect(() => () => window.clearTimeout(timerId.current), [])
 
   const isMouseEvent = (event: unknown): event is React.MouseEvent =>
     (event as React.MouseEvent).type?.startsWith("mouse")
@@ -36,6 +39,7 @@ export function useLongPress(
     const start = (event: LongPressEvent) => {
       if (!isMouseEvent(event) && !isTouchEvent(event)) return
 
+      if (isPressed.current) return
       onStart?.(event)
       isPressed.current = true
 
@@ -64,6 +68,7 @@ export function useLongPress(
       onMouseUp: (e: React.MouseEvent) => cancel(e),
       onMouseLeave: (e: React.MouseEvent) => cancel(e),
       onTouchStart: (e: React.TouchEvent) => start(e),
+      onTouchCancel: (e: React.TouchEvent) => cancel(e),
       onTouchEnd: (e: React.TouchEvent) => cancel(e),
     }
   }, [callback, threshold, onStart, onFinish, onCancel])

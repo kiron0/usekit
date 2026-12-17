@@ -22,71 +22,36 @@ const DEFAULT_SAMPLE_INTERVAL = 5000
 const DEFAULT_TEST_ENDPOINT = "https://www.google.com/favicon.ico"
 const TEST_PAYLOAD_SIZE = 10 * 1024
 
-function measureRTT(url: string): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const startTime = performance.now()
-    fetch(url, {
+async function measureRTT(url: string, signal: AbortSignal) {
+  let start = performance.now()
+  try {
+    await fetch(url, {
       method: "HEAD",
       cache: "no-cache",
       mode: "no-cors",
+      signal,
     })
-      .then(() => {
-        const endTime = performance.now()
-        resolve(endTime - startTime)
-      })
-      .catch(() => {
-        const start = performance.now()
-        fetch(url, {
-          method: "GET",
-          cache: "no-cache",
-        })
-          .then(() => {
-            const end = performance.now()
-            resolve(end - start)
-          })
-          .catch(reject)
-      })
-  })
+  } catch (error) {
+    if (signal.aborted) throw error
+    start = performance.now()
+    await fetch(url, { cache: "no-cache", signal })
+  }
+  return performance.now() - start
 }
 
-function measureDownloadSpeed(url: string): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const startTime = performance.now()
-    fetch(url, {
-      cache: "no-cache",
-    })
-      .then((response) => response.blob())
-      .then((blob) => {
-        const endTime = performance.now()
-        const duration = (endTime - startTime) / 1000
-        const sizeBytes = blob.size
-        const speedKbps = (sizeBytes * 8) / (duration * 1000)
-        resolve(speedKbps)
-      })
-      .catch(reject)
+async function measureSpeed(url: string, signal: AbortSignal, upload: boolean) {
+  const body = upload ? new ArrayBuffer(TEST_PAYLOAD_SIZE) : undefined
+  const start = performance.now()
+  const response = await fetch(url, {
+    method: upload ? "POST" : "GET",
+    body,
+    cache: "no-cache",
+    signal,
   })
-}
-
-function measureUploadSpeed(url: string): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const testData = new ArrayBuffer(TEST_PAYLOAD_SIZE)
-    const startTime = performance.now()
-
-    fetch(url, {
-      method: "POST",
-      body: testData,
-      cache: "no-cache",
-    })
-      .then(() => {
-        const endTime = performance.now()
-        const duration = (endTime - startTime) / 1000
-        const speedKbps = (TEST_PAYLOAD_SIZE * 8) / (duration * 1000)
-        resolve(speedKbps)
-      })
-      .catch(() => {
-        resolve(0)
-      })
-  })
+  if (response.ok === false)
+    throw new Error(`HTTP error! Status: ${response.status}`)
+  const size = upload ? TEST_PAYLOAD_SIZE : (await response.blob()).size
+  return (size * 8) / Math.max(performance.now() - start, 0.01)
 }
 
 function categorizeQuality(
@@ -148,88 +113,58 @@ export function useNetworkQuality(
     enabled = true,
   } = options
 
-  const [rtt, setRtt] = React.useState<number | null>(null)
-  const [downKbps, setDownKbps] = React.useState<number | null>(null)
-  const [upKbps, setUpKbps] = React.useState<number | null>(null)
-  const [isMeasuring, setIsMeasuring] = React.useState(false)
-  const [error, setError] = React.useState<Error | null>(null)
-
-  const measureQuality = React.useCallback(async () => {
-    if (!enabled || typeof window === "undefined") return
-
-    setIsMeasuring(true)
-    setError(null)
-
-    try {
-      try {
-        const rttValue = await measureRTT(testEndpoint)
-        setRtt(rttValue)
-      } catch (err) {
-        console.warn("Failed to measure RTT:", err)
-      }
-
-      try {
-        const downSpeed = await measureDownloadSpeed(testEndpoint)
-        setDownKbps(downSpeed)
-      } catch (err) {
-        console.warn("Failed to measure download speed:", err)
-      }
-
-      try {
-        const upSpeed = await measureUploadSpeed(testEndpoint)
-        setUpKbps(upSpeed > 0 ? upSpeed : null)
-      } catch (err) {
-        setUpKbps(null)
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error(String(err)))
-    } finally {
-      setIsMeasuring(false)
-    }
-  }, [enabled, testEndpoint])
+  const [sample, setSample] = React.useState<
+    Omit<UseNetworkQualityReturn, "category" | "isMeasuring">
+  >({
+    rtt: null,
+    downKbps: null,
+    upKbps: null,
+    error: null,
+  })
+  const [measuring, setMeasuring] = React.useState(enabled)
 
   React.useEffect(() => {
-    if (enabled) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- Start the first network probe before scheduling periodic measurements.
-      void measureQuality()
+    if (!enabled) return
+    const controller = new AbortController()
+    const { signal } = controller
+    let busy = false
+    const measure = async () => {
+      if (busy || signal.aborted) return
+      busy = true
+      setMeasuring(true)
+      let failure: Error | null = null
+      const failed = (error: unknown) => {
+        failure = error instanceof Error ? error : new Error(String(error))
+        return null
+      }
+      const rtt = await measureRTT(testEndpoint, signal).catch(failed)
+      if (signal.aborted) return
+      const downKbps = await measureSpeed(testEndpoint, signal, false).catch(
+        failed
+      )
+      if (signal.aborted) return
+      const upKbps = await measureSpeed(testEndpoint, signal, true).catch(
+        failed
+      )
+      if (signal.aborted) return
+      setSample({ rtt, downKbps, upKbps, error: failure })
+      setMeasuring(false)
+      busy = false
     }
-  }, [enabled, measureQuality])
-
-  React.useEffect(() => {
-    if (!enabled || sampleInterval <= 0) return
-
-    const intervalId = setInterval(() => {
-      measureQuality()
-    }, sampleInterval)
-
-    return () => clearInterval(intervalId)
-  }, [enabled, sampleInterval, measureQuality])
-
-  React.useEffect(() => {
-    if (!enabled || typeof window === "undefined") return
-
-    const handleOnline = () => {
-      measureQuality()
-    }
-
-    window.addEventListener("online", handleOnline)
-
+    void Promise.resolve().then(measure)
+    const timer =
+      sampleInterval > 0 ? setInterval(measure, sampleInterval) : undefined
+    window.addEventListener("online", measure)
     return () => {
-      window.removeEventListener("online", handleOnline)
+      controller.abort()
+      clearInterval(timer)
+      window.removeEventListener("online", measure)
     }
-  }, [enabled, measureQuality])
-
-  const category = React.useMemo(
-    () => categorizeQuality(rtt, downKbps, upKbps),
-    [rtt, downKbps, upKbps]
-  )
+  }, [enabled, sampleInterval, testEndpoint])
 
   return {
-    rtt,
-    downKbps,
-    upKbps,
-    category,
-    isMeasuring,
-    error,
+    ...sample,
+    category: categorizeQuality(sample.rtt, sample.downKbps, sample.upKbps),
+    isMeasuring: enabled && measuring,
   }
 }

@@ -35,4 +35,35 @@ describe("useLocalStorage", () => {
 
     expect(result.current[0]).toBe("contrast")
   })
+
+  it("reads a new key without copying the previous value or echoing external removals", () => {
+    const storage = window.localStorage
+    storage.setItem("second", "42")
+    const { result, rerender } = renderHook(
+      (key: string) => useLocalStorage(key, 0),
+      { initialProps: "first" }
+    )
+    act(() => result.current[1](5))
+    rerender("second")
+    expect(result.current[0]).toBe(42)
+    expect(storage.getItem("second")).toBe("42")
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: "second",
+          newValue: "99",
+          storageArea: window.sessionStorage,
+        })
+      )
+    })
+    expect(result.current[0]).toBe(42)
+    act(() => {
+      storage.clear()
+      window.dispatchEvent(
+        new StorageEvent("storage", { key: null, storageArea: storage })
+      )
+    })
+    expect(result.current[0]).toBe(0)
+    expect(storage.getItem("second")).toBeNull()
+  })
 })

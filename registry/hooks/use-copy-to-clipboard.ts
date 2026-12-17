@@ -3,17 +3,17 @@ import * as React from "react"
 type CopyFn = (text: string) => Promise<void>
 
 export function useCopyToClipboard(delay = 2000): [CopyFn, boolean] {
-  const [isCopied, setIsCopied] = React.useState(false)
+  const [copies, setCopies] = React.useState(0)
 
   React.useEffect(() => {
-    if (!isCopied) return
+    if (!copies) return
 
     const timer = setTimeout(() => {
-      setIsCopied(false)
+      setCopies(0)
     }, delay)
 
     return () => clearTimeout(timer)
-  }, [isCopied, delay])
+  }, [copies, delay])
 
   const copy: CopyFn = React.useCallback(async (text) => {
     if (!navigator?.clipboard) {
@@ -24,27 +24,20 @@ export function useCopyToClipboard(delay = 2000): [CopyFn, boolean] {
       throw new Error("The 'text' argument is required.")
     }
 
-    const isPlainText = /^[\x00-\x7F]*$/.test(text)
-    const isHtmlText = /<[^>]+>/.test(text)
-    const isMarkdownText = /^#+\s/.test(text)
-
-    const clipboardItem = new ClipboardItem(
-      isPlainText
-        ? { "text/plain": new Blob([text], { type: "text/plain" }) }
-        : isHtmlText
-          ? { "text/html": new Blob([text], { type: "text/html" }) }
-          : isMarkdownText
-            ? { "text/markdown": new Blob([text], { type: "text/markdown" }) }
-            : { "text/plain": new Blob([text], { type: "text/plain" }) }
-    )
-
     try {
-      await navigator.clipboard.write([clipboardItem])
-      setIsCopied(true)
+      if (navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text)
+      } else {
+        const item = new ClipboardItem({
+          "text/plain": new Blob([text], { type: "text/plain" }),
+        })
+        await navigator.clipboard.write([item])
+      }
+      setCopies((count) => count + 1)
     } catch (error) {
       throw new Error(error instanceof Error ? error.message : "Copy failed")
     }
   }, [])
 
-  return [copy, isCopied]
+  return [copy, copies > 0]
 }

@@ -1,16 +1,58 @@
 ---
 title: Changelog
-description: Track new hooks, improvements, and other updates to useKit.
+description: Track new hooks, uselab CLI releases, and breaking changes in useKit.
 ---
 
 ## Latest updates
+
+### Hook updates
+
+- [useDebouncedValue](/docs/hooks/use-debounced-value) delays search and filter updates until typing pauses. [usePolling](/docs/hooks/use-polling) waits for each request to finish before scheduling the next one.
+- [useObjectURL](/docs/hooks/use-object-url) cleans up local file previews. [useBeforeUnload](/docs/hooks/use-before-unload) requests a browser warning while edits are pending.
+- [useScrollIntoView](/docs/hooks/use-scroll-into-view) is now available through the CLI.
+- [useFetch](/docs/hooks/use-fetch) separates cached GET responses by request options and respects caller cancellation. Local and session storage hooks reload values when the key changes.
+- [useProgressiveUpload](/docs/hooks/use-progressive-upload) cancels pending retries on pause and can resume in memory with persistence disabled. Each upload keeps fixed chunk boundaries.
+- [useContinuousRetry](/docs/hooks/use-continuous-retry) keeps the retry count across inline callback changes. [useDebounceCallback](/docs/hooks/use-debounce-callback) keeps scheduled calls across rerenders with equivalent options.
+
+### uselab 2.0.0 (Latest)
+
+Released December 17, 2026 on [npm](https://www.npmjs.com/package/uselab/v/2.0.0).
+
+#### Breaking changes
+
+- Use Node.js 22.18 or later in the 22.x line, or 24.11 or newer.
+- `--yes` now approves package installs only. To replace changed files, confirm interactively or pass `--overwrite`. Identical files stay untouched.
+- Keep the hooks directory inside your project. Remote hooks require direct HTTPS URLs without credentials or redirects.
+- The CLI excludes project binaries from `PATH`, forwards selected environment variables and asks the package manager to skip install scripts. Check your [private registry settings](/docs/cli#package-managers-and-private-registries) if you use custom tokens.
+
+Review the [2.0 upgrade guide](/docs/cli#upgrading-to-20) before updating your scripts.
+
+#### Installing and browsing hooks
+
+- **Offline use.** The CLI checks downloads and cached files against SHA-256 hashes. It can retry downloads from the GitHub commit recorded in the registry manifest. [Prepare the cache](/docs/cli#registry-caching-and-offline-use) before using `USELAB_OFFLINE=1`.
+- **Failed installs.** The CLI attempts to restore hook files and local package metadata. [Rollback](/docs/cli#failed-installs-and-rollback) preserves edits made after the CLI wrote a hook. Batch installs continue after a failed hook and exit with a nonzero status.
+- **Language detection.** The CLI recognizes `.mts`, `.cts`, `.mjs` and `.cjs` when selecting a hook variant.
+- **JSON output.** `search` now supports `--format json`. Both `list` and `search` print only JSON in this mode and return `[]` for empty pages. Multi-hook `view` requests stream large results as one JSON array, even when only one lookup succeeds.
+- **Terminal output.** Error messages redact HTTP and HTTPS URLs and filter control characters. The code preview limits long lines. Use `view --format json` for the full source.
+
+#### Registry builds
+
+`build` validates and stages every hook before replacing existing output. A missing source or transpilation failure leaves the previous build intact. The CLI rejects duplicate names, symlinks, hard-linked sources and invalid UTF-8, and protects unrelated JSON files. Generated JavaScript now rewrites relative TypeScript paths in imports, re-exports and CommonJS `require()` calls. [See the build example](/docs/cli#build-a-local-hook).
+
+#### Release checks
+
+The [uselab repository](https://github.com/kiron0/uselab) now runs linting, type checks and tests on Linux, macOS and Windows. CI also audits dependencies and tests the packed CLI in a clean project. After checks pass on `main`, the release workflow creates a GitHub release for the package version if one is missing. Publishing to npm remains a separate step.
+
+### uselab 1.1.0 (July 30, 2026)
+
+`view --format json` now combines successful results into a single JSON document. One result produces an object and multiple results produce an array. Failed lookups set a nonzero exit status. [See the CLI examples](/docs/cli#view---preview-hook-details).
+
+`build` now requires kebab-case item names and rejects source paths that resolve outside the working directory. `add` checks for symlinks that would write files outside the hooks directory.
 
 <ChangelogNewHooks />
 
 ## How the changelog works
 
-- **New hooks**: Whenever a new hook is added to useKit, it will be listed here and tagged as **New** in the Docs sidebar.
-- **Improvements**: Significant API or documentation improvements to existing hooks will be noted here.
-- **Breaking changes**: Any changes that require code updates in your apps will be clearly called out in future entries.
+New hooks appear here and carry a **New** label in the Docs sidebar. Release notes cover hook and CLI improvements and flag breaking changes that may require updates to your app or scripts.
 
-You can always browse the full hooks collection at `/docs/hooks` and use this page to see what’s changed between visits.
+Browse the [full hooks collection](/docs/hooks).
