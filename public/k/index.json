@@ -4,6 +4,30 @@
   "homepage": "https://usekit.vercel.app",
   "items": [
     {
+      "name": "use-reaction-timer",
+      "title": "Use Reaction Timer",
+      "description": "Measure how quickly a player responds to a cue after a random delay.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-reaction-timer.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-lights-out",
+      "title": "Use Lights Out",
+      "description": "Toggle tiles and their neighbors to solve a 3 by 3 puzzle.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-lights-out.ts"
+        }
+      ]
+    },
+    {
       "name": "use-event-source",
       "title": "Use Event Source",
       "description": "Subscribe to native server-sent events and track the connection.",

@@ -256,7 +256,9 @@ export const hookCategories = [
     icon: Gamepad2,
     hooks: [
       "memory-game",
+      "lights-out",
       "number-game",
+      "reaction-timer",
       "rock-paper-scissors",
       "scramble",
       "snake-game",

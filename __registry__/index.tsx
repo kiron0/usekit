@@ -2,6 +2,38 @@
 import * as React from "react"
 
 export const Index: Record<string, any> = {
+  "use-reaction-timer": {
+    name: "use-reaction-timer",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-reaction-timer.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-reaction-timer-demo")
+    ),
+    source: "",
+  },
+  "use-lights-out": {
+    name: "use-lights-out",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-lights-out.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-lights-out-demo")
+    ),
+    source: "",
+  },
   "use-event-source": {
     name: "use-event-source",
     type: "registry:hook",
@@ -2573,6 +2605,38 @@ export const Index: Record<string, any> = {
     ],
     component: React.lazy(
       () => import("registry/examples/use-scroll-into-view-demo")
+    ),
+    source: "",
+  },
+  "use-reaction-timer-demo": {
+    name: "use-reaction-timer-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-reaction-timer-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-reaction-timer-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-lights-out-demo": {
+    name: "use-lights-out-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-lights-out-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-lights-out-demo.tsx")
     ),
     source: "",
   },

@@ -2,6 +2,25 @@ import { type Registry } from "./schema"
 
 export const hooks: Registry["items"] = [
   {
+    name: "use-reaction-timer",
+    title: "Use Reaction Timer",
+    description:
+      "Measure how quickly a player responds to a cue after a random delay.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-reaction-timer.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-lights-out",
+    title: "Use Lights Out",
+    description: "Toggle tiles and their neighbors to solve a 3 by 3 puzzle.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-lights-out.ts", type: "registry:hook" },
+    ],
+  },
+  {
     name: "use-event-source",
     title: "Use Event Source",
     description:

@@ -1,7 +1,9 @@
 {
   "version": 1,
-  "index": "4225a568568fa7cf87d215c0d88b117925eb606c3f94d3bfa5ff43b59bf1fc44",
+  "index": "7836a31e6c63c3564448ff5b1a13a9dcd991aa6ca324594505cbc49343040a38",
   "hooks": {
+    "use-reaction-timer": "d0b9b7901d2cb785ce71b56cadc9a1c0a9a370087cff451d87d6f7aaa529b7dc",
+    "use-lights-out": "a6e7aa403b5cba321fe8640677cd62a96196c50438ccdd01562bb5c01a0c1e2a",
     "use-event-source": "5171b0f6ee543792a21bf7bb318898ed245f9197347485e3fbf21f672d788ecb",
     "use-visual-viewport": "46d6c92c85115815f1d14a1c769f3f4bd7b23fc0ea34b0741c9655a6501515f3",
     "use-text-selection": "4a7b70c245a89d5d1ec0a83a1691d2a3a1612464700ecccb4ccd2d59520dd2d3",

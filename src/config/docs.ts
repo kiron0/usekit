@@ -915,6 +915,12 @@ export const docsConfig: DocsConfig = {
       title: "Game Hooks",
       items: [
         {
+          title: "useReactionTimer",
+          href: "/docs/hooks/use-reaction-timer",
+          items: [],
+          label: "New",
+        },
+        {
           title: "useNumberGame",
           href: "/docs/hooks/use-number-game",
           items: [],
@@ -928,6 +934,12 @@ export const docsConfig: DocsConfig = {
           title: "useSnakeGame",
           href: "/docs/hooks/use-snake-game",
           items: [],
+        },
+        {
+          title: "useLightsOut",
+          href: "/docs/hooks/use-lights-out",
+          items: [],
+          label: "New",
         },
         {
           title: "useMemoryGame",

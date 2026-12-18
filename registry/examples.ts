@@ -2,6 +2,26 @@ import { type Registry } from "./schema"
 
 export const hooksExamples: Registry["items"] = [
   {
+    name: "use-reaction-timer-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-reaction-timer-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-lights-out-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-lights-out-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "use-event-source-demo",
     type: "registry:example",
     files: [
