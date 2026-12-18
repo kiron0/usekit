@@ -188,7 +188,6 @@ export const docsConfig: DocsConfig = {
           title: "useIndexedDBState",
           href: "/docs/hooks/use-indexed-db-state",
           items: [],
-          label: "New",
         },
         {
           title: "useSessionStorage",
@@ -249,7 +248,6 @@ export const docsConfig: DocsConfig = {
           title: "useVisualViewport",
           href: "/docs/hooks/use-visual-viewport",
           items: [],
-          label: "New",
         },
         {
           title: "useWindowSize",
@@ -460,7 +458,6 @@ export const docsConfig: DocsConfig = {
           title: "useTextSelection",
           href: "/docs/hooks/use-text-selection",
           items: [],
-          label: "New",
         },
         {
           title: "useInputValue",
@@ -681,7 +678,6 @@ export const docsConfig: DocsConfig = {
           title: "useRovingFocus",
           href: "/docs/hooks/use-roving-focus",
           items: [],
-          label: "New",
         },
         {
           title: "useFocusTrap",
@@ -842,7 +838,6 @@ export const docsConfig: DocsConfig = {
           title: "useEventSource",
           href: "/docs/hooks/use-event-source",
           items: [],
-          label: "New",
         },
         {
           title: "useNetworkStatus",
@@ -878,31 +873,26 @@ export const docsConfig: DocsConfig = {
           title: "useDebouncedValue",
           href: "/docs/hooks/use-debounced-value",
           items: [],
-          label: "New",
         },
         {
           title: "useObjectURL",
           href: "/docs/hooks/use-object-url",
           items: [],
-          label: "New",
         },
         {
           title: "useBeforeUnload",
           href: "/docs/hooks/use-before-unload",
           items: [],
-          label: "New",
         },
         {
           title: "usePolling",
           href: "/docs/hooks/use-polling",
           items: [],
-          label: "New",
         },
         {
           title: "useScrollIntoView",
           href: "/docs/hooks/use-scroll-into-view",
           items: [],
-          label: "New",
         },
         {
           title: "usePermission",
