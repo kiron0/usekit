@@ -1,0 +1,73 @@
+---
+title: useTextSelection
+description: Read selected page text and its viewport bounds for annotations and floating controls.
+---
+
+<ComponentPreview name="use-text-selection-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-text-selection
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<ComponentSource name="use-text-selection" />
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import * as React from "react"
+
+import { useTextSelection } from "@/hooks/use-text-selection"
+
+export function AnnotatableText() {
+  const paragraph = React.useRef<HTMLParagraphElement>(null)
+  const { text, rect } = useTextSelection(paragraph)
+
+  return (
+    <>
+      <p ref={paragraph}>Highlight a phrase to preview your annotation.</p>
+      <p>{text ? `Selected: ${text}` : "No text selected."}</p>
+      {rect && <p>Selection covers {Math.round(rect.width)} pixels.</p>}
+    </>
+  )
+}
+```
+
+This hook reads ranges from the page’s DOM Selection. It doesn’t read selection offsets or values from inputs and textareas. A supplied scope is strict: if its ref is unset or any range crosses the element’s boundary, the hook returns an empty selection. Omit the ref for document-wide selection.
+
+The rectangle encloses the selected ranges in viewport coordinates. It updates after scrolling or resizing. Use these coordinates with a fixed-position overlay, and handle `rect: null` when no geometry is available.
+
+## API Reference
+
+### Parameters
+
+| Name    | Type                             | Description                                                       | Default Value | Optional |
+| ------- | -------------------------------- | ----------------------------------------------------------------- | ------------- | -------- |
+| `scope` | `RefObject<HTMLElement \| null>` | Restricts the selection to descendants of the referenced element. | Document      | Yes      |
+
+### Return Values
+
+| Name   | Type                        | Description                                                                                                        |
+| ------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `text` | `string`                    | Selected DOM text, or an empty string when no selection qualifies.                                                 |
+| `rect` | `TextSelectionRect \| null` | Viewport-relative `top`, `right`, `bottom`, `left`, `width`, and `height` in CSS pixels, or `null` if unavailable. |

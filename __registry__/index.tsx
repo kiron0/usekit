@@ -2,6 +2,70 @@
 import * as React from "react"
 
 export const Index: Record<string, any> = {
+  "use-event-source": {
+    name: "use-event-source",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-event-source.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-event-source-demo")
+    ),
+    source: "",
+  },
+  "use-visual-viewport": {
+    name: "use-visual-viewport",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-visual-viewport.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-visual-viewport-demo")
+    ),
+    source: "",
+  },
+  "use-text-selection": {
+    name: "use-text-selection",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-text-selection.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-text-selection-demo")
+    ),
+    source: "",
+  },
+  "use-indexed-db-state": {
+    name: "use-indexed-db-state",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-indexed-db-state.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-indexed-db-state-demo")
+    ),
+    source: "",
+  },
   "use-roving-focus": {
     name: "use-roving-focus",
     type: "registry:hook",
@@ -2509,6 +2573,70 @@ export const Index: Record<string, any> = {
     ],
     component: React.lazy(
       () => import("registry/examples/use-scroll-into-view-demo")
+    ),
+    source: "",
+  },
+  "use-event-source-demo": {
+    name: "use-event-source-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-event-source-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-event-source-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-visual-viewport-demo": {
+    name: "use-visual-viewport-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-visual-viewport-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-visual-viewport-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-text-selection-demo": {
+    name: "use-text-selection-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-text-selection-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-text-selection-demo.tsx")
+    ),
+    source: "",
+  },
+  "use-indexed-db-state-demo": {
+    name: "use-indexed-db-state-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-indexed-db-state-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-indexed-db-state-demo.tsx")
     ),
     source: "",
   },

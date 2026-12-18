@@ -2,6 +2,46 @@ import { type Registry } from "./schema"
 
 export const hooks: Registry["items"] = [
   {
+    name: "use-event-source",
+    title: "Use Event Source",
+    description:
+      "Subscribe to native server-sent events and track the connection.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-event-source.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-visual-viewport",
+    title: "Use Visual Viewport",
+    description:
+      "Track the visible viewport dimensions, offsets, and zoom scale.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-visual-viewport.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-text-selection",
+    title: "Use Text Selection",
+    description:
+      "Read selected page text and its bounds, optionally inside an element.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-text-selection.ts", type: "registry:hook" },
+    ],
+  },
+  {
+    name: "use-indexed-db-state",
+    title: "Use IndexedDB State",
+    description:
+      "Read and persist structured React state asynchronously with IndexedDB.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-indexed-db-state.ts", type: "registry:hook" },
+    ],
+  },
+  {
     name: "use-roving-focus",
     title: "Use Roving Focus",
     description:

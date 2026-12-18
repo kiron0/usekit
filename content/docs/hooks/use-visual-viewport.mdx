@@ -1,0 +1,75 @@
+---
+title: useVisualViewport
+description: Track the visible viewport’s dimensions, offsets, and zoom scale.
+---
+
+<ComponentPreview name="use-visual-viewport-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-visual-viewport
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<ComponentSource name="use-visual-viewport" />
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useVisualViewport } from "@/hooks/use-visual-viewport"
+
+export function ViewportInfo() {
+  const { width, height, scale } = useVisualViewport()
+
+  return (
+    <p>
+      Visible: {Math.round(width)} × {Math.round(height)} px at{" "}
+      {scale.toFixed(2)}×
+    </p>
+  )
+}
+```
+
+Unlike `useWindowSize`, this hook tracks the portion of the page currently
+visible during pinch zoom or viewport panning on browsers with the Visual
+Viewport API. It reports geometry, not whether a software keyboard is open.
+
+On browsers without the API, dimensions come from `window.innerWidth` and
+`window.innerHeight`, page offsets come from window scroll, viewport offsets
+are zero, and scale is one. During server rendering, all values are zero except
+scale (one) and `isSupported` (false); client geometry is read after hydration.
+
+## API Reference
+
+### Parameters
+
+This hook does not take any parameters.
+
+### Return Values
+
+| Name                      | Type      | Description                                                    |
+| ------------------------- | --------- | -------------------------------------------------------------- |
+| `width`, `height`         | `number`  | Visible viewport dimensions in CSS pixels.                     |
+| `offsetLeft`, `offsetTop` | `number`  | Visible viewport position relative to the layout viewport.     |
+| `pageLeft`, `pageTop`     | `number`  | Visible viewport position relative to the document.            |
+| `scale`                   | `number`  | Pinch zoom scale, or one if unavailable.                       |
+| `isSupported`             | `boolean` | Whether the browser exposes a visual viewport for this window. |

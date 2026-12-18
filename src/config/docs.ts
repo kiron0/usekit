@@ -185,6 +185,12 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
+          title: "useIndexedDBState",
+          href: "/docs/hooks/use-indexed-db-state",
+          items: [],
+          label: "New",
+        },
+        {
           title: "useSessionStorage",
           href: "/docs/hooks/use-session-storage",
           items: [],
@@ -238,6 +244,12 @@ export const docsConfig: DocsConfig = {
           title: "useOrientation",
           href: "/docs/hooks/use-orientation",
           items: [],
+        },
+        {
+          title: "useVisualViewport",
+          href: "/docs/hooks/use-visual-viewport",
+          items: [],
+          label: "New",
         },
         {
           title: "useWindowSize",
@@ -443,6 +455,12 @@ export const docsConfig: DocsConfig = {
           title: "useInView",
           href: "/docs/hooks/use-in-view",
           items: [],
+        },
+        {
+          title: "useTextSelection",
+          href: "/docs/hooks/use-text-selection",
+          items: [],
+          label: "New",
         },
         {
           title: "useInputValue",
@@ -819,6 +837,12 @@ export const docsConfig: DocsConfig = {
           title: "useUpdateEffect",
           href: "/docs/hooks/use-update-effect",
           items: [],
+        },
+        {
+          title: "useEventSource",
+          href: "/docs/hooks/use-event-source",
+          items: [],
+          label: "New",
         },
         {
           title: "useNetworkStatus",

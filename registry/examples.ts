@@ -2,6 +2,46 @@ import { type Registry } from "./schema"
 
 export const hooksExamples: Registry["items"] = [
   {
+    name: "use-event-source-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-event-source-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-visual-viewport-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-visual-viewport-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-text-selection-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-text-selection-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-indexed-db-state-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-indexed-db-state-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "use-roving-focus-demo",
     type: "registry:example",
     files: [
