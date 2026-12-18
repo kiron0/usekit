@@ -1,7 +1,8 @@
 {
   "version": 1,
-  "index": "023d057cee474c08ecd9765f4190772b21346c7a9622adc1ae5b3be79fee92e4",
+  "index": "5969a067abe93216c2b859101b60dbac8b598d44e336258f35ff0e253f5267bc",
   "hooks": {
+    "use-roving-focus": "6c694451d4507942507d9879ff4153d1ed6d9761a72691aa1f293a73d83654e9",
     "use-boolean": "ca3289ccc731f3a19e539b7c1aa4b0c195740c7c1bf728d30b6635aa6f6eb54e",
     "use-toggle": "abb8e7c8db5fb781907282c0349c20f34088f4a0422406b744dcf44bed4d330f",
     "use-copy-to-clipboard": "af27b5773297971bbfd989e2075f3db42c4aebd36e4b14bc93bea2918e42096d",

@@ -4,6 +4,18 @@
   "homepage": "https://usekit.vercel.app",
   "items": [
     {
+      "name": "use-roving-focus",
+      "title": "Use Roving Focus",
+      "description": "Move keyboard focus within a toolbar or tab list while keeping one Tab stop.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-roving-focus.ts"
+        }
+      ]
+    },
+    {
       "name": "use-boolean",
       "title": "Use Boolean",
       "description": "Manage a boolean state with the useBoolean hook, providing methods to set it to true, false, or toggle between them",

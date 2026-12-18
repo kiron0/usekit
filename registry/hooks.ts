@@ -2,6 +2,16 @@ import { type Registry } from "./schema"
 
 export const hooks: Registry["items"] = [
   {
+    name: "use-roving-focus",
+    title: "Use Roving Focus",
+    description:
+      "Move keyboard focus within a toolbar or tab list while keeping one Tab stop.",
+    type: "registry:hook",
+    files: [
+      { path: "registry/hooks/use-roving-focus.ts", type: "registry:hook" },
+    ],
+  },
+  {
     name: "use-boolean",
     title: "Use Boolean",
     description:

@@ -2,6 +2,22 @@
 import * as React from "react"
 
 export const Index: Record<string, any> = {
+  "use-roving-focus": {
+    name: "use-roving-focus",
+    type: "registry:hook",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/hooks/use-roving-focus.ts",
+        type: "registry:hook",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-roving-focus-demo")
+    ),
+    source: "",
+  },
   "use-boolean": {
     name: "use-boolean",
     type: "registry:hook",
@@ -2493,6 +2509,22 @@ export const Index: Record<string, any> = {
     ],
     component: React.lazy(
       () => import("registry/examples/use-scroll-into-view-demo")
+    ),
+    source: "",
+  },
+  "use-roving-focus-demo": {
+    name: "use-roving-focus-demo",
+    type: "registry:example",
+    registryDependencies: undefined,
+    files: [
+      {
+        path: "registry/examples/use-roving-focus-demo.tsx",
+        type: "registry:example",
+        target: "",
+      },
+    ],
+    component: React.lazy(
+      () => import("registry/examples/use-roving-focus-demo.tsx")
     ),
     source: "",
   },

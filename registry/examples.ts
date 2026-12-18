@@ -2,6 +2,16 @@ import { type Registry } from "./schema"
 
 export const hooksExamples: Registry["items"] = [
   {
+    name: "use-roving-focus-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-roving-focus-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "use-copy-to-clipboard-demo",
     type: "registry:example",
     files: [

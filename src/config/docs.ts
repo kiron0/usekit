@@ -660,6 +660,12 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
+          title: "useRovingFocus",
+          href: "/docs/hooks/use-roving-focus",
+          items: [],
+          label: "New",
+        },
+        {
           title: "useFocusTrap",
           href: "/docs/hooks/use-focus-trap",
           items: [],

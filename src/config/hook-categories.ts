@@ -205,6 +205,7 @@ export const hookCategories = [
       "accessible-labels",
       "adaptive-language",
       "focus-trap",
+      "roving-focus",
       "reduced-motion",
       "speakup",
       "text-direction",
