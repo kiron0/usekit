@@ -9,10 +9,9 @@ import { HookCatalog } from "@/components/hook-catalog"
 export function ChangelogNewHooks() {
   const catalog = React.useContext(HookCatalog)
   const allDocsMap = new Map(catalog.map((doc) => [doc.title, doc]))
-  const hooksGroup = docsConfig.sidebarNav.find(
-    (group) => group.title === "Hooks"
-  )
-  const newHooks = (hooksGroup?.items ?? [])
+  const newHooks = docsConfig.sidebarNav
+    .filter((group) => group.title === "Hooks" || group.title === "Game Hooks")
+    .flatMap((group) => group.items ?? [])
     .filter((item) => item.label === "New" && item.title.startsWith("use"))
     .map((item) => {
       const doc = allDocsMap.get(item.title)
