@@ -185,6 +185,12 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
+          title: "useIndexedDBState",
+          href: "/docs/hooks/use-indexed-db-state",
+          items: [],
+          label: "New",
+        },
+        {
           title: "useSessionStorage",
           href: "/docs/hooks/use-session-storage",
           items: [],
@@ -238,6 +244,12 @@ export const docsConfig: DocsConfig = {
           title: "useOrientation",
           href: "/docs/hooks/use-orientation",
           items: [],
+        },
+        {
+          title: "useVisualViewport",
+          href: "/docs/hooks/use-visual-viewport",
+          items: [],
+          label: "New",
         },
         {
           title: "useWindowSize",
@@ -443,6 +455,12 @@ export const docsConfig: DocsConfig = {
           title: "useInView",
           href: "/docs/hooks/use-in-view",
           items: [],
+        },
+        {
+          title: "useTextSelection",
+          href: "/docs/hooks/use-text-selection",
+          items: [],
+          label: "New",
         },
         {
           title: "useInputValue",
@@ -660,6 +678,12 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
+          title: "useRovingFocus",
+          href: "/docs/hooks/use-roving-focus",
+          items: [],
+          label: "New",
+        },
+        {
           title: "useFocusTrap",
           href: "/docs/hooks/use-focus-trap",
           items: [],
@@ -815,6 +839,12 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
+          title: "useEventSource",
+          href: "/docs/hooks/use-event-source",
+          items: [],
+          label: "New",
+        },
+        {
           title: "useNetworkStatus",
           href: "/docs/hooks/use-network-status",
           items: [],
@@ -848,31 +878,26 @@ export const docsConfig: DocsConfig = {
           title: "useDebouncedValue",
           href: "/docs/hooks/use-debounced-value",
           items: [],
-          label: "New",
         },
         {
           title: "useObjectURL",
           href: "/docs/hooks/use-object-url",
           items: [],
-          label: "New",
         },
         {
           title: "useBeforeUnload",
           href: "/docs/hooks/use-before-unload",
           items: [],
-          label: "New",
         },
         {
           title: "usePolling",
           href: "/docs/hooks/use-polling",
           items: [],
-          label: "New",
         },
         {
           title: "useScrollIntoView",
           href: "/docs/hooks/use-scroll-into-view",
           items: [],
-          label: "New",
         },
         {
           title: "usePermission",
@@ -884,6 +909,12 @@ export const docsConfig: DocsConfig = {
     {
       title: "Game Hooks",
       items: [
+        {
+          title: "useReactionTimer",
+          href: "/docs/hooks/use-reaction-timer",
+          items: [],
+          label: "New",
+        },
         {
           title: "useNumberGame",
           href: "/docs/hooks/use-number-game",
@@ -898,6 +929,12 @@ export const docsConfig: DocsConfig = {
           title: "useSnakeGame",
           href: "/docs/hooks/use-snake-game",
           items: [],
+        },
+        {
+          title: "useLightsOut",
+          href: "/docs/hooks/use-lights-out",
+          items: [],
+          label: "New",
         },
         {
           title: "useMemoryGame",

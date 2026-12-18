@@ -1,0 +1,111 @@
+---
+title: useIndexedDBState
+description: Read and explicitly save structured browser state with native IndexedDB.
+---
+
+<ComponentPreview name="use-indexed-db-state-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-indexed-db-state
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the hook into your project.</Step>
+
+<ComponentSource name="use-indexed-db-state" />
+
+<Step>Update the import path to match your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useIndexedDBState } from "@/hooks/use-indexed-db-state"
+
+export function Counter() {
+  const { value, setValue, isLoading, isSaving, error } = useIndexedDBState(
+    "draft-count",
+    { count: 0 },
+    { databaseName: "my-app-drafts" }
+  )
+
+  return (
+    <>
+      <p>{isLoading ? "Loading…" : value.count}</p>
+      <button
+        type="button"
+        disabled={isLoading || isSaving}
+        onClick={() => {
+          void setValue(({ count }) => ({ count: count + 1 })).catch(
+            () => undefined
+          )
+        }}
+      >
+        Save increment
+      </button>
+      {error && <p role="alert">{error.message}</p>}
+    </>
+  )
+}
+```
+
+Use this for asynchronous, structured local data such as offline drafts. Values
+must support IndexedDB structured cloning; objects, dates, and blobs can be
+stored without converting them to JSON. The hook opens its database on mount
+and reads the saved key. It does not save the fallback value or overwrite a
+record on mount.
+
+A setter resolves after its transaction commits. A functional setter reads the
+previous value within the write transaction. A failed write rejects the setter
+and leaves the last saved value intact. This hook does not synchronize already
+mounted instances or browser tabs. Without IndexedDB, it reports an error and
+keeps the fallback in memory without writing to another storage system.
+
+## API Reference
+
+### Parameters
+
+| Name           | Type                       | Description                                                 | Default Value | Optional |
+| -------------- | -------------------------- | ----------------------------------------------------------- | ------------- | -------- |
+| `key`          | `string`                   | Record key within the database.                             | —             | No       |
+| `initialValue` | `T`                        | Value shown before hydration or when the key has no record. | —             | No       |
+| `options`      | `UseIndexedDBStateOptions` | Database configuration.                                     | `{}`          | Yes      |
+
+### Options
+
+| Name           | Type     | Description                                                                       | Default Value               | Optional |
+| -------------- | -------- | --------------------------------------------------------------------------------- | --------------------------- | -------- |
+| `databaseName` | `string` | IndexedDB database name. Use an app-specific name not shared with another schema. | `"usekit-indexed-db-state"` | Yes      |
+
+### Return Values
+
+| Name        | Type                                                 | Description                                                                                 |
+| ----------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `value`     | `T`                                                  | Last loaded or committed value, or the fallback.                                            |
+| `setValue`  | `(next: T \| ((previous: T) => T)) => Promise<void>` | Write a value or derive it from the currently stored value. Rejects if the operation fails. |
+| `isLoading` | `boolean`                                            | Whether the selected key’s initial read is pending.                                         |
+| `isSaving`  | `boolean`                                            | Whether this hook has pending writes.                                                       |
+| `error`     | `Error \| null`                                      | Most recent open, read, or write error.                                                     |

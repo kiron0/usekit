@@ -1,0 +1,112 @@
+---
+title: useReactionTimer
+description: Build a reaction game with a random wait, a visible cue, and a measured response time.
+---
+
+<ComponentPreview name="use-reaction-timer-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-reaction-timer
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the hook into your project.</Step>
+
+<ComponentSource name="use-reaction-timer" />
+
+<Step>Update the import path to match your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useReactionTimer } from "@/hooks/use-reaction-timer"
+
+export function ReactionGame() {
+  const { status, reactionMs, start, press, reset } = useReactionTimer()
+  const playing = status === "waiting" || status === "ready"
+
+  return (
+    <section>
+      <button type="button" onClick={playing ? press : start}>
+        {status === "ready"
+          ? "Press now"
+          : playing
+            ? "Wait for the cue"
+            : "Start"}
+      </button>
+      <button type="button" onClick={reset}>
+        Reset
+      </button>
+      <p role="status">
+        {status === "too-early"
+          ? "Too early."
+          : reactionMs !== null
+            ? `${Math.round(reactionMs)} ms`
+            : status === "ready"
+              ? "Go now!"
+              : status === "waiting"
+                ? "Wait for the text cue."
+                : "Start a round when you’re ready."}
+      </p>
+    </section>
+  )
+}
+```
+
+Use a native button so the same control works with a keyboard, mouse, or touch.
+Show the cue in text rather than relying on color alone. The timer measures time
+from when the browser signals readiness; rendering and input delays can affect
+the score.
+
+## API Reference
+
+### Parameters
+
+| Name      | Type                      | Description                          | Default Value | Optional |
+| --------- | ------------------------- | ------------------------------------ | ------------- | -------- |
+| `options` | `UseReactionTimerOptions` | Random delay bounds in milliseconds. | `{}`          | Yes      |
+
+### Options
+
+| Name       | Type     | Description                   | Default Value | Optional |
+| ---------- | -------- | ----------------------------- | ------------- | -------- |
+| `minDelay` | `number` | Minimum delay before the cue. | `1000`        | Yes      |
+| `maxDelay` | `number` | Maximum delay before the cue. | `3000`        | Yes      |
+
+Both bounds are rounded and clamped to 0–10,000 ms. Reversed bounds are sorted;
+non-finite values fall back to their defaults. New options apply to the next
+round.
+
+### Return Values
+
+| Name         | Type                  | Description                                                              |
+| ------------ | --------------------- | ------------------------------------------------------------------------ |
+| `status`     | `ReactionTimerStatus` | `"idle"`, `"waiting"`, `"ready"`, `"too-early"`, or `"finished"`.        |
+| `reactionMs` | `number \| null`      | Measured time in milliseconds after a valid press, otherwise `null`.     |
+| `start`      | `() => void`          | Start a new round. Does nothing while a round is waiting or ready.       |
+| `press`      | `() => void`          | Record an early press or a valid reaction, depending on the current cue. |
+| `reset`      | `() => void`          | Cancel any pending cue and return to idle with no result.                |

@@ -1,0 +1,88 @@
+---
+title: useRovingFocus
+description: Give a toolbar or tab list one Tab stop and move focus with arrow keys.
+---
+
+<ComponentPreview name="use-roving-focus-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-roving-focus
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<ComponentSource name="use-roving-focus" />
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useRovingFocus } from "@/hooks/use-roving-focus"
+
+const items = [{ id: "Bold" }, { id: "Italic" }, { id: "Underline" }]
+
+export function FormattingToolbar() {
+  const { getItemProps } = useRovingFocus(items)
+
+  return (
+    <div role="toolbar" aria-label="Formatting">
+      {items.map(({ id }) => (
+        <button key={id} type="button" {...getItemProps<HTMLButtonElement>(id)}>
+          {id}
+        </button>
+      ))}
+    </div>
+  )
+}
+```
+
+Give each rendered item a unique, stable ID in DOM order. For a disabled item,
+set `disabled: true` in the list and apply the appropriate disabled semantics
+to the element. Arrow keys move focus, Home and End jump to the first or last
+enabled item, and Tab leaves the group. The hook does not select or activate
+items; supply the roles and selection state your widget needs.
+
+## API Reference
+
+### Parameters
+
+| Name      | Type                         | Description                                                         | Default Value | Optional |
+| --------- | ---------------------------- | ------------------------------------------------------------------- | ------------- | -------- |
+| `items`   | `readonly RovingFocusItem[]` | Rendered items in order, each with an `id` and optional `disabled`. | —             | No       |
+| `options` | `UseRovingFocusOptions`      | Navigation settings.                                                | `{}`          | Yes      |
+
+### Options
+
+| Name              | Type                                   | Description                                             | Default Value  | Optional |
+| ----------------- | -------------------------------------- | ------------------------------------------------------- | -------------- | -------- |
+| `defaultActiveId` | `string`                               | Initial Tab stop; falls back to the first enabled item. | —              | Yes      |
+| `orientation`     | `"horizontal" \| "vertical" \| "both"` | Arrow keys handled by the group.                        | `"horizontal"` | Yes      |
+| `direction`       | `"ltr" \| "rtl"`                       | Reverses left and right in RTL.                         | `"ltr"`        | Yes      |
+| `loop`            | `boolean`                              | Wrap focus at either end.                               | `true`         | Yes      |
+
+### Return Values
+
+| Name           | Type                     | Description                                                                      |
+| -------------- | ------------------------ | -------------------------------------------------------------------------------- |
+| `activeId`     | `string \| undefined`    | Current Tab stop, if an enabled item exists.                                     |
+| `getItemProps` | `(id: string) => object` | Spread the ref, focus and key handlers, and `tabIndex` on the focusable element. |
+
+See the [WAI-ARIA keyboard interaction guide](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) for role-specific focus and selection behavior.

@@ -2,6 +2,76 @@ import { type Registry } from "./schema"
 
 export const hooksExamples: Registry["items"] = [
   {
+    name: "use-reaction-timer-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-reaction-timer-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-lights-out-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-lights-out-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-event-source-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-event-source-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-visual-viewport-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-visual-viewport-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-text-selection-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-text-selection-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-indexed-db-state-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-indexed-db-state-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
+    name: "use-roving-focus-demo",
+    type: "registry:example",
+    files: [
+      {
+        path: "registry/examples/use-roving-focus-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+  },
+  {
     name: "use-copy-to-clipboard-demo",
     type: "registry:example",
     files: [

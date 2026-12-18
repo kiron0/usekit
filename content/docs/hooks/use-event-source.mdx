@@ -1,0 +1,100 @@
+---
+title: useEventSource
+description: Subscribe to server-sent events with the browser's native EventSource.
+---
+
+<ComponentPreview name="use-event-source-demo" />
+
+The preview uses a local Blob URL instead of a network request. If your browser policy blocks that preview, try the usage example with a same-origin event stream.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-event-source
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy the hook into your project.</Step>
+
+<ComponentSource name="use-event-source" />
+
+<Step>Update the import path to match your project.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+Point the hook at an endpoint that responds with `Content-Type: text/event-stream`. Pass `null` to disconnect.
+
+```tsx
+"use client"
+
+import * as React from "react"
+
+import { useEventSource } from "@/hooks/use-event-source"
+
+export function JobProgress() {
+  const [enabled, setEnabled] = React.useState(false)
+  const { status, latestEvent } = useEventSource(
+    enabled ? "/api/job-events" : null,
+    { eventName: "progress" }
+  )
+
+  return (
+    <section>
+      <button type="button" onClick={() => setEnabled(!enabled)}>
+        {enabled ? "Disconnect" : "Watch job"}
+      </button>
+      <p role="status">
+        {status}: {latestEvent?.data ?? "No events yet"}
+      </p>
+    </section>
+  )
+}
+```
+
+The hook exposes the latest event, not an event history. The event data is a string: parse it yourself if your server sends JSON. The browser handles reconnects; the hook closes the stream when its inputs change or the component unmounts. During a retry, `status` is `"connecting"` and `error` can still describe the previous disconnect. A successful reconnect clears the error.
+
+Native EventSource does not let you set arbitrary request headers. Use a same-origin endpoint, or configure CORS and enable `withCredentials` if the cross-origin stream requires credentials. Don't put secrets in the URL.
+
+## API Reference
+
+### Parameters
+
+| Name      | Type             | Description                         | Default Value | Optional |
+| --------- | ---------------- | ----------------------------------- | ------------- | -------- |
+| `url`     | `string \| null` | Stream URL. `null` disconnects.     | —             | No       |
+| `options` | `object`         | Event name and credentials options. | `{}`          | Yes      |
+
+### Options
+
+| Name              | Type      | Description                                                             | Default Value | Optional |
+| ----------------- | --------- | ----------------------------------------------------------------------- | ------------- | -------- |
+| `eventName`       | `string`  | Name of the server event to listen for. Unnamed events use `"message"`. | `"message"`   | Yes      |
+| `withCredentials` | `boolean` | Include credentials in cross-origin requests when CORS permits them.    | `false`       | Yes      |
+
+### Return Values
+
+| Name          | Type                           | Description                                                                    |
+| ------------- | ------------------------------ | ------------------------------------------------------------------------------ |
+| `status`      | `EventSourceStatus`            | `"idle"`, `"connecting"`, `"open"`, `"closed"`, or `"unsupported"`.            |
+| `latestEvent` | `MessageEvent<string> \| null` | Latest event, including its raw `data` and `lastEventId`.                      |
+| `error`       | `Event \| Error \| null`       | Native connection error or a constructor error. Cleared when the stream opens. |

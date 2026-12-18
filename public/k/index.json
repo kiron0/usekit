@@ -4,6 +4,90 @@
   "homepage": "https://usekit.vercel.app",
   "items": [
     {
+      "name": "use-reaction-timer",
+      "title": "Use Reaction Timer",
+      "description": "Measure how quickly a player responds to a cue after a random delay.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-reaction-timer.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-lights-out",
+      "title": "Use Lights Out",
+      "description": "Toggle tiles and their neighbors to solve a 3 by 3 puzzle.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-lights-out.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-event-source",
+      "title": "Use Event Source",
+      "description": "Subscribe to native server-sent events and track the connection.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-event-source.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-visual-viewport",
+      "title": "Use Visual Viewport",
+      "description": "Track the visible viewport dimensions, offsets, and zoom scale.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-visual-viewport.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-text-selection",
+      "title": "Use Text Selection",
+      "description": "Read selected page text and its bounds, optionally inside an element.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-text-selection.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-indexed-db-state",
+      "title": "Use IndexedDB State",
+      "description": "Read and persist structured React state asynchronously with IndexedDB.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-indexed-db-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-roving-focus",
+      "title": "Use Roving Focus",
+      "description": "Move keyboard focus within a toolbar or tab list while keeping one Tab stop.",
+      "type": "registry:hook",
+      "files": [
+        {
+          "type": "registry:hook",
+          "path": "registry/hooks/use-roving-focus.ts"
+        }
+      ]
+    },
+    {
       "name": "use-boolean",
       "title": "Use Boolean",
       "description": "Manage a boolean state with the useBoolean hook, providing methods to set it to true, false, or toggle between them",

@@ -1,0 +1,98 @@
+---
+title: useLightsOut
+description: Toggle tiles and their neighbors to solve a 3×3 Lights Out puzzle.
+---
+
+<ComponentPreview name="use-lights-out-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx uselab@latest add use-lights-out
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<ComponentSource name="use-lights-out" />
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+"use client"
+
+import { useLightsOut } from "@/hooks/use-lights-out"
+
+export function LightsOut() {
+  const { board, moves, isSolved, makeMove, resetGame, newGame } =
+    useLightsOut()
+
+  return (
+    <>
+      <div
+        role="group"
+        aria-label="Lights Out board"
+        style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}
+      >
+        {board.map((lit, index) => (
+          <button
+            key={index}
+            type="button"
+            aria-label={`Tile ${index + 1}`}
+            aria-pressed={lit}
+            aria-disabled={isSolved}
+            onClick={() => makeMove(index)}
+          >
+            {lit ? "On" : "Off"}
+          </button>
+        ))}
+      </div>
+      <p role="status">
+        {isSolved ? "Puzzle solved! " : ""}Moves: {moves}
+      </p>
+      <button type="button" onClick={resetGame}>
+        Reset
+      </button>
+      <button type="button" onClick={newGame}>
+        New puzzle
+      </button>
+    </>
+  )
+}
+```
+
+Pressing a tile toggles it and the tiles directly above, below, left, and right.
+Turn every light off to solve the board. Reset restores the current starting
+pattern; New puzzle starts a different solvable pattern. The first puzzle is
+fixed so it renders consistently on the server and client.
+
+## API Reference
+
+### Parameters
+
+This hook does not take any parameters.
+
+### Return Values
+
+| Name        | Type                      | Description                                                                     |
+| ----------- | ------------------------- | ------------------------------------------------------------------------------- |
+| `board`     | `readonly boolean[]`      | Nine tiles in row-major order. `true` means the light is on.                    |
+| `moves`     | `number`                  | Number of valid presses in the current attempt.                                 |
+| `isSolved`  | `boolean`                 | Whether all lights are off.                                                     |
+| `makeMove`  | `(index: number) => void` | Press a zero-based tile. Invalid indexes and presses after solving are ignored. |
+| `resetGame` | `() => void`              | Restore the current starting pattern and clear the move count.                  |
+| `newGame`   | `() => void`              | Generate a different solvable pattern and clear the move count.                 |
